@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single cot – NYTO</title>
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --clay: #b4552d;
+    --accent: #9c4724;
+    --forest: #17302a;
+    --ink: #1e2326;
+    --muted: #5b6469;
+    --subtle: #fafbfa;
+    --ivory: #f4f0e8;
+    --inverse: #fbf9f5;
+    --border: rgba(23, 48, 42, 0.14);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); color: var(--ink); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  .announce { background: var(--forest); color: var(--inverse); text-align: center; font-size: 13px; padding: 10px 16px; }
+  .header { display: flex; align-items: center; justify-content: space-between; padding: 20px 120px; border-bottom: 1px solid var(--border); }
+  .nav-left { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 24px; letter-spacing: 1px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .header-actions { font-size: 14px; color: var(--muted); }
+
+  .wrap { padding: 0 120px; }
+  .crumbs { padding-top: 28px; font-size: 13px; color: var(--muted); }
+  .crumbs a:hover { color: var(--ink); }
+
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; letter-spacing: 1.3px; text-transform: uppercase; color: var(--accent); }
+  .eyebrow::before { content: ""; width: 24px; height: 1.5px; background: var(--clay); }
+  h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.5px; }
+  h1 { font-size: 56px; line-height: 62px; }
+  h2 { font-size: 40px; line-height: 46px; }
+  h3 { font-size: 18px; font-weight: 600; }
+  .lede { font-size: 17px; line-height: 26px; color: var(--muted); max-width: 520px; }
+
+  .btn { display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 8px; font-weight: 600; font-size: 16px; }
+  .btn-clay { background: var(--clay); color: #fff; }
+  .btn-clay:hover { background: var(--accent); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; padding: 48px 120px 80px; }
+  .hero-copy { display: flex; flex-direction: column; gap: 20px; }
+  .hero-copy .price { font-size: 16px; color: var(--muted); }
+  .hero-copy .actions { display: flex; gap: 16px; margin-top: 8px; }
+  .hero-img { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  .fact { background: var(--ivory); border-radius: 12px; padding: 18px 20px; }
+  .fact strong { display: block; font-family: var(--serif); font-size: 30px; font-weight: 400; }
+  .fact span { font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  .sec { padding: 80px 120px; }
+  .sec.alt { background: var(--subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .gallery figure { border-radius: 12px; overflow: hidden; background: var(--ivory); }
+  .gallery figure.wide { grid-column: span 2; }
+  .gallery figure.tall { grid-row: span 2; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+  .gallery figure.tall img { aspect-ratio: auto; height: 100%; }
+
+  .inbox { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  .inbox img { border-radius: 12px; border: 1px solid var(--border); }
+  .parts { list-style: none; display: flex; flex-direction: column; }
+  .parts li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 16px; }
+  .parts li span:last-child { color: var(--muted); white-space: nowrap; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step { display: flex; flex-direction: column; gap: 14px; }
+  .step img { border-radius: 12px; border: 1px solid var(--border); aspect-ratio: 16 / 10; object-fit: cover; width: 100%; background: #fff; }
+  .step .num { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+  .step p { font-size: 15px; color: var(--muted); }
+
+  .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .detail img { border-radius: 12px; }
+
+  footer { background: var(--subtle); border-top: 1px solid var(--border); padding: 48px 120px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
+
+  @media (max-width: 900px) {
+    .header { padding: 16px 20px; }
+    .nav-left { display: none; }
+    .wrap, .hero, .sec, footer { padding-left: 20px; padding-right: 20px; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; padding-bottom: 48px; }
+    h1 { font-size: 40px; line-height: 46px; }
+    h2 { font-size: 30px; line-height: 36px; }
+    .facts { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery figure.wide { grid-column: span 2; }
+    .gallery figure.tall { grid-row: auto; }
+    .inbox, .detail { grid-template-columns: 1fr; gap: 28px; }
+    .steps { grid-template-columns: 1fr; gap: 32px; }
+    .sec { padding: 56px 20px; }
+    footer { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">✦ &nbsp;Free assembly on orders above ₹15,000 — or ₹500 off when you build it yourself</div>
+
+<header class="header">
+  <nav class="nav-left">
+    <a href="index.html">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">Kits</a>
+    <a href="index.html#board">Free Board</a>
+  </nav>
+  <a href="index.html" class="brand"><img class="brand-mark" src="images/logo-mark.png" alt="">NYTO</a>
+  <div class="header-actions">📍 641001</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="crumbs"><a href="index.html">Home</a> / Shop / Single cot</div>
+    <div class="eyebrow">Single pieces</div>
+    <h1>Single cot.</h1>
+    <p class="lede">A modular steel cot built from three frames, eight central rails, eight side rails and a set of clips. Assembled in nine steps.</p>
+    <div class="facts">
+      <div class="fact"><strong>9</strong><span>assembly steps</span></div>
+      <div class="fact"><strong>8 + 8</strong><span>central and side rails</span></div>
+      <div class="fact"><strong>16</strong><span>clips</span></div>
+    </div>
+    <p class="price">Price to be confirmed</p>
+    <div class="actions">
+      <a href="#" class="btn btn-clay">Add to cart</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="images/cot/lifestyle-living-room.jpg" alt="Single cot with yellow central rails in a living room with a bookshelf and plant">
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="sec-head">
+    <div class="eyebrow">Gallery</div>
+    <h2>Seen from every side.</h2>
+  </div>
+  <div class="gallery">
+    <figure class="wide"><img src="images/cot/lifestyle-sunlit-room.jpg" alt="Single cot in a sunlit room with wooden floors"></figure>
+    <figure><img src="images/cot/render-studio-angle.jpg" alt="Single cot frame, angled view on a grey background"></figure>
+    <figure><img src="images/cot/render-front.jpg" alt="Single cot frame, front view"></figure>
+    <figure><img src="images/cot/render-top.jpg" alt="Single cot frame, top view showing the rails"></figure>
+    <figure><img src="images/cot/render-angle-a.jpg" alt="Single cot frame, side angle view"></figure>
+    <figure class="wide"><img src="images/cot/render-angle-b.jpg" alt="Single cot frame, raised angled view"></figure>
+    <figure><img src="images/cot/detail-joint.jpg" alt="Close-up of a steel joint with a NYTO end cap and clip"></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="inbox">
+    <div>
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="eyebrow">In the box</div>
+        <h2>Everything for one cot.</h2>
+      </div>
+      <ul class="parts">
+        <li><span>(A) Top frame</span><span>1 set</span></li>
+        <li><span>(B) Mid frame</span><span>1 set</span></li>
+        <li><span>(C) Bottom frame</span><span>1 set</span></li>
+        <li><span>(D) Central rails</span><span>8 nos</span></li>
+        <li><span>(E) Side rails</span><span>8 nos</span></li>
+        <li><span>(F) End caps</span><span>12 nos</span></li>
+        <li><span>(G) Clips</span><span>16 nos</span></li>
+      </ul>
+    </div>
+    <img src="images/cot/parts.jpg" alt="All parts for the single cot laid out: three frames, central rails, side rails, end caps and clips">
+  </div>
+</section>
+
+<section class="sec alt" id="assembly">
+  <div class="sec-head">
+    <div class="eyebrow">Assembly</div>
+    <h2>Nine steps, start to finish.</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><img src="images/cot/step-01.jpg" alt="Step 1: side rails dropped onto the top frame"><div class="num">Step 1</div><p>Side rails (E) go onto the top frame (A).</p></div>
+    <div class="step"><img src="images/cot/step-02.jpg" alt="Step 2: mid frame fitted onto the side rails"><div class="num">Step 2</div><p>The mid frame (B) fits on top of the side rails (E).</p></div>
+    <div class="step"><img src="images/cot/step-03.jpg" alt="Step 3: side rails fitted to the frame"><div class="num">Step 3</div><p>Fit the rest of the side rails.</p></div>
+    <div class="step"><img src="images/cot/step-04.jpg" alt="Step 4: bottom frame fitted with side rails"><div class="num">Step 4</div><p>The bottom frame (C) goes on the side rails.</p></div>
+    <div class="step"><img src="images/cot/step-05.jpg" alt="Step 5: frame unfolded into position"><div class="num">Step 5</div><p>Unfold the frame into its working position.</p></div>
+    <div class="step"><img src="images/cot/step-06.jpg" alt="Step 6: clips fitted at the joints"><div class="num">Step 6</div><p>Fit the clips (G) at the joints.</p></div>
+    <div class="step"><img src="images/cot/step-07.jpg" alt="Step 7: clips fitted across the frame"><div class="num">Step 7</div><p>Continue fitting the clips (G) across the frame.</p></div>
+    <div class="step"><img src="images/cot/step-08.jpg" alt="Step 8: central rails laid across the frame"><div class="num">Step 8</div><p>Lay the central rails (D) across the frame.</p></div>
+    <div class="step"><img src="images/cot/step-09.jpg" alt="Step 9: end cap fitted into an open end"><div class="num">Step 9</div><p>Push the end caps (F) into the open ends.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© NYTO</span>
+  <span>Modular steel furniture</span>
+</footer>
+
+</body>
+</html>
