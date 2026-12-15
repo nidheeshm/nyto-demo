@@ -1,0 +1,61 @@
+/* NYTO motion — dependency-free scroll + micro-interactions.
+   Every effect is skipped when the user prefers reduced motion. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // scroll progress bar
+  var bar = document.createElement('div'); bar.className = 'progress-bar'; document.body.appendChild(bar);
+  var header = document.querySelector('.header');
+  var heroImg = document.querySelector('.hero-photo img, .hero-img img');
+  var parallax = $('.grow .ph img, .moving-card .ph img, .maker .band img');
+  var ticking = false;
+
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    if (header) header.classList.toggle('scrolled', y > 20);
+    if (reduce) return;
+    if (heroImg && y < 900) heroImg.style.transform = 'scale(' + (1.08 - Math.min(y, 600) * 0.00012) + ') translateY(' + y * 0.08 + 'px)';
+    parallax.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      img.style.transform = 'scale(1.1) translateY(' + (p * -36) + 'px)';
+    });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  window.addEventListener('resize', frame);
+  frame();
+
+  // scroll-triggered reveals with stagger inside groups
+  var groups = '.routes,.stat-row,.stats,.kit-row,.posts,.mosaic .row,.mosaic .col,.timeline,.foot-links,.gallery,.steps,.facts,.parts';
+  var singles = '.sec-head,.joint,.kit.featured,.moving-card,.biz,.faq,.q-left,.board-head,.kits-head,.shop-head,.foot-top,.inbox>*,.detail>*,.trust,.grow-copy,.hero-copy .lede';
+  var targets = [];
+  $(groups).forEach(function (g) {
+    Array.prototype.slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--d', (i * 0.09) + 's'); targets.push(c); });
+  });
+  $(singles).forEach(function (el) { if (targets.indexOf(el) < 0) targets.push(el); });
+  var imgs = $('.grow .ph, .maker .band, .moving-card .ph');
+  // skip anything inside the hero (it has its own entrance) or already above the fold at load
+  targets = targets.filter(function (el) { return !el.closest('.hero') && !el.closest('.question,.screen-top'); });
+
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  imgs.forEach(function (el) { el.classList.add('img-reveal'); io.observe(el); });
+
+  // magnetic press feedback on pointer devices
+  if (window.matchMedia('(hover: hover)').matches) {
+    $('.btn-clay').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.08) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.12) + 'px';
+      });
+      b.addEventListener('pointerleave', function () { b.style.translate = ''; });
+    });
+  }
+})();
