@@ -36,6 +36,12 @@
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --spring: cubic-bezier(.34, 1.56, .64, 1);
 
+  /* clean glass surface (replaces the solid warm off-white #F4F3F0 on content surfaces) */
+  --glass-bg: rgba(255,255,255,.45);
+  --glass-blur: blur(12px) saturate(110%);
+  --glass-border: rgba(0,0,0,.06);
+  --glass-shadow: 0 8px 28px rgba(24,24,24,.04);
+
   /* glossy mustard used by the route-01 arrow and the hero play button */
   --gloss-yellow: radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 46%), linear-gradient(150deg, #FFD93D 0%, #F5C400 55%, #E2B200 100%);
   --gloss-yellow-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1.5px 2px rgba(255,255,255,.8), inset 0 -2px 4px rgba(120,84,0,.22), 0 8px 16px -4px rgba(245,196,0,.5);
@@ -96,16 +102,13 @@ h1, h2, h2.display, .kits-head h2, .shop-head h2, .board-head h2, .questions h2,
 .fact, .gallery figure, .inbox img, .detail img, .step img, .hero-img { border-radius: var(--r-card) !important; }
 .kit.featured .ph, .kit.compact .ph, .moving-card .ph { border-radius: 0 !important; }
 .kit, .joint, .stat, .post, .moving-card, .biz { border: 1px solid var(--border) !important; box-shadow: var(--shadow-card); }
-.joint, .stat { background: var(--subtle) !important; border-color: transparent !important; box-shadow: none; }
 .stat { transition: transform .45s var(--spring), box-shadow .4s; }
 .stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); background: #fff !important; }
 .tag, .post-type, .chip-float, .film-card, .tile-label { border-radius: var(--r-control) !important; }
 .tag { background: var(--clay) !important; color: var(--ink); font-weight: 700; }
 .chip-float, .film-card, .tile-label { background: rgba(255,255,255,.82) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .play { border-color: var(--ink) !important; color: var(--ink) !important; background: var(--clay) !important; border: 0 !important; }
-.activity { background: var(--subtle); }
 .activity .dot { background: var(--success) !important; animation: pulse 2s infinite; }
-.grow, .maker { background: var(--subtle) !important; border-color: transparent !important; }
 .route .num { color: var(--ink) !important; border-radius: var(--r-pill) !important; }
 .round-arrow, .carousel-btn, .tile-arrow { border-radius: var(--r-pill); transition: transform .35s var(--spring), background .2s; }
 .route:hover .round-arrow, .tile-wrap:hover .tile-arrow, .carousel-btn:hover { background: var(--clay) !important; transform: scale(1.1) rotate(-8deg); }
@@ -403,3 +406,24 @@ footer { width: 100%; border-radius: 0;
   .foot-top { flex-wrap: wrap; row-gap: 40px; }
   .foot-bottom { flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
 }
+
+/* =====================================================================
+   Glass surfaces: the remaining solid warm off-white surfaces.
+   Shared by cards, full-width bands, pills and the Single cot fact tiles.
+   Excluded (own glass design): .route cards, .hero-photo card, footer.
+   No pseudo-elements, transforms or transitions here, so existing hover/animation rules are untouched.
+   ===================================================================== */
+.joint, .stat, .grow, .maker, .activity, .avatar, .post-type, .fact, .sec.alt {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border) !important; }
+/* browsers without backdrop-filter: use a near-opaque white so text contrast never depends on blur */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .joint, .stat, .grow, .maker, .activity, .avatar, .post-type, .fact, .sec.alt { background: rgba(255,255,255,.92) !important; }
+}
+/* cards get the soft ambient shadow; full-width bands keep only hairlines */
+.joint, .stat, .fact { box-shadow: var(--glass-shadow); }
+.joint, .stat { border: 1px solid var(--glass-border) !important; }
+.fact { border: 1px solid var(--glass-border); }
+/* pills / avatar: hairline so they stay visible on a white page */
+.activity, .avatar, .post-type { border: 1px solid var(--glass-border); }
