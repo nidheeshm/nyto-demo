@@ -102,7 +102,6 @@ h1, h2, h2.display, .kits-head h2, .shop-head h2, .board-head h2, .questions h2,
 .activity { background: var(--subtle); }
 .activity .dot { background: var(--success) !important; animation: pulse 2s infinite; }
 .grow, .maker, footer { background: var(--subtle) !important; border-color: transparent !important; }
-.route::before { background: linear-gradient(to bottom, rgba(23,23,23,0) 35%, rgba(23,23,23,.82)) !important; }
 .route .num { color: var(--ink) !important; border-radius: var(--r-pill) !important; }
 .round-arrow, .carousel-btn, .tile-arrow { border-radius: var(--r-pill); transition: transform .35s var(--spring), background .2s; }
 .route:hover .round-arrow, .tile-wrap:hover .tile-arrow, .carousel-btn:hover { background: var(--clay) !important; transform: scale(1.1) rotate(-8deg); }
@@ -277,3 +276,35 @@ body { background-color: var(--paper); }
 .announce .ico { stroke: #fff; }
 .ann-closed .announce { display: none; }
 @media (max-width: 600px) { .announce { padding: 6px 44px; } .announce-close { right: 6px; } }
+
+/* =====================================================================
+   "Three ways into NYTO." cards — light 3D liquid-glass styling.
+   Visual only: transforms, transitions, hover and reveal rules above are untouched.
+   The bevel lives on ::after (not box-shadow) so the existing hover shadow swap can't remove it.
+   ===================================================================== */
+.route { color: #181818; background: #F4EFE6;
+  -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: 0 16px 36px -8px rgba(24,24,24,.12), 0 4px 12px rgba(24,24,24,.05); }
+/* warm stone surface runs to the bottom edge (replaces the old dark band) */
+.route::before { background: linear-gradient(to bottom, rgba(244,239,230,0) 34%, rgba(240,234,223,.96) 62%, #EDE6DA 74%, #EDE6DA 100%); }
+/* molded glass edge + diagonal sheen */
+.route::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.2) 100%);
+  box-shadow: inset 0 1.5px 2px rgba(255,255,255,.85), inset 1.5px 0 2px rgba(255,255,255,.6), inset 0 -2px 4px rgba(24,24,24,.08); }
+.route h3 { color: #181818; }
+.route p { color: #4A4844; }
+
+/* arrow buttons: 01 glossy mustard, 02/03 frosted glass; arrows #181818 */
+.route .round-arrow { color: #181818; font-weight: 600; border: 0;
+  background: linear-gradient(145deg, rgba(255,255,255,.62), rgba(255,255,255,.22));
+  -webkit-backdrop-filter: blur(10px) saturate(130%); backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(24,24,24,.10), 0 6px 14px -2px rgba(24,24,24,.14); }
+.route:nth-child(1) .round-arrow {
+  background: radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 46%), linear-gradient(150deg, #FFD93D 0%, #F5C400 55%, #E2B200 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1.5px 2px rgba(255,255,255,.8), inset 0 -2px 4px rgba(120,84,0,.22), 0 8px 16px -4px rgba(245,196,0,.5); }
+
+@media (max-width: 600px) {
+  /* short 106px row cards: stronger stone wash so the dark text stays readable over the art */
+  .route::before { background: linear-gradient(to right, rgba(244,239,230,.94) 0%, rgba(244,239,230,.8) 55%, rgba(237,230,218,.55) 100%); }
+}
