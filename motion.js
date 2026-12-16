@@ -4,6 +4,21 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+
+  // header menu drawer (tablet): toggle, close on link / Escape / outside click
+  var menuBtn = document.querySelector('.menu-btn'), drawer = document.getElementById('navDrawer');
+  if (menuBtn && drawer) {
+    var setOpen = function (open) {
+      drawer.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+    };
+    menuBtn.addEventListener('click', function () { setOpen(drawer.hidden); });
+    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drawer.hidden) { setOpen(false); menuBtn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) setOpen(false); });
+  }
+
   // scroll progress bar
   var bar = document.createElement('div'); bar.className = 'progress-bar'; document.body.appendChild(bar);
   var header = document.querySelector('.header');

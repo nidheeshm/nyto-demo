@@ -184,3 +184,60 @@ body { background-color: var(--paper); }
 .footer .back svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .footer .back:hover { transform: translateX(-3px); }
 .btn:hover:not(.btn-outline) { background: var(--clay); color: var(--ink); }
+
+/* =====================================================================
+   Header & navigation (flex: brand + nav on the left, utilities on the right)
+   Scoped to .header so the Kit Finder's own icon buttons are unaffected.
+   ===================================================================== */
+.header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-left: 120px; padding-right: 120px; }
+.header-left { display: flex; align-items: center; gap: 40px; min-width: 0; }
+.header .nav-left { display: flex; align-items: center; gap: 28px; width: auto; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.header .brand { flex: none; letter-spacing: -.02em; font-weight: 800; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; width: auto; flex: none; }
+
+.header .pin { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; font-size: 14px; font-weight: 600; color: #181818; }
+.ico { display: block; flex: none; fill: none; stroke: #181818; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.header .icon-btn { position: relative; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid #E5E5E5; background: #fff; box-shadow: none;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0; transform: none;
+  transition: background-color .15s ease, border-color .15s ease; }
+.header .icon-btn:hover { background: #F7F5F0; border-color: #181818; transform: none; }
+.header .icon-btn:active { transform: none; background: #EFECE4; }
+.header .icon-btn:focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+.header .badge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; width: auto; border-radius: 999px;
+  background: #F5C400 !important; color: #181818; border: 0 !important; font-size: 11px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.header .menu-btn { display: none; }
+
+.nav-drawer { display: none; }
+
+/* shrink-on-scroll keeps 64px but never lets the header wrap */
+.header.scrolled { height: 64px; }
+
+/* Tablet: tighter spacing, nav stays visible */
+@media (max-width: 1200px) {
+  .header { padding-left: 48px; padding-right: 48px; gap: 16px; }
+  .header-left { gap: 28px; }
+  .header .nav-left { display: flex; gap: 20px; }
+}
+/* Narrow tablet: nav collapses into a drawer opened by the menu button */
+@media (max-width: 900px) {
+  .header { padding-left: 48px; padding-right: 48px; }
+  .header .nav-left { display: none; }
+  .header .menu-btn { display: inline-flex; }
+  .nav-drawer { display: flex; flex-direction: column; position: sticky; top: 64px; z-index: 49; background: #fff; border-bottom: 1px solid var(--border);
+    padding: 8px 24px 16px; box-shadow: 0 16px 32px rgba(23,23,23,.08); }
+  .nav-drawer[hidden] { display: none; }
+  .nav-drawer a { padding: 14px 0; font-size: 17px; font-weight: 600; border-bottom: 1px solid var(--border); }
+  .nav-drawer a:last-child { border-bottom: 0; }
+}
+/* Mobile: bottom tab bar already carries the nav, so no menu button; keep pincode in the delivery bar */
+@media (max-width: 600px) {
+  .header { padding-left: 16px; padding-right: 16px; height: 60px; }
+  .header .pin { display: none; }
+  .header .menu-btn { display: none; }
+  .nav-drawer, .nav-drawer:not([hidden]) { display: none; }
+  .header .icon-btn { width: 40px; height: 40px; font-size: 0; }
+  .header .badge { top: -4px; right: -4px; }
+  .header-actions { gap: 8px; }
+}
+.deliver-pin { display: inline-flex; align-items: center; gap: 6px; }
