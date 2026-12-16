@@ -289,13 +289,13 @@ body { background-color: var(--paper); }
    Visual only: transforms, transitions, hover and reveal rules above are untouched.
    The bevel lives on ::after (not box-shadow) so the existing hover shadow swap can't remove it.
    ===================================================================== */
-.route, .hero-photo { color: #181818; background: #F4EFE6;
+.route, .hero-photo, .mosaic .tile-wrap { color: #181818; background: #F4EFE6;
   -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%);
   box-shadow: 0 16px 36px -8px rgba(24,24,24,.12), 0 4px 12px rgba(24,24,24,.05); }
 /* warm stone surface runs to the bottom edge (replaces the old dark band) */
 .route::before { background: linear-gradient(to bottom, rgba(244,239,230,0) 34%, rgba(240,234,223,.96) 62%, #EDE6DA 74%, #EDE6DA 100%); }
 /* molded glass edge + diagonal sheen */
-.route::after, .hero-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+.route::after, .hero-photo::after, .mosaic .tile-wrap::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
   background: linear-gradient(135deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.2) 100%);
   box-shadow: inset 0 1.5px 2px rgba(255,255,255,.85), inset 1.5px 0 2px rgba(255,255,255,.6), inset 0 -2px 4px rgba(24,24,24,.08); }
 .route h3 { color: #181818; }
@@ -306,7 +306,7 @@ body { background-color: var(--paper); }
   background: linear-gradient(145deg, rgba(255,255,255,.62), rgba(255,255,255,.22));
   -webkit-backdrop-filter: blur(10px) saturate(130%); backdrop-filter: blur(10px) saturate(130%);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(24,24,24,.10), 0 6px 14px -2px rgba(24,24,24,.14); }
-.route:nth-child(1) .round-arrow, .hero-photo .play {
+.route:nth-child(1) .round-arrow, .hero-photo .play, .mosaic .tile-arrow {
   background: var(--gloss-yellow);
   -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: var(--gloss-yellow-shadow); }
@@ -427,3 +427,30 @@ footer { width: 100%; border-radius: 0;
 .fact { border: 1px solid var(--glass-border); }
 /* pills / avatar: hairline so they stay visible on a white page */
 .activity, .avatar, .post-type { border: 1px solid var(--glass-border); }
+
+/* =====================================================================
+   Shop by Room cards: same liquid-glass family as the route cards.
+   Surface, backdrop blur, ambient shadow, bevel/sheen (::after) and the glossy mustard arrow
+   are shared with .route above. The brown floors are gone from the illustration copies
+   (images/nyto-room-*-stone.svg; originals untouched because Kit Finder still uses them).
+   ===================================================================== */
+.mosaic .tile-wrap { border-radius: var(--r-card); }
+/* info panel */
+.mosaic .tile-label { z-index: 2; background: rgba(255,255,255,.62) !important; border: 1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: inset 0 1.5px 2px rgba(255,255,255,.9), inset 1.5px 0 2px rgba(255,255,255,.6), inset 0 -2px 4px rgba(24,24,24,.08), 0 10px 24px -8px rgba(24,24,24,.16), 0 3px 8px rgba(24,24,24,.05); }
+.mosaic .tile-label strong { color: #181818; }
+.mosaic .tile-label span:not(.tile-arrow) { color: #4A4844; }
+/* arrow: shared glossy mustard (background + shadow from the shared rule), charcoal glyph */
+.mosaic .tile-arrow { color: #181818; border: 0; font-weight: 600; }
+
+/* phones: one large card per row (was a 2-column grid with tiny labels) */
+@media (max-width: 600px) {
+  .mosaic { grid-template-columns: 1fr; gap: 16px; }
+  .mosaic .tile-wrap, .mosaic .tile-wrap[data-room="bedroom"] { grid-column: auto; height: auto; aspect-ratio: 4 / 3; }
+  .mosaic .tile-wrap .ph { position: absolute; inset: 0; height: 100% !important; }
+  .mosaic .tile-label { left: 12px; right: 12px; bottom: 12px; padding: 10px 10px 10px 14px; justify-content: space-between; }
+  .mosaic .tile-label strong { font-size: 15px; }
+  .mosaic .tile-label span:not(.tile-arrow) { font-size: 12px; }
+  .mosaic .tile-arrow { width: 32px; height: 32px; font-size: 14px; }
+}
