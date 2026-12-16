@@ -20,6 +20,13 @@
     annBar.addEventListener('mouseenter', stop); annBar.addEventListener('mouseleave', start);
     annBar.addEventListener('focusin', stop); annBar.addEventListener('focusout', start);
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    var closeBtn = annBar.querySelector('.announce-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () {
+      stop();
+      try { sessionStorage.setItem('nytoAnnClosed', '1'); } catch (e) {}
+      document.documentElement.classList.add('ann-closed');
+      annBar.hidden = true;
+    });
     start();
   }
 

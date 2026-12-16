@@ -389,18 +389,20 @@
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
+<script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
 <body>
 
 <!-- Announcement bar (node 18:1870) -->
-<div class="announce" data-i="0" tabindex="0" role="region" aria-label="NYTO announcements">
+<div class="announce" id="announce" data-i="0" tabindex="0" role="region" aria-label="NYTO announcements">
   <ul class="announce-list">
-    <li class="is-active"><span class="star" aria-hidden="true">✦</span> Pan-India Delivery — Delivering Quality Products Safely Across India.</li>
-    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> Secure payments via UPI, credit/debit cards, EMI &amp; Pay Later</li>
-    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> ISO 9001 Certified — Committed to Quality, Reliability &amp; Customer Satisfaction.</li>
-    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> Free assembly on orders above ₹15,000 — or ₹500 off when you build it yourself</li>
+    <li class="is-active"><span class="star" aria-hidden="true">✦</span> Free assembly on orders above ₹15,000 — or ₹500 off when you build it yourself.</li>
+    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> Secure payments via UPI, credit/debit cards, EMI &amp; Pay Later.</li>
+    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> Pan-India delivery — Bringing quality products straight to your doorstep.</li>
+    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> ISO 9001 Certified — Committed to quality, reliability &amp; customer satisfaction.</li>
   </ul>
+  <button type="button" class="announce-close" aria-label="Dismiss announcement"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
 </div>
 
 <!-- Header (node 18:1875) -->
