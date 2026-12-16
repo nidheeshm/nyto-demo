@@ -35,6 +35,10 @@
   /* motion */
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  /* glossy mustard used by the route-01 arrow and the hero play button */
+  --gloss-yellow: radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 46%), linear-gradient(150deg, #FFD93D 0%, #F5C400 55%, #E2B200 100%);
+  --gloss-yellow-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1.5px 2px rgba(255,255,255,.8), inset 0 -2px 4px rgba(120,84,0,.22), 0 8px 16px -4px rgba(245,196,0,.5);
 }
 
 body { font-family: var(--sans); color: var(--ink); letter-spacing: -.011em; }
@@ -282,13 +286,13 @@ body { background-color: var(--paper); }
    Visual only: transforms, transitions, hover and reveal rules above are untouched.
    The bevel lives on ::after (not box-shadow) so the existing hover shadow swap can't remove it.
    ===================================================================== */
-.route { color: #181818; background: #F4EFE6;
+.route, .hero-photo { color: #181818; background: #F4EFE6;
   -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%);
   box-shadow: 0 16px 36px -8px rgba(24,24,24,.12), 0 4px 12px rgba(24,24,24,.05); }
 /* warm stone surface runs to the bottom edge (replaces the old dark band) */
 .route::before { background: linear-gradient(to bottom, rgba(244,239,230,0) 34%, rgba(240,234,223,.96) 62%, #EDE6DA 74%, #EDE6DA 100%); }
 /* molded glass edge + diagonal sheen */
-.route::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+.route::after, .hero-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
   background: linear-gradient(135deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.05) 45%, rgba(255,255,255,.2) 100%);
   box-shadow: inset 0 1.5px 2px rgba(255,255,255,.85), inset 1.5px 0 2px rgba(255,255,255,.6), inset 0 -2px 4px rgba(24,24,24,.08); }
 .route h3 { color: #181818; }
@@ -299,10 +303,10 @@ body { background-color: var(--paper); }
   background: linear-gradient(145deg, rgba(255,255,255,.62), rgba(255,255,255,.22));
   -webkit-backdrop-filter: blur(10px) saturate(130%); backdrop-filter: blur(10px) saturate(130%);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(24,24,24,.10), 0 6px 14px -2px rgba(24,24,24,.14); }
-.route:nth-child(1) .round-arrow {
-  background: radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 46%), linear-gradient(150deg, #FFD93D 0%, #F5C400 55%, #E2B200 100%);
+.route:nth-child(1) .round-arrow, .hero-photo .play {
+  background: var(--gloss-yellow);
   -webkit-backdrop-filter: none; backdrop-filter: none;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1.5px 2px rgba(255,255,255,.8), inset 0 -2px 4px rgba(120,84,0,.22), 0 8px 16px -4px rgba(245,196,0,.5); }
+  box-shadow: var(--gloss-yellow-shadow); }
 
 @media (max-width: 600px) {
   /* short 106px row cards: stronger stone wash so the dark text stays readable over the art */
@@ -346,4 +350,36 @@ body { background-color: var(--paper); }
   .mosaic .tile-wrap { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
   .mosaic .tile-wrap .ph { position: absolute; inset: 0; height: 100% !important; }
   .mosaic .tile-label { left: 16px; right: 16px; bottom: 16px; justify-content: space-between; }
+}
+
+/* =====================================================================
+   Hero card (right side): same liquid-glass family as the route cards.
+   Surface, bevel, sheen, ambient shadow and the glossy yellow are shared above.
+   The illustration's floor (brown, starts ~78% down) is covered by the same warm stone;
+   the bed sits above it so it stays intact.
+   ===================================================================== */
+.hero-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(244,239,230,0) 0, rgba(244,239,230,0) 76.5%, rgba(240,234,223,.88) 79.5%, #EDE6DA 82%, #EDE6DA 100%); }
+
+/* price pill */
+.hero-photo .chip-float { border-radius: 999px !important; color: #181818; background: rgba(255,255,255,.62) !important;
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: inset 0 1.5px 2px rgba(255,255,255,.9), inset 0 -1px 2px rgba(24,24,24,.06), 0 4px 12px rgba(24,24,24,.08); }
+
+/* "Watch the film" panel */
+.hero-photo .film-card { background: rgba(255,255,255,.62) !important; border: 1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: inset 0 1.5px 2px rgba(255,255,255,.9), inset 1.5px 0 2px rgba(255,255,255,.6), inset 0 -2px 4px rgba(24,24,24,.08), 0 10px 24px -8px rgba(24,24,24,.16), 0 3px 8px rgba(24,24,24,.05); }
+.hero-photo .film-card strong { color: #181818; }
+.hero-photo .film-card span { color: #4A4844; }
+.hero-photo .play { color: #181818 !important; font-size: 15px; padding-left: 3px; border: 0 !important; }
+
+/* Stacked layouts (<=1200px): give the card a fixed 4:3 ratio (the illustration's own) instead of a fixed
+   480px height, so the illustration keeps the same framing and nothing is squeezed or cropped differently. */
+@media (max-width: 1200px) {
+  .hero-photo { height: auto; aspect-ratio: 4 / 3; max-width: 800px; margin-inline: auto; }
+}
+/* phones and small tablets: squarer card so the film panel sits fully on the stone area below the bed */
+@media (max-width: 700px) {
+  .hero-photo { aspect-ratio: 1 / 1; max-width: none; }
 }
