@@ -308,3 +308,42 @@ body { background-color: var(--paper); }
   /* short 106px row cards: stronger stone wash so the dark text stays readable over the art */
   .route::before { background: linear-gradient(to right, rgba(244,239,230,.94) 0%, rgba(244,239,230,.8) 55%, rgba(237,230,218,.55) 100%); }
 }
+
+/* =====================================================================
+   Shop by room — responsive fix
+   Root cause: at <=1200px index.html turned .mosaic into a column with auto height, but the tiles
+   are `flex:1; min-height:0` with a 100%-height image, so each collapsed to ~32px and the absolutely
+   positioned labels stacked at the left.
+   Desktop (>=1024): restore the asymmetric composition.  Tablet (601-1023): 2-column grid with
+   real aspect ratios.  Mobile (<=600): unchanged (existing 2-col grid in index.html).
+   ===================================================================== */
+@media (min-width: 1024px) {
+  .mosaic { flex-direction: row; flex-wrap: nowrap; height: 568px; }
+}
+/* narrow desktop: the two small Kids/Kitchen tiles are ~130px wide, so tighten their labels */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .mosaic .tile-label { left: 8px; right: 8px; bottom: 8px; padding: 6px 6px 6px 10px; gap: 6px; }
+  .mosaic .tile-label strong { font-size: 13px; }
+  .mosaic .tile-label span { font-size: 11px; }
+  .mosaic .tile-label { justify-content: space-between; }
+  .mosaic .tile-label > div { min-width: 0; }
+  .mosaic .tile-arrow { width: 26px; height: 26px; flex: none; }
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  .shop-head { align-items: flex-end; gap: 24px; }
+  .shop-head .title { width: auto; flex: 1 1 0; min-width: 0; }
+  .shop-head .link-right { flex: none; white-space: nowrap; }
+
+  /* one scrollable row of filters, never wrapping */
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -48px; padding: 0 48px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters .chip { flex: none; white-space: nowrap; }
+
+  /* equal two-column grid: Bedroom|Living, Dining|Work, Kids|Kitchen (DOM order) */
+  .mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; height: auto; flex-direction: row; }
+  .mosaic .col, .mosaic .row { display: contents; }
+  .mosaic .tile-wrap { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .mosaic .tile-wrap .ph { position: absolute; inset: 0; height: 100% !important; }
+  .mosaic .tile-label { left: 16px; right: 16px; bottom: 16px; justify-content: space-between; }
+}
