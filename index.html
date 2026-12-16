@@ -95,8 +95,6 @@
   .film-card span { font-size: 12px; color: var(--muted); }
 
   /* Trust band */
-  .trust { background: var(--subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 120px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-  .trust span.dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
 
   /* Section header */
   .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
@@ -259,7 +257,7 @@
   .chat-fab { position: fixed; right: 32px; bottom: 32px; background: var(--forest); color: var(--inverse); border-radius: 999px; padding: 14px 20px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(31,36,38,.2); z-index: 10; }
 
   @media (max-width: 1200px) {
-    .wrap, .hero, .routes-sec, .why, .kits, .shop, .moving, .board, .questions, .grow, .maker, .trust, .header, footer { padding-left: 48px; padding-right: 48px; }
+    .wrap, .hero, .routes-sec, .why, .kits, .shop, .moving, .board, .questions, .grow, .maker, .header, footer { padding-left: 48px; padding-right: 48px; }
     .hero { flex-direction: column; }
     .hero-photo { width: 100%; height: 480px; }
     .hero-title { font-size: 56px; line-height: 62px; }
@@ -267,7 +265,6 @@
     .joint, .grow .ph, .moving-card .ph { width: 100%; }
     .header .nav-left, .header-actions { width: auto; }
     .header .nav-left { display: none; }
-    .trust { overflow-x: auto; height: auto; padding: 16px 48px; gap: 16px; }
     .mosaic { height: auto; flex-wrap: wrap; }
   }
 
@@ -301,8 +298,6 @@
     .film-card strong { font-size: 14px; }
     .play { width: 36px; height: 36px; }
 
-    .trust { display: grid; grid-template-columns: 1fr 1fr; height: auto; padding: 16px; gap: 12px; font-size: 13px; overflow: visible; }
-    .trust span.dot { display: none; }
 
     .routes-sec, .why, .kits, .shop, .moving, .board, .questions { padding-left: 16px; padding-right: 16px; padding-top: 48px; }
     .shop { padding-bottom: 48px; }
@@ -399,7 +394,14 @@
 <body>
 
 <!-- Announcement bar (node 18:1870) -->
-<div class="announce">✦ &nbsp;Free assembly on orders above ₹15,000 — or ₹500 off when you build it yourself</div>
+<div class="announce" data-i="0" tabindex="0" role="region" aria-label="NYTO announcements">
+  <ul class="announce-list">
+    <li class="is-active"><span class="star" aria-hidden="true">✦</span> Pan-India Delivery — Delivering Quality Products Safely Across India.</li>
+    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> Secure payments via UPI, credit/debit cards, EMI &amp; Pay Later</li>
+    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> ISO 9001 Certified — Committed to Quality, Reliability &amp; Customer Satisfaction.</li>
+    <li aria-hidden="true"><span class="star" aria-hidden="true">✦</span> Free assembly on orders above ₹15,000 — or ₹500 off when you build it yourself</li>
+  </ul>
+</div>
 
 <!-- Header (node 18:1875) -->
 <!-- Lucide outline icons (ISC licence), defined once and reused with <use> -->
@@ -463,15 +465,6 @@
     </div>
   </div>
 </section>
-
-<!-- Trust band (node 18:1958) -->
-<div class="trust">
-  <span>🔧 Free assembly or ₹500 off</span><span class="dot"></span>
-  <span>🛡 Parts replaced free</span><span class="dot"></span>
-  <span>▭ UPI, cards, EMI, pay later</span><span class="dot"></span>
-  <span>🚚 Pan-India delivery</span><span class="dot"></span>
-  <span>🏅 ISO 9001 certified</span>
-</div>
 
 <!-- Where are you starting (node 18:2005) -->
 <section class="routes-sec">

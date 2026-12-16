@@ -70,7 +70,6 @@ h1, h2, h2.display, .kits-head h2, .shop-head h2, .board-head h2, .questions h2,
 .link:hover::after { transform: scaleX(1); }
 
 /* ---------- Header: sticky frosted bar ---------- */
-.announce { background: var(--ink) !important; color: #fff; }
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.82) !important; border-bottom: 1px solid var(--border);
   -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
   transition: height .35s var(--ease-out), box-shadow .35s; }
@@ -102,7 +101,7 @@ h1, h2, h2.display, .kits-head h2, .shop-head h2, .board-head h2, .questions h2,
 .play { border-color: var(--ink) !important; color: var(--ink) !important; background: var(--clay) !important; border: 0 !important; }
 .activity { background: var(--subtle); }
 .activity .dot { background: var(--success) !important; animation: pulse 2s infinite; }
-.trust, .grow, .maker, footer { background: var(--subtle) !important; border-color: transparent !important; }
+.grow, .maker, footer { background: var(--subtle) !important; border-color: transparent !important; }
 .route::before { background: linear-gradient(to bottom, rgba(23,23,23,0) 35%, rgba(23,23,23,.82)) !important; }
 .route .num { color: var(--ink) !important; border-radius: var(--r-pill) !important; }
 .round-arrow, .carousel-btn, .tile-arrow { border-radius: var(--r-pill); transition: transform .35s var(--spring), background .2s; }
@@ -241,3 +240,29 @@ body { background-color: var(--paper); }
   .header-actions { gap: 8px; }
 }
 .deliver-pin { display: inline-flex; align-items: center; gap: 6px; }
+
+/* =====================================================================
+   Rotating announcement bar (4 messages, one every 2s, cross-fade + colour shift)
+   All backgrounds are dark; white text is >= 4.5:1 on each (15:1 or better).
+   ===================================================================== */
+.announce { background: #181818; color: #fff; min-height: 40px; height: auto; line-height: 1.4; padding: 0 16px; text-align: center;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; letter-spacing: -.005em;
+  transition: background-color .35s ease; }
+.announce[data-i="0"] { background-color: #181818; }
+.announce[data-i="1"] { background-color: #26211D; }
+.announce[data-i="2"] { background-color: #1E2923; }
+.announce[data-i="3"] { background-color: #1A1D24; }
+.announce:focus-visible { outline: 2px solid #F5C400; outline-offset: -3px; border-radius: 0; }
+.announce-list { list-style: none; display: grid; width: 100%; max-width: 1200px; }
+.announce-list li { grid-area: 1 / 1; align-self: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transform: translateY(4px); visibility: hidden;
+  transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s; }
+.announce-list li.is-active { opacity: 1; transform: none; visibility: visible; transition: opacity .28s ease .12s, transform .28s ease .12s, visibility 0s; }
+.announce .star { color: #F5C400; margin-right: 4px; }
+@media (max-width: 600px) {
+  .announce { min-height: 44px; padding: 6px 16px; font-size: 12px; }
+  .announce-list li { white-space: normal; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announce, .announce-list li { transition: none !important; transform: none !important; }
+}

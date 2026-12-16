@@ -5,6 +5,24 @@
   var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
 
+
+  // announcement bar: rotate every 2s; paused on hover / focus / hidden tab
+  var annBar = document.querySelector('.announce');
+  if (annBar) {
+    var items = [].slice.call(annBar.querySelectorAll('.announce-list li')), cur = 0, timer = null;
+    var show = function (n) {
+      items[cur].classList.remove('is-active'); items[cur].setAttribute('aria-hidden', 'true');
+      cur = n; items[cur].classList.add('is-active'); items[cur].removeAttribute('aria-hidden');
+      annBar.setAttribute('data-i', String(cur));
+    };
+    var start = function () { if (!timer && items.length > 1) timer = setInterval(function () { show((cur + 1) % items.length); }, 2000); };
+    var stop = function () { clearInterval(timer); timer = null; };
+    annBar.addEventListener('mouseenter', stop); annBar.addEventListener('mouseleave', start);
+    annBar.addEventListener('focusin', stop); annBar.addEventListener('focusout', start);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  }
+
   // header menu drawer (tablet): toggle, close on link / Escape / outside click
   var menuBtn = document.querySelector('.menu-btn'), drawer = document.getElementById('navDrawer');
   if (menuBtn && drawer) {
@@ -46,7 +64,7 @@
 
   // scroll-triggered reveals with stagger inside groups
   var groups = '.routes,.stat-row,.stats,.kit-row,.posts,.mosaic .row,.mosaic .col,.timeline,.foot-links,.gallery,.steps,.facts,.parts';
-  var singles = '.sec-head,.joint,.kit.featured,.moving-card,.biz,.faq,.q-left,.board-head,.kits-head,.shop-head,.foot-top,.inbox>*,.detail>*,.trust,.grow-copy,.hero-copy .lede';
+  var singles = '.sec-head,.joint,.kit.featured,.moving-card,.biz,.faq,.q-left,.board-head,.kits-head,.shop-head,.foot-top,.inbox>*,.detail>*,.grow-copy,.hero-copy .lede';
   var targets = [];
   $(groups).forEach(function (g) {
     Array.prototype.slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--d', (i * 0.09) + 's'); targets.push(c); });
