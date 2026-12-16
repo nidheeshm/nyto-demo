@@ -105,7 +105,7 @@ h1, h2, h2.display, .kits-head h2, .shop-head h2, .board-head h2, .questions h2,
 .play { border-color: var(--ink) !important; color: var(--ink) !important; background: var(--clay) !important; border: 0 !important; }
 .activity { background: var(--subtle); }
 .activity .dot { background: var(--success) !important; animation: pulse 2s infinite; }
-.grow, .maker, footer { background: var(--subtle) !important; border-color: transparent !important; }
+.grow, .maker { background: var(--subtle) !important; border-color: transparent !important; }
 .route .num { color: var(--ink) !important; border-radius: var(--r-pill) !important; }
 .round-arrow, .carousel-btn, .tile-arrow { border-radius: var(--r-pill); transition: transform .35s var(--spring), background .2s; }
 .route:hover .round-arrow, .tile-wrap:hover .tile-arrow, .carousel-btn:hover { background: var(--clay) !important; transform: scale(1.1) rotate(-8deg); }
@@ -382,4 +382,24 @@ body { background-color: var(--paper); }
 /* phones and small tablets: squarer card so the film panel sits fully on the stone area below the bed */
 @media (max-width: 700px) {
   .hero-photo { aspect-ratio: 1 / 1; max-width: none; }
+}
+
+/* =====================================================================
+   Footer: clean frosted-glass surface (surface styling only).
+   The footer sits in normal document flow at the end of the page, so the glass has no
+   scrolling content behind it; it reads as a light translucent white over the page.
+   Structure, type, spacing, links and hover states are untouched. No pseudo-elements.
+   ===================================================================== */
+footer { width: 100%; border-radius: 0;
+  background: rgba(255,255,255,.45) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(0,0,0,.06) !important;
+  box-shadow: 0 -4px 24px rgba(0,0,0,.03); }
+.foot-divider { background: rgba(0,0,0,.08); }
+
+/* Tablet (601-1023px): let footer rows wrap instead of overlapping or touching the edge.
+   Desktop and phone arrangements are unchanged. */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .foot-top { flex-wrap: wrap; row-gap: 40px; }
+  .foot-bottom { flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
 }
