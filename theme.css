@@ -460,3 +460,31 @@ footer { width: 100%; border-radius: 0;
   .mosaic .tile-label span:not(.tile-arrow) { font-size: 12px; }
   .mosaic .tile-arrow { width: 32px; height: 32px; font-size: 14px; }
 }
+
+/* "Three ways into NYTO": PANTONE 7406 C on hover / press / keyboard focus of the arrow buttons */
+.route:hover .round-arrow, .route:focus-visible .round-arrow, .route:active .round-arrow { background: #F1C400 !important; }
+.route:focus-visible { outline: 2px solid #F1C400; outline-offset: 3px; }
+
+/* Tablet. At 601-1200px the stacked cards collapsed to a ~106px strip (flex:1 in a column ignores the 480px height).
+   901-1200px: keep the three-card row. 601-900px: three full-width cards with the text on the left and the artwork on the right,
+   the same arrangement phones use, so the illustrations are never squeezed into narrow columns. */
+@media (min-width: 601px) and (max-width: 1200px) {
+  .route .num { top: 16px; left: 16px; font-size: 13px; padding: 5px 10px; }
+  .route h3 { font-size: 22px; line-height: 28px; }
+  .route p { font-size: 13px; line-height: 18px; }
+  .route-body { gap: 10px; }
+  .route-body .round-arrow { width: 40px; height: 40px; font-size: 15px; flex: none; }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .routes { flex-direction: row; gap: 16px; }
+  .route { flex: 1 1 0; min-width: 0; height: 420px; padding: 20px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .routes { flex-direction: column; gap: 14px; }
+  .route { flex: none; height: 210px; padding: 20px; }
+  .route img { left: auto; width: 62%; object-position: 50% 30%; }
+  .route::before { background: linear-gradient(to right, #F4EFE6 0, rgba(244,239,230,.97) 38%, rgba(244,239,230,0) 60%); }
+}
+
+/* compact hand-off from the three route cards to the next section (desktop + tablet) */
+@media (min-width: 601px) { .routes-sec + .why { padding-top: 24px; } }

@@ -39,11 +39,11 @@
 @media (prefers-reduced-motion: reduce) { .feat-card, .feat-ico { transition: none; } .feat-card:hover { transform: none; } }
 
 /* Desktop + tablet only (>=601px; phones keep their original dividers and spacing):
-   - no hairline above or below the trust section, tucked up under the hero, ~20px before "Where are you starting"
+   - no hairline above or below the trust section, tucked up under the hero; one hairline above "Where are you starting" with ~20px on each side
    - the hero divider moves from above the price row to below it */
 @media (min-width: 601px) {
   .feat-sec { padding: 28px 120px 0; gap: 20px; border-top: 0; border-bottom: 0; }
-  .feat-sec + .routes-sec { padding-top: 20px; }
+  .feat-sec + .routes-sec { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }   /* the one divider above "Where are you starting" */
   .hero { padding-bottom: 32px; }
   .facts { border-top: 0; padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 }
