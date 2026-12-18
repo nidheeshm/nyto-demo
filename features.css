@@ -1,21 +1,20 @@
 /* =====================================================================
-   "Built to last. Easy to trust." (below the hero): ONE row of 8 compact, complete cards.
-   >= 1366px: static 8-column grid. Below: the same single row is a native horizontal scroller
-   (swipe / trackpad / drag / keyboard, snap) that features.js also advances by itself, pausing on any interaction.
-   Tokens from theme.css: --clay, --glass-*, --sage-tint.
+   "Built to last. Easy to trust." (below the hero): 8 compact cards, never a scroller.
+   >=1280px: one 8-column row. 768-1279px: 4 columns. <768px: 2 columns (all cards stay visible).
+   Accent: PANTONE 7406 C (#F1C400) on hover / keyboard focus. Tokens: --glass-*, --sage-tint.
+   The only full-width hairline in hero -> trust -> routes is this section's top border (directly under the hero's price row).
    ===================================================================== */
-.feat-sec { display: flex; flex-direction: column; gap: 32px; padding: 64px 120px; box-sizing: border-box;
+.feat-sec { display: flex; flex-direction: column; gap: 20px; padding: 28px 120px 0; box-sizing: border-box; --feat-accent: #F1C400;
   background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+  border-top: 1px solid var(--glass-border); }
 
 .feat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.feat-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #4A4844; }
+.feat-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #4A4844; }
 .feat-eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--clay); }
 .feat-head h2 { margin: 0; font-size: 36px; line-height: 42px; font-weight: 600; letter-spacing: -.03em; color: #181818; }
 .feat-head p { margin: 0; max-width: 560px; text-wrap: balance; font-size: 15px; line-height: 24px; color: #4A4844; text-align: right; }
 
 .feat-viewport { min-width: 0; }
-.feat-viewport:focus-visible { outline: 2px solid #181818; outline-offset: 4px; border-radius: 12px; }
 .feat-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
 
 .feat-card { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; padding: 10px; border-radius: 14px;
@@ -28,28 +27,18 @@
 .feat-card p { margin: 2px 0 0; font-size: 10px; line-height: 14px; color: #4A4844; overflow-wrap: break-word; }
 
 @media (hover: hover) {
-  .feat-card:hover { transform: translateY(-2px); border-color: var(--clay); box-shadow: 0 8px 20px -8px rgba(24,24,24,.16); }
+  .feat-card:hover { transform: translateY(-2px); border-color: var(--feat-accent); box-shadow: 0 8px 20px -8px rgba(24,24,24,.16); }
   .feat-card:hover .feat-ico { background: var(--clay); }
 }
 
-@media (max-width: 1200px) { .feat-sec { padding: 56px 48px; } }
-@media (max-width: 900px)  { .feat-head { flex-direction: column; align-items: flex-start; gap: 14px; } .feat-head p { text-align: left; max-width: none; } }
+@media (max-width: 1279px) { .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1200px) { .feat-sec { padding: 24px 48px 0; } }
+@media (max-width: 900px)  { .feat-head { flex-direction: column; align-items: flex-start; gap: 12px; } .feat-head p { text-align: left; max-width: none; } }
+@media (max-width: 767px)  { .feat-sec { padding: 20px 16px 0; gap: 16px; } .feat-head h2 { font-size: 28px; line-height: 34px; } .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (hover: none) { .feat-card:active { border-color: var(--feat-accent); } .feat-card:active .feat-ico { background: var(--clay); } }
+@media (prefers-reduced-motion: reduce) { .feat-card, .feat-ico { transition: none; } .feat-card:hover { transform: none; } }
 
-/* below 1366px: one native horizontal scroller; cards keep a controlled width (never shrink) */
-@media (max-width: 1365px) {
-  .feat-viewport { overflow-x: auto; overflow-y: hidden; padding: 4px 2px 10px; margin: -4px -2px -10px;   /* room for hover lift + shadow */
-    scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; cursor: grab; }
-  .feat-viewport::-webkit-scrollbar { display: none; }
-  .feat-viewport.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-  .feat-viewport.is-auto { scroll-snap-type: none; }          /* snap would fight the programmatic motion */
-  .feat-grid { display: flex; flex-wrap: nowrap; width: max-content; gap: 0; }
-  .feat-card { flex: 0 0 auto; width: 148px; margin-right: 8px; scroll-snap-align: start; }
-}
-@media (max-width: 599px) {
-  .feat-sec { padding: 40px 16px; gap: 24px; }
-  .feat-head h2 { font-size: 28px; line-height: 34px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .feat-card, .feat-ico { transition: none; }
-  .feat-card:hover { transform: none; }
-}
+/* tighter hand-off to "Where are you starting" (about 20px, was ~170px) and a snug bottom edge on the hero */
+.feat-sec + .routes-sec { padding-top: 20px; }
+.hero { padding-bottom: 32px; }
+@media (max-width: 767px) { .hero { padding-bottom: 28px; } }
