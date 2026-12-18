@@ -2,11 +2,11 @@
    "Built to last. Easy to trust." (below the hero): 8 compact cards, never a scroller.
    >=1280px: one 8-column row. 768-1279px: 4 columns. <768px: 2 columns (all cards stay visible).
    Accent: PANTONE 7406 C (#F1C400) on hover / keyboard focus. Tokens: --glass-*, --sage-tint.
-   The only full-width hairline in hero -> trust -> routes is this section's top border (directly under the hero's price row).
+   No hairline above this section; the hero's only divider sits under the price row (.facts).
    ===================================================================== */
 .feat-sec { display: flex; flex-direction: column; gap: 20px; padding: 28px 120px 0; box-sizing: border-box; --feat-accent: #F1C400;
   background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border-top: 1px solid var(--glass-border); }
+  border-top: 0; }
 
 .feat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .feat-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #4A4844; }
@@ -42,3 +42,6 @@
 .feat-sec + .routes-sec { padding-top: 20px; }
 .hero { padding-bottom: 32px; }
 @media (max-width: 767px) { .hero { padding-bottom: 28px; } }
+
+/* hero: the divider moves from above the price row to below it */
+.facts { border-top: 0; padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
