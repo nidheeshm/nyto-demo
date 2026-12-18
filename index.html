@@ -389,6 +389,7 @@
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="features.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -465,6 +466,50 @@
       <div class="play">▶</div>
       <div><strong>Watch the film</strong><span>4 min · see how a NYTO bed goes together</span></div>
     </div>
+  </div>
+</section>
+
+<!-- Features & trust (carousel: features.css / features.js) -->
+<section class="feat-sec" id="features" aria-labelledby="feat-title">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M3 8.5v7M21 8.5v7M6 12h12"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+  </svg>
+  <div class="sec-head">
+    <div class="title">
+      <div class="eyebrow">Built to be trusted</div>
+      <h2 class="display" id="feat-title">Built to last. Easy to trust.</h2>
+    </div>
+    <p class="intro">A load-tested steel frame, tool-free assembly and doorstep delivery across India, with support that stays after the sale.</p>
+  </div>
+  <div class="feat" data-feat>
+    <div class="feat-deck">
+      <div class="feat-viewport" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Features and trust. Use the left and right arrow keys to browse.">
+        <ul class="feat-track">
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-dumbbell"/></svg></span><span class="feat-num" aria-hidden="true">01</span><h3>Strong</h3><p>Steel pipe frame, load tested.</p></li>
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="feat-num" aria-hidden="true">02</span><h3>Tool-free</h3><p>Built in about 20 minutes.</p></li>
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><span class="feat-num" aria-hidden="true">03</span><h3>Delivered to you</h3><p>Pan-India · Check your pincode.</p></li>
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-award"/></svg></span><span class="feat-num" aria-hidden="true">04</span><h3>Made right</h3><p>ISO 9001 certified factory.</p></li>
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-hammer"/></svg></span><span class="feat-num" aria-hidden="true">05</span><h3>Free assembly</h3><p>Or take ₹500 off your order.</p></li>
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="feat-num" aria-hidden="true">06</span><h3>Parts replaced free</h3><p>Hassle-free replacement support.</p></li>
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-card"/></svg></span><span class="feat-num" aria-hidden="true">07</span><h3>Flexible payments</h3><p>UPI, cards, EMI and pay later.</p></li>
+        <li class="feat-card"><span class="feat-ico"><svg aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="feat-num" aria-hidden="true">08</span><h3>Pan-India shipping</h3><p>Reliable doorstep delivery across India.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="feat-bar">
+      <div class="feat-progress" aria-hidden="true"><span class="feat-thumb"></span></div>
+      <div class="feat-controls">
+        <button type="button" class="carousel-btn" data-feat-prev aria-label="Previous cards">←</button>
+        <button type="button" class="carousel-btn" data-feat-next aria-label="Next cards">→</button>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-feat-live></p>
   </div>
 </section>
 
@@ -816,5 +861,6 @@
   }));
 </script>
 <script src="motion.js" defer></script>
+<script src="features.js" defer></script>
 </body>
 </html>

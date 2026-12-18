@@ -1,0 +1,49 @@
+/* =====================================================================
+   Features & Trust section (below the hero). Uses theme.css tokens:
+   --r-card, --ink, --muted, --ease-out, --spring, --glass-bg/-blur/-border/-shadow.
+   Carousel logic lives in features.js.
+   ===================================================================== */
+.feat-sec { padding: 0 120px; display: flex; flex-direction: column; gap: 40px; overflow-x: clip; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.feat { --gap: 20px; --per: 4; }
+@media (max-width: 1279px) { .feat { --per: 3; } }
+@media (max-width: 899px)  { .feat { --per: 2; } }
+@media (max-width: 599px)  { .feat { --per: 1; --gap: 16px; } }
+
+/* the viewport clips the track; padding + negative margin leave room for the hover lift and shadows */
+.feat-viewport { overflow: hidden; padding: 24px 14px; margin: -24px -14px; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; border-radius: var(--r-card); }
+.feat-viewport.is-drag { cursor: grabbing; }
+.feat-viewport:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.feat-deck { transform-origin: 50% 100%; }
+.feat-track { position: relative; display: flex; gap: var(--gap); margin: 0; padding: 0; list-style: none; will-change: transform; }
+
+.feat-card { flex: none; width: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); min-height: 224px; box-sizing: border-box;
+  position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-card);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .3s; }
+.feat-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: #F4EFE6;
+  box-shadow: inset 0 1.5px 2px rgba(255,255,255,.85), inset 0 -2px 4px rgba(24,24,24,.06); transition: transform .45s var(--spring); }
+.feat-ico svg { width: 24px; height: 24px; fill: none; stroke: #181818; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.feat-num { position: absolute; top: 24px; right: 24px; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: #4A4844; opacity: .6; }
+.feat-card h3 { margin: auto 0 0; padding-top: 28px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.03em; color: #181818; }
+.feat-card p { margin: 6px 0 0; font-size: 15px; line-height: 22px; color: #4A4844; }
+
+@media (hover: hover) {
+  .feat-card:hover { transform: translateY(-4px); border-color: rgba(0,0,0,.12); box-shadow: 0 16px 36px -10px rgba(24,24,24,.14), 0 4px 12px rgba(24,24,24,.05); }
+  .feat-card:hover .feat-ico { transform: rotate(-8deg) scale(1.05); }
+}
+
+/* progress + controls */
+.feat-bar { display: flex; align-items: center; gap: 24px; margin-top: 8px; }
+.feat-progress { flex: 1; height: 3px; border-radius: 3px; background: rgba(0,0,0,.08); position: relative; overflow: hidden; }
+.feat-thumb { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; background: #181818; transition: transform .6s var(--ease-out); }
+.feat-controls { display: flex; gap: 12px; }
+
+@media (max-width: 1200px) { .feat-sec { padding-left: 48px; padding-right: 48px; } }
+@media (max-width: 600px)  { .feat-sec { padding-left: 16px; padding-right: 16px; gap: 28px; } .feat-card { min-height: 200px; padding: 20px; } .feat-num { top: 20px; right: 20px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .feat-card, .feat-ico, .feat-thumb { transition: none; }
+}
