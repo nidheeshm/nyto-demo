@@ -2,11 +2,11 @@
    "Built to last. Easy to trust." (below the hero): 8 compact cards, never a scroller.
    >=1280px: one 8-column row. 768-1279px: 4 columns. <768px: 2 columns (all cards stay visible).
    Accent: PANTONE 7406 C (#F1C400) on hover / keyboard focus. Tokens: --glass-*, --sage-tint.
-   No hairline above this section; the hero's only divider sits under the price row (.facts).
+   Dividers/spacing: see the last block (desktop + tablet only).
    ===================================================================== */
-.feat-sec { display: flex; flex-direction: column; gap: 20px; padding: 28px 120px 0; box-sizing: border-box; --feat-accent: #F1C400;
+.feat-sec { display: flex; flex-direction: column; gap: 24px; padding: 40px 16px; box-sizing: border-box; --feat-accent: #F1C400;
   background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border-top: 0; }
+  border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
 
 .feat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .feat-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #4A4844; }
@@ -28,20 +28,24 @@
 
 @media (hover: hover) {
   .feat-card:hover { transform: translateY(-2px); border-color: var(--feat-accent); box-shadow: 0 8px 20px -8px rgba(24,24,24,.16); }
-  .feat-card:hover .feat-ico { background: var(--clay); }
+  .feat-card:hover .feat-ico { background: var(--feat-accent); }
 }
 
 @media (max-width: 1279px) { .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 1200px) { .feat-sec { padding: 24px 48px 0; } }
+
 @media (max-width: 900px)  { .feat-head { flex-direction: column; align-items: flex-start; gap: 12px; } .feat-head p { text-align: left; max-width: none; } }
-@media (max-width: 767px)  { .feat-sec { padding: 20px 16px 0; gap: 16px; } .feat-head h2 { font-size: 28px; line-height: 34px; } .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (hover: none) { .feat-card:active { border-color: var(--feat-accent); } .feat-card:active .feat-ico { background: var(--clay); } }
+@media (max-width: 767px)  { .feat-head h2 { font-size: 28px; line-height: 34px; } .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (hover: none) { .feat-card:active { border-color: var(--feat-accent); } .feat-card:active .feat-ico { background: var(--feat-accent); } }
 @media (prefers-reduced-motion: reduce) { .feat-card, .feat-ico { transition: none; } .feat-card:hover { transform: none; } }
 
-/* tighter hand-off to "Where are you starting" (about 20px, was ~170px) and a snug bottom edge on the hero */
-.feat-sec + .routes-sec { padding-top: 20px; }
-.hero { padding-bottom: 32px; }
-@media (max-width: 767px) { .hero { padding-bottom: 28px; } }
-
-/* hero: the divider moves from above the price row to below it */
-.facts { border-top: 0; padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+/* Desktop + tablet only (>=601px; phones keep their original dividers and spacing):
+   - no hairline above or below the trust section, tucked up under the hero, ~20px before "Where are you starting"
+   - the hero divider moves from above the price row to below it */
+@media (min-width: 601px) {
+  .feat-sec { padding: 28px 120px 0; gap: 20px; border-top: 0; border-bottom: 0; }
+  .feat-sec + .routes-sec { padding-top: 20px; }
+  .hero { padding-bottom: 32px; }
+  .facts { border-top: 0; padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+}
+@media (min-width: 601px) and (max-width: 1200px) { .feat-sec { padding: 24px 48px 0; } }
+@media (min-width: 601px) and (max-width: 767px) { .feat-sec { gap: 16px; } }
