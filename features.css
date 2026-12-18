@@ -1,8 +1,8 @@
 /* =====================================================================
-   "Built to last. Easy to trust." (below the hero): ONE row of 8 complete cards at every size.
-   >= 1366px: static 8-column grid. Below that the cards keep their full size in a single track that
-   moves on its own (seamless loop, transform only; features.js adds the duplicate set and the speed).
-   Tokens from theme.css: --clay, --r-card, --glass-bg/-blur/-border, --sage-tint.
+   "Built to last. Easy to trust." (below the hero): ONE row of 8 compact, complete cards.
+   >= 1366px: static 8-column grid. Below: the same single row is a native horizontal scroller
+   (swipe / trackpad / drag / keyboard, snap) that features.js also advances by itself, pausing on any interaction.
+   Tokens from theme.css: --clay, --glass-*, --sage-tint.
    ===================================================================== */
 .feat-sec { display: flex; flex-direction: column; gap: 32px; padding: 64px 120px; box-sizing: border-box;
   background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
@@ -16,17 +16,16 @@
 
 .feat-viewport { min-width: 0; }
 .feat-viewport:focus-visible { outline: 2px solid #181818; outline-offset: 4px; border-radius: 12px; }
-.feat-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; }
-.feat-card { min-width: 0; }
+.feat-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
 
-.feat-card { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-height: 168px; padding: 16px; border-radius: 20px;
+.feat-card { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; padding: 10px; border-radius: 14px;
   background: #fff; border: 1px solid rgba(245,196,0,.32); box-shadow: 0 1px 2px rgba(24,24,24,.03);
   transition: transform .18s ease-out, border-color .18s ease-out, box-shadow .18s ease-out; }
-.feat-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--sage-tint); transition: background-color .18s ease-out; }
-.feat-ico svg { width: 22px; height: 22px; fill: none; stroke: #181818; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.feat-num { position: absolute; top: 16px; right: 16px; font-size: 13px; line-height: 1; color: #4A4844; opacity: .7; }
-.feat-card h3 { margin: auto 0 0; padding-top: 20px; font-size: 15px; line-height: 21px; font-weight: 600; letter-spacing: -.01em; color: #181818; }
-.feat-card p { margin: 4px 0 0; font-size: 13px; line-height: 19px; color: #4A4844; }
+.feat-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--sage-tint); transition: background-color .18s ease-out; }
+.feat-ico svg { width: 17px; height: 17px; fill: none; stroke: #181818; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.feat-num { position: absolute; top: 10px; right: 10px; font-size: 10px; line-height: 1; color: #4A4844; opacity: .6; }
+.feat-card h3 { margin: auto 0 0; padding-top: 10px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: -.01em; color: #181818; overflow-wrap: break-word; }
+.feat-card p { margin: 2px 0 0; font-size: 10px; line-height: 14px; color: #4A4844; overflow-wrap: break-word; }
 
 @media (hover: hover) {
   .feat-card:hover { transform: translateY(-2px); border-color: var(--clay); box-shadow: 0 8px 20px -8px rgba(24,24,24,.16); }
@@ -36,24 +35,21 @@
 @media (max-width: 1200px) { .feat-sec { padding: 56px 48px; } }
 @media (max-width: 900px)  { .feat-head { flex-direction: column; align-items: flex-start; gap: 14px; } .feat-head p { text-align: left; max-width: none; } }
 
-/* below 1366px: one single-row track of full-size cards; the track slides sideways by itself */
+/* below 1366px: one native horizontal scroller; cards keep a controlled width (never shrink) */
 @media (max-width: 1365px) {
-  .feat-viewport { overflow: hidden; padding: 8px 0; margin: -8px 0; }   /* room for the hover lift and shadow */
-  .feat-grid { display: flex; width: max-content; gap: 0; }
-  .feat-card { flex: none; width: 220px; margin-right: 12px; }
-  .feat-grid.is-marquee { animation: feat-marquee var(--feat-dur, 45s) linear infinite; will-change: transform; }
-  .feat-viewport:hover .feat-grid.is-marquee, .feat-viewport:focus-within .feat-grid.is-marquee { animation-play-state: paused; }
+  .feat-viewport { overflow-x: auto; overflow-y: hidden; padding: 4px 2px 10px; margin: -4px -2px -10px;   /* room for hover lift + shadow */
+    scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; cursor: grab; }
+  .feat-viewport::-webkit-scrollbar { display: none; }
+  .feat-viewport.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .feat-viewport.is-auto { scroll-snap-type: none; }          /* snap would fight the programmatic motion */
+  .feat-grid { display: flex; flex-wrap: nowrap; width: max-content; gap: 0; }
+  .feat-card { flex: 0 0 auto; width: 148px; margin-right: 8px; scroll-snap-align: start; }
 }
-@keyframes feat-marquee { to { transform: translateX(-50%); } }
 @media (max-width: 599px) {
   .feat-sec { padding: 40px 16px; gap: 24px; }
   .feat-head h2 { font-size: 28px; line-height: 34px; }
-  .feat-card { width: 200px; }
 }
-/* reduced motion: no automatic movement; the same single row stays reachable by scrolling */
 @media (prefers-reduced-motion: reduce) {
   .feat-card, .feat-ico { transition: none; }
   .feat-card:hover { transform: none; }
-  .feat-grid.is-marquee { animation: none; }
-  .feat-viewport { overflow-x: auto; }
 }
