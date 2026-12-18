@@ -71,7 +71,7 @@
 
   // scroll-triggered reveals with stagger inside groups
   var groups = '.routes,.stat-row,.stats,.kit-row,.posts,.mosaic .row,.mosaic .col,.timeline,.foot-links,.gallery,.steps,.facts,.parts';
-  var singles = '.sec-head,.joint,.kit.featured,.moving-card,.biz,.faq,.q-left,.board-head,.kits-head,.shop-head,.foot-top,.inbox>*,.detail>*,.grow-copy,.hero-copy .lede';
+  var singles = '.sec-head,.joint,.kit.featured,.moving-card,.biz,.faq,.q-left,.board-head,.kits-head,.shop-head,.foot-top,.inbox>*,.detail>*,.grow-copy,.grow-head,.grow-visual,.grow-right,.hero-copy .lede';
   var targets = [];
   $(groups).forEach(function (g) {
     Array.prototype.slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--d', (i * 0.09) + 's'); targets.push(c); });

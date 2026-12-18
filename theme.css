@@ -115,6 +115,9 @@ h1, h2, h2.display, .kits-head h2, .shop-head h2, .board-head h2, .questions h2,
 .timeline .node { background: #fff !important; font-weight: 700; }
 .chat-fab { background: var(--ink) !important; color: #fff; border-radius: var(--r-pill); transition: transform .35s var(--spring); }
 .chat-fab:hover { transform: translateY(-3px) scale(1.03); }
+/* speech-bubble icon (yellow outline) to the left of the label */
+.chat-fab { display: inline-flex; align-items: center; gap: 8px; }
+.chat-ico { flex: none; color: var(--clay); }
 
 /* card interactions */
 .route, .kit, .post, .tile-wrap { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
