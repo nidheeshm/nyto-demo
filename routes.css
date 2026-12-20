@@ -6,7 +6,7 @@
    ===================================================================== */
 .routes-sec { --route-accent: #F1C400; }
 /* >=1201px: same content width and centring as the hero's own group (copy 720px + gap + photo, using the hero's clamp() tokens), min gutter 120px */
-@media (min-width: 1201px) { .routes-sec { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
+@media (min-width: 1201px) { .routes-sec, .why { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }   /* .why (How it works) shares this rule */
 
 /* header: square marker, split layout on desktop, stacked + left-aligned below 1024px */
 .routes-sec .sec-head { align-items: flex-end; }
