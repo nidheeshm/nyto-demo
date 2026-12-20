@@ -4,10 +4,12 @@
    Behaviour (selection state) lives in grow.js.
    ===================================================================== */
 .grow { display: block; }
+/* >=1201px: same content width and centring as the hero's own group (copy 720px + gap + photo, using the hero's clamp() tokens), min gutter 120px */
+@media (min-width: 1201px) { .grow { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
 .grow-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin: 0 auto 48px; max-width: 900px; }
 .grow-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--sage-tint); border: 1px solid rgba(245,196,0,.45);
   font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
-.grow-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+.grow-badge::before { content: ""; width: 7px; height: 7px; border-radius: 0; background: var(--clay); }   /* square marker */
 .grow-head h2 { margin: 0; }
 .grow-head p { margin: 0; max-width: 560px; font-size: 17px; line-height: 26px; color: var(--muted); }
 
@@ -27,13 +29,20 @@
 .grow-tag.t-upgrade { left: 40%; top: 77%; }
 
 .grow-right { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.grow-pair { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); align-items: end; }
+.grow-pair { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); grid-template-rows: repeat(7, auto); align-items: stretch; }
+/* equal cards: both span the same 7 shared rows (subgrid), so strip, label, title, price, description, image and button
+   line up and both cards get the same height whatever their text length */
+.grow-pair .gc { grid-row: 1 / span 7; display: grid; grid-template-rows: subgrid; row-gap: 0; min-width: 0; box-sizing: border-box; }
+.gc-single { grid-column: 1; }
+.gc-double { grid-column: 3; }
+.gb { grid-column: 2; grid-row: 1 / span 7; }
+.gc-single::before { content: ""; min-height: 28px; margin: -14px -14px 8px; }   /* empty row matching the strip on the Double card */
+.gc-strip { min-height: 28px; box-sizing: border-box; display: grid; place-items: center; margin: -14px -14px 8px; padding: 6px 12px; line-height: 15px; }
 
 /* product cards */
 .gc { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: var(--r-card); cursor: pointer;
   background: #fff; border: 1.5px solid var(--glass-border); box-shadow: var(--glass-shadow);
   transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out); }
-.gc-single { align-self: end; }
 .gc.is-selected { border-color: var(--clay); background: #FFFDF3; box-shadow: 0 16px 34px -12px rgba(245,196,0,.38), 0 4px 12px rgba(24,24,24,.05); }
 @media (hover: hover) {
   .gc:hover { transform: translateY(-6px) scale(1.02); border-color: var(--clay); box-shadow: 0 22px 44px -14px rgba(24,24,24,.2), 0 6px 16px rgba(245,196,0,.22); }
@@ -45,13 +54,13 @@
 .gc-pill.today { background: var(--clay); border-color: var(--clay); }
 .gc h3 { margin: 4px 0 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.03em; color: #181818; }
 .gc-price { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; color: #181818; }
-.gc-desc { margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4844; min-height: 36px; }
+.gc-desc { margin: 0; font-size: 12.5px; line-height: 18px; color: #4A4844; }
 .gc-img { position: relative; margin-top: 6px; border-radius: 14px; overflow: hidden; aspect-ratio: 2 / 1; background: #8d8d8d; }
 .gc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .gc-img svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .gc-img polygon { fill: rgba(255,255,255,.16); stroke: #fff; stroke-width: 2; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .gc-num { position: absolute; top: 8px; left: 8px; z-index: 1; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #181818; background: var(--clay); box-shadow: 0 2px 6px rgba(24,24,24,.2); }
-.gc-cta { margin-top: 10px; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600;
+.gc-cta { margin-top: 10px; align-self: end; justify-self: stretch; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 600;
   color: #181818; background: #fff; border: 1px solid rgba(0,0,0,.12); cursor: pointer; text-decoration: none; transition: background 200ms, border-color 200ms; }
 .gc.is-selected .gc-cta { background: var(--clay); border-color: var(--clay); }
 .gc-cta:focus-visible { outline: 2px solid #181818; outline-offset: 2px; }
@@ -87,8 +96,13 @@
   .grow-head p { font-size: 15px; line-height: 23px; }
   .grow-visual { aspect-ratio: 4 / 3; }
   .grow-tag { font-size: 11px; padding: 5px 9px; }
-  .grow-pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .gc-single { align-self: stretch; }
+  .grow-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0; }
+  /* stacked: no shared rows, so the cards are kept equal with a reserved description height */
+  .grow-pair .gc { grid-row: auto; display: flex; }
+  .gc-single, .gc-double, .gb { grid-column: 1; grid-row: auto; }
+  .gc-desc { min-height: 54px; }
+  .gc-single::before { display: none; }
+  .gc-single { padding-top: 36px; }
   .gb { flex-direction: row; justify-content: center; gap: 12px; padding: 12px 0; }
   .gb-track { flex-direction: column; width: auto; height: 56px; }
   .gb-line { width: 1.5px; height: auto; }
