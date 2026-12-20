@@ -51,4 +51,5 @@
   .facts { border-top: 0; padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 }
 @media (min-width: 601px) and (max-width: 1200px) { .feat-sec { padding: 24px 48px 0; } }
-@media (min-width: 1441px) { .feat-sec { padding-inline: max(120px, calc((100% - 1280px) / 2)); } }   /* keep the four cards from over-stretching on ultrawide screens */
+/* >=1201px: same content width and centring as the hero's own group (copy 720px + gap + photo, using the hero's clamp() tokens), min gutter 120px */
+@media (min-width: 1201px) { .feat-sec { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }

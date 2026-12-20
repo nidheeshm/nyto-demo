@@ -5,6 +5,8 @@
    --route-accent is PANTONE 7406 C, the value this section already used for hover/press/focus.
    ===================================================================== */
 .routes-sec { --route-accent: #F1C400; }
+/* >=1201px: same content width and centring as the hero's own group (copy 720px + gap + photo, using the hero's clamp() tokens), min gutter 120px */
+@media (min-width: 1201px) { .routes-sec { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
 
 /* header: square marker, split layout on desktop, stacked + left-aligned below 1024px */
 .routes-sec .sec-head { align-items: flex-end; }
@@ -22,7 +24,7 @@
 .routes-sec .routes { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
 @media (min-width: 640px)  { .routes-sec .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
                              .routes-sec .route:nth-child(3) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; } }
-@media (min-width: 1024px) { .routes-sec .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (min-width: 1024px) { .routes-sec .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
                              .routes-sec .route:nth-child(3) { grid-column: auto; width: auto; justify-self: stretch; } }
 
 /* card: flat white surface, 1px border, no glass layers */
@@ -38,7 +40,7 @@
   border-radius: var(--r-pill) !important; background: var(--subtle); border: 1px solid var(--border); font-size: 12px; font-weight: 500; line-height: 1; color: var(--muted) !important; }
 
 /* artwork: centred, never cropped or stretched */
-.routes-sec .route-art { display: block; width: 100%; aspect-ratio: 5 / 4; margin: 8px auto 0; max-width: 460px; min-height: 0; }
+.routes-sec .route-art { display: block; width: 100%; aspect-ratio: 5 / 4; margin: 8px auto 0; max-width: 460px; max-height: 340px; min-height: 0; }
 .routes-sec .route img { position: static; inset: auto; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; transform: none; transition: none; }
 
 /* bottom row: title + subtitle left, 44px circular arrow right */
