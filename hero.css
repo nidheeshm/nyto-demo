@@ -11,7 +11,7 @@
 
 /* ---------- copy ---------- */
 .hero .eyebrow { gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .14em; color: #3a3a38; }
-.hero .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #181818 !important; }
+.hero .eyebrow::before { width: 7px; height: 7px; border-radius: 0; background: var(--clay) !important; }   /* square marker, primary yellow */
 
 .hero .hero-title { font-size: clamp(2.25rem, 1.2rem + 4vw, 3.5rem) !important; line-height: 1.04; }
 .hero .hero-title em { color: #4A4844 !important; }

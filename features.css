@@ -1,41 +1,44 @@
 /* =====================================================================
-   "Built to last. Easy to trust." (below the hero): 8 compact cards, never a scroller.
-   >=1280px: one 8-column row. 768-1279px: 4 columns. <768px: 2 columns (all cards stay visible).
-   Accent: PANTONE 7406 C (#F1C400) on hover / keyboard focus. Tokens: --glass-*, --sage-tint.
+   "Built to last. Easy to trust." (below the hero): header + four informational cards.
+   1 column <640px, 2 columns 640-1023px, 4 columns >=1024px; equal-height cards.
+   Reuses: --clay (primary yellow), --border, --glass-*, --sage-tint, --ivory/--subtle. #F1C400 on hover.
    Dividers/spacing: see the last block (desktop + tablet only).
    ===================================================================== */
 .feat-sec { display: flex; flex-direction: column; gap: 24px; padding: 40px 16px; box-sizing: border-box; --feat-accent: #F1C400;
   background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
 
-.feat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.feat-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #4A4844; }
-.feat-eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--clay); }
-.feat-head h2 { margin: 0; font-size: 36px; line-height: 42px; font-weight: 600; letter-spacing: -.03em; color: #181818; }
-.feat-head p { margin: 0; max-width: 560px; text-wrap: balance; font-size: 15px; line-height: 24px; color: #4A4844; text-align: right; }
+/* header: eyebrow + heading left, description right (bottom-aligned); stacked and left-aligned below 1024px */
+.feat-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.feat-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #4A4844); }
+.feat-eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--clay); }
+.feat-head h2 { margin: 0; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem); line-height: 1.17; font-weight: 700; letter-spacing: -.03em; color: #181818; }
+.feat-head p { margin: 0; max-width: 460px; text-wrap: balance; font-size: 15px; line-height: 24px; color: var(--muted, #4A4844); }
+@media (min-width: 1024px) {
+  .feat-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .feat-head p { text-align: right; }
+}
 
+/* cards */
 .feat-viewport { min-width: 0; }
-.feat-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.feat-grid { display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px)  { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 
-.feat-card { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; padding: 10px; border-radius: 14px;
-  background: #fff; border: 1px solid rgba(245,196,0,.32); box-shadow: 0 1px 2px rgba(24,24,24,.03);
+.feat-card { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; box-sizing: border-box; min-width: 0; padding: 16px 18px;
+  border-radius: 16px; background: #fff; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(24,24,24,.03);
   transition: transform .18s ease-out, border-color .18s ease-out, box-shadow .18s ease-out; }
-.feat-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--sage-tint); transition: background-color .18s ease-out; }
-.feat-ico svg { width: 17px; height: 17px; fill: none; stroke: #181818; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.feat-num { position: absolute; top: 10px; right: 10px; font-size: 10px; line-height: 1; color: #4A4844; opacity: .6; }
-.feat-card h3 { margin: auto 0 0; padding-top: 10px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: -.01em; color: #181818; overflow-wrap: break-word; }
-.feat-card p { margin: 2px 0 0; font-size: 10px; line-height: 14px; color: #4A4844; overflow-wrap: break-word; }
+.feat-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #fff; border: 1px solid var(--border); transition: background-color .18s ease-out, border-color .18s ease-out; }
+.feat-ico svg { width: 18px; height: 18px; fill: none; stroke: #181818; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feat-num { position: absolute; top: 16px; right: 16px; min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; display: grid; place-items: center; border-radius: 999px;
+  background: var(--subtle, #F4F3F0); font-size: 11px; line-height: 1; color: var(--muted, #4A4844); }
+.feat-card h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -.01em; color: #181818; overflow-wrap: break-word; }
+.feat-card p { margin: 4px 0 0; font-size: 13px; line-height: 19px; color: var(--muted, #4A4844); overflow-wrap: break-word; }
 
 @media (hover: hover) {
   .feat-card:hover { transform: translateY(-2px); border-color: var(--feat-accent); box-shadow: 0 8px 20px -8px rgba(24,24,24,.16); }
-  .feat-card:hover .feat-ico { background: var(--feat-accent); }
+  .feat-card:hover .feat-ico { border-color: var(--feat-accent); background: var(--sage-tint); }
 }
-
-@media (max-width: 1279px) { .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-@media (max-width: 900px)  { .feat-head { flex-direction: column; align-items: flex-start; gap: 12px; } .feat-head p { text-align: left; max-width: none; } }
-@media (max-width: 767px)  { .feat-head h2 { font-size: 28px; line-height: 34px; } .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (hover: none) { .feat-card:active { border-color: var(--feat-accent); } .feat-card:active .feat-ico { background: var(--feat-accent); } }
 @media (prefers-reduced-motion: reduce) { .feat-card, .feat-ico { transition: none; } .feat-card:hover { transform: none; } }
 
 /* Desktop + tablet only (>=601px; phones keep their original dividers and spacing):
@@ -48,4 +51,4 @@
   .facts { border-top: 0; padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 }
 @media (min-width: 601px) and (max-width: 1200px) { .feat-sec { padding: 24px 48px 0; } }
-@media (min-width: 601px) and (max-width: 767px) { .feat-sec { gap: 16px; } }
+@media (min-width: 1441px) { .feat-sec { padding-inline: max(120px, calc((100% - 1280px) / 2)); } }   /* keep the four cards from over-stretching on ultrawide screens */
