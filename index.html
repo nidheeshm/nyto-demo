@@ -392,6 +392,7 @@
 <link rel="stylesheet" href="features.css">
 <link rel="stylesheet" href="grow.css">
 <link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="routes.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -506,27 +507,27 @@
   </div>
   <div class="routes">
     <a href="#" class="route">
-      <img src="images/nyto-route-new.svg" alt="">
-      <span class="num">01</span>
+      <span class="num" aria-hidden="true">01</span>
+      <span class="route-art" aria-hidden="true"><img src="images/nyto-route-new.svg" alt="" width="520" height="416" loading="lazy" decoding="async"></span>
       <div class="route-body">
         <div><h3>New home</h3><p>A priced kit in 30 seconds</p></div>
-        <span class="round-arrow">↗</span>
+        <span class="round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
-    <a href="#" class="route">
-      <img src="images/nyto-route-piece.svg" alt="">
-      <span class="num">02</span>
+    <a href="#" class="route is-active">
+      <span class="num" aria-hidden="true">02</span>
+      <span class="route-art" aria-hidden="true"><img src="images/nyto-route-piece.svg" alt="" width="520" height="416" loading="lazy" decoding="async"></span>
       <div class="route-body">
         <div><h3>One piece</h3><p>Cots, tables, shelves, racks</p></div>
-        <span class="round-arrow">↗</span>
+        <span class="round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
     <a href="#" class="route">
-      <img src="images/nyto-route-own.svg" alt="">
-      <span class="num">03</span>
+      <span class="num" aria-hidden="true">03</span>
+      <span class="route-art" aria-hidden="true"><img src="images/nyto-route-own.svg" alt="" width="520" height="416" loading="lazy" decoding="async"></span>
       <div class="route-body">
         <div><h3>Already own NYTO</h3><p>Make it bigger, add storage</p></div>
-        <span class="round-arrow">↗</span>
+        <span class="round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
   </div>

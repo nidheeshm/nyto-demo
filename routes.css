@@ -1,0 +1,71 @@
+/* =====================================================================
+   "Where are you starting / Three ways into NYTO" — scoped to .routes-sec.
+   Loaded last; replaces the earlier glass-card look for this section only.
+   Reuses: --clay, --ink, --muted, --border, --surface, --subtle, --r-card, --r-pill.
+   --route-accent is PANTONE 7406 C, the value this section already used for hover/press/focus.
+   ===================================================================== */
+.routes-sec { --route-accent: #F1C400; }
+
+/* header: square marker, split layout on desktop, stacked + left-aligned below 1024px */
+.routes-sec .sec-head { align-items: flex-end; }
+.routes-sec .sec-head .title { width: auto; max-width: 720px; gap: 14px; }
+.routes-sec .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .14em; color: var(--muted); }
+.routes-sec .eyebrow::before { width: 7px !important; height: 7px !important; border-radius: 0 !important; background: var(--clay) !important; }
+.routes-sec h2.display { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.12; font-weight: 700; letter-spacing: -.03em; color: #181818; }
+.routes-sec .sec-head .intro { width: auto; max-width: 400px; font-size: 15px; line-height: 24px; text-align: right; text-wrap: balance; }
+@media (max-width: 1023px) {
+  .routes-sec .sec-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .routes-sec .sec-head .intro { text-align: left; max-width: 520px; }
+}
+
+/* grid: 3 columns >=1024px, 2 columns 640-1023px (third card centred at the same width), 1 column below */
+.routes-sec .routes { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
+@media (min-width: 640px)  { .routes-sec .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+                             .routes-sec .route:nth-child(3) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; } }
+@media (min-width: 1024px) { .routes-sec .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+                             .routes-sec .route:nth-child(3) { grid-column: auto; width: auto; justify-self: stretch; } }
+
+/* card: flat white surface, 1px border, no glass layers */
+.routes-sec .route { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; height: auto; min-width: 0; padding: 20px; box-sizing: border-box; overflow: hidden;
+  border-radius: var(--r-card); border: 1px solid var(--border); background: var(--surface); color: var(--ink); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; text-decoration: none;
+  transition: transform .25s var(--ease-out), border-color .2s, box-shadow .25s var(--ease-out); }
+.routes-sec .route::before, .routes-sec .route::after { content: none; display: none; }
+.routes-sec .route.is-active { border-color: var(--route-accent); box-shadow: 0 0 0 1px var(--route-accent), 0 10px 24px -12px rgba(241,196,0,.45); }
+
+/* index badge, top-left */
+.routes-sec .route .num { position: absolute; top: 20px; left: 20px; z-index: 2; min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box; display: grid; place-items: center;
+  border-radius: var(--r-pill) !important; background: var(--subtle); border: 1px solid var(--border); font-size: 12px; font-weight: 500; line-height: 1; color: var(--muted) !important; }
+
+/* artwork: centred, never cropped or stretched */
+.routes-sec .route-art { display: block; width: 100%; aspect-ratio: 5 / 4; margin: 8px auto 0; max-width: 460px; min-height: 0; }
+.routes-sec .route img { position: static; inset: auto; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; transform: none; transition: none; }
+
+/* bottom row: title + subtitle left, 44px circular arrow right */
+.routes-sec .route-body { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.routes-sec .route h3 { margin: 0 0 4px; font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); line-height: 1.25; font-weight: 600 !important; letter-spacing: -.02em !important; color: #181818; overflow-wrap: break-word; }
+.routes-sec .route p { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+.routes-sec .route .round-arrow { width: 44px; height: 44px; min-width: 44px; flex: none; display: grid; place-items: center; border-radius: var(--r-pill); font-size: 0;
+  background: var(--surface); border: 1px solid var(--border); color: #181818; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; transition: border-color .2s, background-color .2s; }
+.routes-sec .route .round-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.routes-sec .route.is-active .round-arrow { border: 1.5px solid var(--route-accent); }
+
+/* interaction: subtle lift + accent border; press and keyboard focus use the accent too */
+@media (hover: hover) {
+  .routes-sec .route:hover { transform: translateY(-2px) !important; border-color: var(--route-accent); box-shadow: 0 12px 28px -14px rgba(24,24,24,.18); }
+  .routes-sec .route:hover img { transform: none !important; }
+}
+.routes-sec .route:hover .round-arrow, .routes-sec .route:focus-visible .round-arrow, .routes-sec .route:active .round-arrow { background: var(--surface) !important; border-color: var(--route-accent); transform: none !important; }
+.routes-sec .route:active .round-arrow { background: var(--sage-tint) !important; }
+.routes-sec .route:focus-visible { outline: 2px solid var(--route-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .routes-sec .route, .routes-sec .route .round-arrow { transition: none; }
+  .routes-sec .route:hover { transform: none !important; }
+}
+
+/* phones: card padding trimmed, artwork keeps its full frame */
+@media (max-width: 639px) {
+  .routes-sec .route { padding: 16px; }
+  .routes-sec .route .num { top: 16px; left: 16px; }
+  .routes-sec .route-art { max-width: 380px; }
+}
