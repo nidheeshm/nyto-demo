@@ -71,3 +71,11 @@
   .routes-sec .route .num { top: 16px; left: 16px; }
   .routes-sec .route-art { max-width: 380px; }
 }
+
+/* "How it works" bento (.why): cards size to their content. The fixed 180px / 384px heights clipped the
+   stat descriptions at ~1100-1300px, where the right column is narrow and the text wraps to more lines. */
+.why .stat { height: auto; min-height: 180px; gap: 16px; }
+.why .joint { height: auto; min-height: 384px; }
+.why .stat-row { align-items: stretch; }
+/* narrower desktop (1024-1439px): let the feature card give up some width so the four stat cards keep a readable measure (588px unchanged from 1440px up) */
+@media (min-width: 1024px) and (max-width: 1439px) { .why .joint { width: clamp(420px, 42%, 588px); } .why .joint p { width: auto; max-width: 380px; } }
