@@ -396,6 +396,7 @@
 <link rel="stylesheet" href="kits.css">
 <link rel="stylesheet" href="shop.css">
 <link rel="stylesheet" href="moving.css">
+<link rel="stylesheet" href="board.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -763,46 +764,46 @@
 </section>
 
 <!-- Free Board (node 18:2378) -->
-<section class="board" id="board">
+<section class="board" id="board" aria-labelledby="board-title">
   <div class="board-head">
     <div class="title">
       <div class="eyebrow">NYTO Free Board</div>
-      <h2>Real homes. Real questions. The makers answer.</h2>
+      <h2 id="board-title">Real homes. Real questions. The makers answer.</h2>
     </div>
     <div class="live">
-      <div class="activity"><span class="dot"></span>126 builds · 48 answers this week</div>
-      <a href="#" class="btn btn-sm btn-outline">See what's happening <span class="arrow">↗</span></a>
+      <div class="activity"><span class="dot" aria-hidden="true"></span>126 builds · 48 answers this week</div>
+      <a href="#" class="btn btn-sm btn-outline">See what's happening <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </div>
 
   <div class="posts">
     <article class="post">
       <div class="post-author">
-        <div class="avatar">A</div>
-        <div class="who"><strong>Ananya · Verified buyer</strong><span>Pune · 2 h ago</span></div>
+        <div class="avatar" aria-hidden="true">A</div>
+        <div class="who"><strong>Ananya · Verified buyer</strong><span>Pune · 2h ago</span></div>
         <span class="post-type">Build</span>
       </div>
-      <div class="ph"><img src="images/nyto-board.svg" alt=""></div>
-      <p>Our daughter's first big-girl cot. Took us 25 minutes on a Sunday morning, no tools.</p>
-      <div class="meta">💬 8 replies · Answered by NYTO</div>
+      <div class="ph"><img src="images/nyto-board.svg" alt="" width="800" height="340" loading="lazy" decoding="async"></div>
+      <p>Our daughter's first big-girl cot. Took us 25 minutes on a Sunday morning.</p>
+      <div class="meta"><span class="replies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>12 replies</span><span class="sep" aria-hidden="true"></span><span class="by">Answered by NYTO</span></div>
     </article>
     <article class="post">
       <div class="post-author">
-        <div class="avatar">R</div>
+        <div class="avatar" aria-hidden="true">R</div>
         <div class="who"><strong>Rahul · Verified buyer</strong><span>Bengaluru · 1 day ago</span></div>
         <span class="post-type">Review</span>
       </div>
       <p>Moved from Chennai to Bengaluru with the whole bedroom in four boxes. Rebuilt it the same evening. Still rock solid.</p>
-      <div class="meta">💬 ★★★★★ · 3 replies</div>
+      <div class="meta"><span class="replies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>8 replies</span><span class="sep" aria-hidden="true"></span><a href="#" class="ans">Answer</a></div>
     </article>
     <article class="post">
       <div class="post-author">
-        <div class="avatar">M</div>
+        <div class="avatar" aria-hidden="true">M</div>
         <div class="who"><strong>Meera</strong><span>Kochi · 3 days ago</span></div>
         <span class="post-type">Question</span>
       </div>
       <p>Can I add a fourth tier to my 3-tier shelf later, or do I need a new shelf?</p>
-      <div class="meta">💬 NYTO: Yes — add a 1-tier kit. It locks onto your joints.</div>
+      <div class="meta"><span class="replies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>12 replies</span><span class="sep" aria-hidden="true"></span><a href="#" class="ans">Answer</a></div>
     </article>
   </div>
 </section>

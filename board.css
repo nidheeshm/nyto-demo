@@ -1,0 +1,50 @@
+/* =====================================================================
+   "NYTO Free Board" — scoped to .board. Header (title left, activity + CTA right) and three equal-height community cards.
+   Yellow only on the eyebrow square. Width/gutters: same hero-matched rule as the sections above (>=1201px).
+   ===================================================================== */
+@media (min-width: 1201px) { .board { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
+
+/* header */
+.board .board-head { gap: 24px; }
+.board .board-head .title { flex: 1 1 auto; min-width: 0; width: auto; max-width: 760px; gap: 14px; }
+.board .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--ink); text-transform: uppercase; }
+.board .eyebrow::before { width: 8px !important; height: 8px !important; border-radius: 0 !important; background: var(--clay) !important; }
+.board .board-head h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -.04em !important; color: #181818; }
+.board .live { flex: none; align-items: flex-end; gap: 14px; }
+.board .activity { background: #fff !important; border: 1px solid var(--border); color: #181818; white-space: nowrap; }
+.board .live .btn { white-space: nowrap; }
+
+/* cards: equal-height grid */
+.board .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.board .post { min-width: 0; padding: 22px; gap: 16px; background: #fff; border: 1px solid var(--border) !important; border-radius: var(--r-card) !important; }
+.board .post-author { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.board .avatar { width: 40px; height: 40px; background: #fff !important; border: 1px solid var(--border); color: #181818; font-size: 15px; }
+.board .who { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.board .who strong { font-size: 14px; line-height: 20px; font-weight: 600; color: #181818; overflow-wrap: anywhere; }
+.board .who span { font-size: 13px; line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+.board .post-type { flex: none; background: #fff !important; border: 1px solid var(--border); border-radius: var(--r-pill) !important; padding: 5px 12px; font-size: 13px; font-weight: 500; color: #181818; }
+.board .post .ph { height: auto; aspect-ratio: 21 / 9; width: 100%; border-radius: 16px !important; }
+.board .post .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.board .post p { margin: 0; font-size: 16px; line-height: 24px; color: #181818; overflow-wrap: anywhere; }
+.board .post .meta { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; font-weight: 400; color: var(--muted); }
+.board .meta .replies { display: inline-flex; align-items: center; gap: 8px; }
+.board .meta .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.board .meta .sep { width: 1px; height: 16px; background: var(--border); }
+.board .meta .ans { color: #181818; font-weight: 500; text-decoration: none; border-radius: 4px; }
+.board .meta .ans:hover { text-decoration: underline; text-underline-offset: 3px; }
+.board .meta .ans:focus-visible { outline: 2px solid #181818; outline-offset: 3px; }
+
+/* tablet: header stacks, two columns, the third card spans the row */
+@media (max-width: 1023px) {
+  .board .board-head { flex-direction: column; align-items: flex-start; }
+  .board .live { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .board .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board .posts .post:nth-child(3) { grid-column: 1 / -1; }
+}
+/* mobile: one column */
+@media (max-width: 639px) {
+  .board .posts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .board .posts .post:nth-child(3) { grid-column: auto; }
+  .board .post { padding: 20px; }
+  .board .live { align-items: flex-start; }
+}
