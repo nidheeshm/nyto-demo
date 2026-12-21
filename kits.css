@@ -25,7 +25,6 @@
 .kits-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 1024px) {
   .kits-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-auto-rows: auto; gap: clamp(16px, 2vw, 24px); }
-  .kits-grid .featured { grid-row: 1 / span 2; }
 }
 
 /* cards */
@@ -59,9 +58,21 @@
 }
 /* phones: every card stacked, artwork on top */
 @media (max-width: 639px) {
-  .kits .kit-row { display: none; }
   .kits-grid { gap: 16px; }
   .kits .kit-body { padding: 18px 16px 18px; }
   .kits .kit .price { font-size: 24px; line-height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .kits .kit, .kits .kit-art img { transition: none; } .kits .kit:hover { transform: none; } .kits .kit:hover .kit-art img { transform: none; } }
+
+/* ---- clean cards: pure white, no border/shadow/hover change; only the featured (selected) card has the yellow border ----
+   The two right-hand cards sit in .kit-row so motion.js's existing group reveal staggers them (0.09s) like the other sections. */
+.kits-grid > .kit-row { display: flex; flex-direction: column; gap: inherit; min-width: 0; margin: 0; padding: 0; overflow: visible; }
+.kits-grid > .kit-row > .kit { flex: 1 1 auto; width: auto; scroll-snap-align: none; }
+.kits .kit { background: #fff; border: 1.5px solid transparent !important; box-shadow: none !important; }
+.kits .kit.featured { border: 1.5px solid var(--clay) !important; }
+/* hover: no card movement, shadow or image zoom (the theme's generic .kit:hover lift is switched off here only) */
+.kits .kit:hover, .js .kits .reveal.in.kit:hover { transform: none; box-shadow: none !important; }
+.kits .kit:hover .kit-art img { transform: none; }
+/* keep the site's reveal (opacity + translate, .9s, staggered via --d) and add a smooth border-colour change */
+.js .kits .reveal { transition: opacity .9s var(--ease-out) var(--d, 0s), transform .9s var(--ease-out) var(--d, 0s), border-color .25s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .js .kits .reveal { transition: none; } }
