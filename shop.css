@@ -1,0 +1,44 @@
+/* =====================================================================
+   "04 · Shop by room" — scoped to .shop. Six room cards in a horizontal track (scroll + snap, contained in the track),
+   previous/next buttons beneath on the right. Yellow only on the eyebrow square and the active card's border.
+   Width/gutters: same hero-matched rule as the sections above (>=1201px).
+   ===================================================================== */
+@media (min-width: 1201px) { .shop { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
+.shop { gap: 32px; }
+.shop-head .title { width: auto; max-width: 720px; gap: 14px; }
+.shop .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .14em; color: var(--muted); }
+.shop .eyebrow::before { width: 7px !important; height: 7px !important; border-radius: 0 !important; background: var(--clay) !important; }
+.shop-head h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.12; letter-spacing: -.03em; color: #181818; }
+
+/* track: neutralise the old mosaic sizing (height, column/row flex, phone grid) for this section only */
+.shop .rooms.mosaic { display: block; height: auto; min-width: 0; }
+.shop .rooms .col.room-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 16px; width: 100%; flex: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; margin: -2px; box-sizing: content-box; }
+.shop .rooms .col.room-track::-webkit-scrollbar { display: none; }
+
+/* card: white, hairline neutral border, no shadow; hover unchanged */
+.shop .room { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; box-sizing: border-box; padding: 16px 16px 16px 18px; scroll-snap-align: start;
+  background: #fff; border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: none; color: var(--ink); text-decoration: none; }
+.shop .room.is-active { border-color: var(--clay); }
+.room-art { display: block; width: 100%; aspect-ratio: 32 / 27; margin: 0 auto; }
+.room-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.room-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.room-text { min-width: 0; }
+.room h3 { margin: 0 0 4px; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.01em !important; color: #181818; }
+.room p { margin: 0; font-size: 14px; line-height: 21px; color: var(--muted); }
+.room-arrow { align-self: flex-end; width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: #181818; }
+.room-arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.room:focus-visible { outline: 2px solid #181818; outline-offset: 3px; }
+
+/* previous / next (separate from the per-card arrows) */
+.room-controls { display: flex; justify-content: flex-end; gap: 10px; margin-top: -8px; }
+.shop .carousel-btn { width: 40px; height: 40px; background: #fff; font-size: 16px; cursor: pointer; }
+.shop .carousel-btn:hover { background: #fff !important; transform: none; }
+.shop .carousel-btn:hover:not(:disabled) { border-color: rgba(23,23,23,.35); }
+.shop .carousel-btn:disabled { opacity: .4; cursor: default; }
+.shop .carousel-btn:focus-visible { outline: 2px solid #181818; outline-offset: 2px; }
+
+@media (max-width: 639px) {
+  .shop .rooms .col.room-track { grid-auto-columns: minmax(168px, 62%); }
+}
+@media (prefers-reduced-motion: reduce) { .shop .rooms .col.room-track { scroll-behavior: auto; } }

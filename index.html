@@ -394,6 +394,7 @@
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="routes.css">
 <link rel="stylesheet" href="kits.css">
+<link rel="stylesheet" href="shop.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -680,56 +681,46 @@
 </section>
 
 <!-- Shop by room (node 18:2269) -->
-<section class="shop">
+<section class="shop" aria-labelledby="shop-title">
   <div class="shop-head">
     <div class="title">
-      <div class="eyebrow">Shop by room</div>
-      <h2 class="display">Every room, one system.</h2>
+      <div class="eyebrow">04 · Shop by room</div>
+      <h2 class="display" id="shop-title">Every room, one system.</h2>
     </div>
-    <a href="#" class="link link-right">See all 8 categories <span class="arrow">↗</span></a>
+    <a href="#" class="link link-right">See all 8 categories <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 
-  <div class="filters" id="roomFilters">
-    <button class="chip active" data-room="all">All rooms</button>
-    <button class="chip" data-room="bedroom">Bedroom</button>
-    <button class="chip" data-room="living">Living</button>
-    <button class="chip" data-room="dining">Dining</button>
-    <button class="chip" data-room="work">Work</button>
-    <button class="chip" data-room="kids">Kids</button>
-    <button class="chip" data-room="kitchen">Kitchen</button>
+  <div class="mosaic rooms">
+    <div class="col room-track" id="roomTrack" aria-label="Rooms">
+        <a href="#" class="room is-active" data-room="bedroom">
+          <span class="room-art" aria-hidden="true"><img src="images/nyto-shop-bedroom.svg" alt="" width="320" height="270" loading="lazy" decoding="async"></span>
+          <span class="room-body"><span class="room-text"><h3>Bedroom</h3><p>Cots, beds, covers</p></span><span class="room-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a href="#" class="room" data-room="living">
+          <span class="room-art" aria-hidden="true"><img src="images/nyto-shop-living.svg" alt="" width="320" height="270" loading="lazy" decoding="async"></span>
+          <span class="room-body"><span class="room-text"><h3>Living</h3><p>Sofas, tea tables</p></span><span class="room-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a href="#" class="room" data-room="dining">
+          <span class="room-art" aria-hidden="true"><img src="images/nyto-shop-dining.svg" alt="" width="320" height="270" loading="lazy" decoding="async"></span>
+          <span class="room-body"><span class="room-text"><h3>Dining</h3><p>Tables, chairs, benches</p></span><span class="room-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a href="#" class="room" data-room="work">
+          <span class="room-art" aria-hidden="true"><img src="images/nyto-shop-work.svg" alt="" width="320" height="270" loading="lazy" decoding="async"></span>
+          <span class="room-body"><span class="room-text"><h3>Work</h3><p>Work tables, shelves</p></span><span class="room-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a href="#" class="room" data-room="kids">
+          <span class="room-art" aria-hidden="true"><img src="images/nyto-shop-kids.svg" alt="" width="320" height="270" loading="lazy" decoding="async"></span>
+          <span class="room-body"><span class="room-text"><h3>Kids</h3><p>Kids cots, kids sofa</p></span><span class="room-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a href="#" class="room" data-room="kitchen">
+          <span class="room-art" aria-hidden="true"><img src="images/nyto-shop-kitchen.svg" alt="" width="320" height="270" loading="lazy" decoding="async"></span>
+          <span class="room-body"><span class="room-text"><h3>Kitchen</h3><p>Racks, stools</p></span><span class="room-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+    </div>
   </div>
-
-  <div class="mosaic">
-    <div class="tile-wrap" data-room="bedroom" style="flex:1.1">
-      <div class="ph" style="height:100%;"><img src="images/nyto-room-bedroom-stone.svg" alt=""></div>
-      <div class="tile-label"><div><strong>Bedroom</strong><span>Cots, beds, covers</span></div><span class="tile-arrow">↗</span></div>
-    </div>
-    <div class="col">
-      <div class="tile-wrap" data-room="living" style="flex:1">
-        <div class="ph" style="height:100%;"><img src="images/nyto-room-living-stone.svg" alt=""></div>
-        <div class="tile-label"><div><strong>Living</strong><span>Sofas, tea tables</span></div><span class="tile-arrow">↗</span></div>
-      </div>
-      <div class="tile-wrap" data-room="dining" style="flex:1">
-        <div class="ph" style="height:100%;"><img src="images/nyto-room-dining-stone.svg" alt=""></div>
-        <div class="tile-label"><div><strong>Dining</strong><span>Tables, chairs, benches</span></div><span class="tile-arrow">↗</span></div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="tile-wrap" data-room="work" style="flex:1">
-        <div class="ph" style="height:100%;"><img src="images/nyto-room-work-stone.svg" alt=""></div>
-        <div class="tile-label"><div><strong>Work</strong><span>Work tables, shelves</span></div><span class="tile-arrow">↗</span></div>
-      </div>
-      <div class="mosaic row" style="height:auto;">
-        <div class="tile-wrap" data-room="kids" style="flex:1">
-          <div class="ph" style="height:100%;"><img src="images/nyto-room-kids-stone.svg" alt=""></div>
-          <div class="tile-label"><div><strong>Kids</strong><span>Kids cots, sofa</span></div><span class="tile-arrow">↗</span></div>
-        </div>
-        <div class="tile-wrap" data-room="kitchen" style="flex:1">
-          <div class="ph" style="height:100%;"><img src="images/nyto-room-kitchen-stone.svg" alt=""></div>
-          <div class="tile-label"><div><strong>Kitchen</strong><span>Racks, stools</span></div><span class="tile-arrow">↗</span></div>
-        </div>
-      </div>
-    </div>
+  <div class="room-controls" id="roomControls">
+    <button type="button" class="carousel-btn" id="roomPrev" aria-label="Previous rooms" disabled>←</button>
+    <button type="button" class="carousel-btn" id="roomNext" aria-label="Next rooms">→</button>
   </div>
 </section>
 
@@ -859,19 +850,7 @@
 
 <a href="#" class="chat-fab"><svg class="chat-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat with us</span></a>
 
-<script>
-  // Room filter chips (Shop by room)
-  const chips = document.querySelectorAll('#roomFilters .chip');
-  const tiles = document.querySelectorAll('.mosaic [data-room]');
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    chips.forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    const room = chip.dataset.room;
-    tiles.forEach(t => {
-      t.style.opacity = (room === 'all' || t.dataset.room === room) ? '1' : '0.25';
-    });
-  }));
-</script>
+<script src="shop.js" defer></script>
 <script src="motion.js" defer></script>
 <script src="grow.js" defer></script>
 </body>
