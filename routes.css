@@ -33,7 +33,7 @@
   -webkit-backdrop-filter: none; backdrop-filter: none; text-decoration: none;
   transition: transform .25s var(--ease-out), border-color .2s, box-shadow .25s var(--ease-out); }
 .routes-sec .route::before, .routes-sec .route::after { content: none; display: none; }
-.routes-sec .route.is-active { border-color: var(--route-accent); box-shadow: 0 0 0 1px var(--route-accent), 0 10px 24px -12px rgba(241,196,0,.45); }
+.routes-sec .route.is-active { border-color: var(--route-accent); box-shadow: none; }   /* selected = yellow border only (same background as the other cards) */
 
 /* index badge, top-left */
 .routes-sec .route .num { position: absolute; top: 20px; left: 20px; z-index: 2; min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box; display: grid; place-items: center;
@@ -79,3 +79,6 @@
 .why .stat-row { align-items: stretch; }
 /* narrower desktop (1024-1439px): let the feature card give up some width so the four stat cards keep a readable measure (588px unchanged from 1440px up) */
 @media (min-width: 1024px) and (max-width: 1439px) { .why .joint { width: clamp(420px, 42%, 588px); } .why .joint p { width: auto; max-width: 380px; } }
+
+/* "How it works" eyebrow marker: square, primary yellow (nothing else in the section changes) */
+.why .eyebrow::before { border-radius: 0 !important; background: var(--clay) !important; }

@@ -393,6 +393,7 @@
 <link rel="stylesheet" href="grow.css">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="routes.css">
+<link rel="stylesheet" href="kits.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -606,73 +607,71 @@
 </section>
 
 <!-- Starter kits (node 18:2138) -->
-<section class="kits">
+<section class="kits" aria-labelledby="kits-title">
   <div class="kits-head">
-    <div class="sec-head" style="flex:1;align-items:flex-end;">
-      <div class="title">
-        <div class="eyebrow">Starter kits</div>
-        <h2 class="display">A home, in one order.</h2>
-      </div>
+    <div class="kits-intro">
+      <div class="eyebrow">03 · Starter kits</div>
+      <h2 class="display" id="kits-title">A home, in one order.</h2>
+      <p>Complete room bundles designed to fit together, delivered in flat-pack boxes. Free delivery and setup.</p>
     </div>
     <div class="controls">
       <a href="#" class="link">All kits <span class="arrow">↗</span></a>
-      <button class="carousel-btn" aria-label="Previous">←</button>
+      <button class="carousel-btn" aria-label="Previous" disabled>←</button>
       <button class="carousel-btn" aria-label="Next">→</button>
     </div>
   </div>
 
-  <article class="kit featured">
-    <div class="ph" style="border-radius:0;width:660px;height:440px;flex-shrink:0;">
-      <span class="tag" style="position:absolute;left:20px;top:20px;">Recommended for 1BHK</span>
-      <img src="images/nyto-kit-1bhk.svg" alt="">
-    </div>
-    <div class="kit-body">
-      <div>
-        <h3>1BHK Complete</h3>
-        <p class="desc">Bed, dining set, storage and a work desk — everything a first home needs.</p>
-        <div class="boxes">▣ 9 pieces · 9 boxes</div>
-      </div>
-      <div>
-        <div class="price">₹54,280 <small>or about ₹4,520/month on EMI</small></div>
-        <div class="actions">
-          <a href="#" class="btn btn-sm btn-outline">Add kit</a>
-          <a href="#" class="link">View kit <span class="arrow">↗</span></a>
+  <div class="kits-grid">
+    <article class="kit featured">
+      <div class="kit-art"><span class="tag">Recommended for 1BHK</span><img src="images/nyto-kit-1bhk.svg" width="560" height="380" loading="lazy" alt="Isometric room with a double bed, dining set, storage shelf and work desk"></div>
+      <div class="kit-body">
+        <div class="kit-info">
+          <h3>1BHK Complete</h3>
+          <p class="desc">Bed, dining, storage and a work desk</p>
+          <p class="boxes">9 pieces · Fits in a standard lift · 0 drilling</p>
         </div>
-      </div>
-    </div>
-  </article>
-
-  <div class="kit-row">
-    <article class="kit compact">
-      <div class="ph" style="border-radius:0;height:280px;"><span class="tag" style="position:absolute;left:20px;top:20px;">For couples</span><img src="images/nyto-kit-couple.svg" alt=""></div>
-      <div class="kit-body kit-foot">
-        <div>
-          <h3>Couple Starter</h3>
-          <p class="desc">Double cot, tea table and a 3-tier shelf</p>
-          <div class="boxes">▣ 6 pieces · 6 boxes</div>
-        </div>
-        <div>
-          <div class="price">₹38,960 <small>or ₹3,250/mo EMI</small></div>
+        <div class="kit-buy">
+          <div class="price">₹54,280</div>
+          <p class="emi">or ₹4,520/mo on EMI</p>
           <div class="actions">
-            <a href="#" class="btn btn-sm btn-outline">Add kit</a>
-            <a href="#" class="link">View kit <span class="arrow">↗</span></a>
+            <a href="#" class="btn btn-sm btn-outline kit-add">Add kit <span aria-hidden="true">↗</span></a>
+            <a href="#" class="btn btn-sm btn-outline kit-view">View kit</a>
           </div>
         </div>
       </div>
     </article>
     <article class="kit compact">
-      <div class="ph" style="border-radius:0;height:280px;"><span class="tag" style="position:absolute;left:20px;top:20px;">Studio or 1 room</span><img src="images/nyto-kit-studio.svg" alt=""></div>
-      <div class="kit-body kit-foot">
-        <div>
+      <div class="kit-art"><span class="tag">For couples</span><img src="images/nyto-kit-couple.svg" width="560" height="380" loading="lazy" alt="Isometric room with a double cot, tea table and 3-tier shelf"></div>
+      <div class="kit-body">
+        <div class="kit-info">
+          <h3>Couple Starter</h3>
+          <p class="desc">Double cot, tea table and a 3-tier shelf</p>
+          <p class="boxes">6 pieces · Fits in a standard lift · 0 drilling</p>
+        </div>
+        <div class="kit-buy">
+          <div class="price">₹38,960</div>
+          <p class="emi">or ₹3,250/mo on EMI</p>
+          <div class="actions">
+            <a href="#" class="btn btn-sm btn-outline kit-add">Add kit</a>
+            <a href="#" class="btn btn-sm btn-outline kit-view">View kit</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="kit compact">
+      <div class="kit-art"><span class="tag">Studio or 1 room</span><img src="images/nyto-kit-studio.svg" width="560" height="380" loading="lazy" alt="Isometric room with a single cot, work table and utility rack"></div>
+      <div class="kit-body">
+        <div class="kit-info">
           <h3>Studio Basic</h3>
           <p class="desc">Single cot, work table and a utility rack</p>
-          <div class="boxes">▣ 5 pieces · 5 boxes</div>
+          <p class="boxes">5 pieces · Fits in a standard lift · 0 drilling</p>
         </div>
-        <div>
-          <div class="price">₹24,640 <small>or ₹2,050/mo EMI</small></div>
+        <div class="kit-buy">
+          <div class="price">₹24,640</div>
+          <p class="emi">or ₹2,050/mo on EMI</p>
           <div class="actions">
-            <a href="#" class="btn btn-sm btn-outline">Add kit</a>
-            <a href="#" class="link">View kit <span class="arrow">↗</span></a>
+            <a href="#" class="btn btn-sm btn-outline kit-add">Add kit</a>
+            <a href="#" class="btn btn-sm btn-outline kit-view">View kit</a>
           </div>
         </div>
       </div>
