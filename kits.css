@@ -6,6 +6,8 @@
    ===================================================================== */
 @media (min-width: 1201px) { .kits { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
 .kits { gap: 32px; }
+/* the band above (.grow) already ends with its own 80px padding + hairline; the 112px section padding on top of that left ~190px of empty space (tablet + desktop only) */
+@media (min-width: 601px) { .kits { padding-top: 64px; } }
 
 /* header: left copy, right controls */
 .kits-head { align-items: flex-end; gap: 32px; }
@@ -29,7 +31,7 @@
 /* cards */
 .kits .kit { display: flex; flex-direction: column; height: auto; min-width: 0; overflow: hidden; border-radius: var(--r-card); background: #fff; box-sizing: border-box; }
 .kits .kit.featured { border: 1.5px solid var(--clay) !important; height: auto; }
-.kit-art { position: relative; flex: none; width: 100%; aspect-ratio: 3 / 2; background: var(--subtle); border-radius: 0; overflow: hidden; }
+.kit-art { position: relative; flex: none; width: 100%; aspect-ratio: 3 / 2; background: #fff; border-radius: 0; overflow: hidden; }   /* same white as the card: one neutral surface */
 .kit-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .kits .kit .tag { position: absolute; left: 16px; top: 16px; z-index: 1; padding: 5px 12px; border-radius: 999px !important; background: #fff !important; border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: #181818; }   /* theme.css paints .tag yellow; neutral here */
 .kits .kit .kit-body, .kits .kit.featured .kit-body { flex: 1; min-width: 0; padding: 22px 24px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
