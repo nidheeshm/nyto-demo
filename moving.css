@@ -1,0 +1,59 @@
+/* =====================================================================
+   "05 · Moving day" — scoped to .moving. One rounded split card (~40:60): copy + CTA on white, three-stage process on warm off-white.
+   Yellow only on the eyebrow square. Width/gutters: same hero-matched rule as the sections above (>=1201px).
+   ===================================================================== */
+@media (min-width: 1201px) { .moving { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
+@media (min-width: 601px) { .moving { padding-top: 0; } }   /* the Shop section above already ends with 112px */
+@media (max-width: 600px) { .moving { padding-top: 0; } }
+
+/* the card: hairline border, no shadow (overrides the generic .moving-card surface in theme.css) */
+.moving .moving-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); height: auto; min-width: 0; background: #fff; overflow: hidden;
+  border: 1px solid var(--border) !important; border-radius: var(--r-card) !important; box-shadow: none !important; }
+
+/* left panel */
+.moving .moving-copy { min-width: 0; padding: clamp(28px, 3.2vw, 44px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; background: #fff; }
+.moving .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.moving .eyebrow::before { width: 8px !important; height: 8px !important; border-radius: 0 !important; background: var(--clay) !important; }
+.moving .moving-copy h2 { margin: 0; font-size: clamp(1.75rem, 1.05rem + 1.7vw, 2.5rem); line-height: 1.1; letter-spacing: -.035em !important; font-weight: 700 !important; color: #181818; text-wrap: balance; }
+.moving .moving-copy p { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.moving-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
+.moving .btn-ink { height: 48px; padding: 0 22px; font-size: 15px; background: var(--ink) !important; color: #fff !important; border: 1px solid var(--ink) !important; white-space: nowrap; }
+.moving .btn-ink:hover { background: #000 !important; color: #fff !important; transform: translateY(-2px); }
+.moving .btn-ink:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.moving-note { font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+/* right panel */
+.moving .moving-process { min-width: 0; background: #F7F5F0; border-left: 1px solid var(--border); padding: clamp(24px, 2.6vw, 40px) clamp(16px, 2vw, 32px); display: flex; align-items: center; }
+.moving .steps { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.moving .step { min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 2px; }
+.moving .step-art { order: 0; display: block; width: 100%; aspect-ratio: 310 / 290; max-height: 260px; object-fit: contain; }
+.moving .step-num { order: 1; display: flex; align-items: center; gap: 8px; margin: 6px -2px 14px; width: calc(100% + 4px); font-size: 12px; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.moving .step-num::before, .moving .step-num::after { content: ""; flex: 1; min-width: 0; border-top: 1px dashed rgba(23,23,23,.28); }
+.moving .step:first-child .step-num::before, .moving .step:last-child .step-num::after { visibility: hidden; }
+.moving .step-title { order: 2; margin: 0 0 4px; font-size: 13px; line-height: 20px; font-weight: 600 !important; letter-spacing: -.01em !important; color: #181818; text-wrap: balance; }
+.moving .step-cap { order: 3; margin: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+
+/* tablet: panels stack, divider becomes horizontal */
+@media (max-width: 1023px) {
+  .moving .moving-card { grid-template-columns: minmax(0, 1fr); }
+  .moving .moving-process { border-left: 0; border-top: 1px solid var(--border); }
+  .moving .moving-copy p { max-width: 60ch; }
+}
+
+/* small mobile: vertical stages with a vertical dashed connector */
+@media (max-width: 639px) {
+  .moving .moving-copy { padding: 24px; }
+  .moving .moving-process { padding: 24px; }
+  .moving .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .moving .step { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; align-items: start; text-align: left; padding: 0 0 24px; }
+  .moving .step:last-child { padding-bottom: 0; }
+  .moving .step-num { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; width: 28px; height: 100%; margin: 0; gap: 6px; justify-content: flex-start; }
+  .moving .step-num::before { display: none; }
+  .moving .step-num::after { border-top: 0; border-left: 1px dashed rgba(23,23,23,.28); width: 0; flex: 1; min-height: 8px; }
+  .moving .step:first-child .step-num::before { display: none; }
+  .moving .step:last-child .step-num::after { visibility: hidden; }
+  .moving .step-art { grid-column: 2; grid-row: 1; max-height: 220px; }
+  .moving .step-title { grid-column: 2; grid-row: 2; margin-top: 6px; }
+  .moving .step-cap { grid-column: 2; grid-row: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .moving .btn-ink:hover { transform: none; } }

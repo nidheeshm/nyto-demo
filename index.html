@@ -395,6 +395,7 @@
 <link rel="stylesheet" href="routes.css">
 <link rel="stylesheet" href="kits.css">
 <link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="moving.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -725,15 +726,38 @@
 </section>
 
 <!-- Moving day (node 18:2362) -->
-<section class="moving">
+<section class="moving" aria-labelledby="moving-title">
   <div class="moving-card">
-    <div class="ph"><img src="images/nyto-moving.svg" alt=""></div>
     <div class="moving-copy">
-      <div class="eyebrow">Moving day</div>
-      <div class="big">4 boxes.</div>
-      <h3>Moved city? Your whole bedroom packs into four boxes.</h3>
-      <p>Pull the pipes out of the joints, pack the boxes and build it again in your new home the same evening.</p>
-      <a href="#" class="btn btn-outline" style="align-self:flex-start">See how it works <span class="arrow">↗</span></a>
+      <div class="eyebrow">05 · Moving day</div>
+      <h2 id="moving-title">Moved city? Your bedroom packs into 4 boxes.</h2>
+      <p>No more selling furniture at a loss when you relocate. Pull the steel pipes out of their joints, pack them flat into our standardized boxes, and rebuild in your new home in under 20 minutes. Zero tools required.</p>
+      <div class="moving-cta">
+        <a href="#" class="btn btn-ink">Watch teardown film (1:12) <span class="arrow" aria-hidden="true">↗</span></a>
+        <span class="moving-note">Fits inside any standard car trunk</span>
+      </div>
+    </div>
+    <div class="moving-process">
+      <ol class="steps" aria-label="Moving in three stages">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">01</span>
+          <img class="step-art" src="images/nyto-moving-stage1.svg" alt="A person pulling a steel pipe out of the joint of a modular bed frame" width="310" height="290" loading="lazy" decoding="async">
+          <h3 class="step-title">Stage 1 — Unjoint (5 mins)</h3>
+          <p class="step-cap">Zero tools, pull &amp; release</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">02</span>
+          <img class="step-art" src="images/nyto-moving-stage2.svg" alt="Four flat cardboard boxes stacked on top of each other" width="310" height="290" loading="lazy" decoding="async">
+          <h3 class="step-title">Stage 2 — Pack (4 boxes)</h3>
+          <p class="step-cap">Flat-packed · Fits in car trunk</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">03</span>
+          <img class="step-art" src="images/nyto-moving-stage3.svg" alt="The bed rebuilt in a new room with the packed boxes beside it" width="310" height="290" loading="lazy" decoding="async">
+          <h3 class="step-title">Stage 3 — Rebuild (15 mins)</h3>
+          <p class="step-cap">Same evening setup</p>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
