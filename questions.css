@@ -1,0 +1,38 @@
+/* =====================================================================
+   "Questions" + "For business" — scoped to .questions. FAQ column (~65%) with the Business card as a compact companion (~35%).
+   Width/gutters: same hero-matched rule as the sections above (>=1201px). Yellow only on the eyebrow squares and the open-toggle.
+   ===================================================================== */
+@media (min-width: 1201px) { .questions { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
+
+.questions { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(32px, 5vw, 80px); row-gap: 32px; align-items: start; }
+.questions .q-left { width: auto; min-width: 0; gap: 14px; }
+.questions .q-left .lede { max-width: 56ch; margin: 0; }
+.questions .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--ink); text-transform: uppercase; }
+.questions .eyebrow::before { width: 8px !important; height: 8px !important; border-radius: 0 !important; background: var(--clay) !important; }
+.questions h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -.04em !important; color: #181818; }
+
+/* FAQ */
+.questions .faq { min-width: 0; border-bottom: 1px solid var(--border); }
+.questions .faq details { padding: 0; border-top: 1px solid var(--border); }
+.questions .faq summary { padding: 22px 0; font-size: clamp(1.0625rem, .98rem + .4vw, 1.25rem); line-height: 1.35; color: #181818; border-radius: 6px; }
+.questions .faq summary:focus-visible { outline: 2px solid #181818; outline-offset: 2px; }
+.questions .faq summary > :first-child { min-width: 0; }
+.questions .faq .toggle { width: 32px; height: 32px; }
+.questions .faq details > p { margin: -4px 0 22px; max-width: 62ch; overflow-wrap: anywhere; }
+
+/* Business card: compact, secondary */
+.questions .biz { min-width: 0; padding: 28px; gap: 14px; background: #fff; border: 1px solid var(--border) !important; border-radius: var(--r-card) !important; }
+.questions .biz .icon { width: 44px; height: 44px; border: 1px solid var(--border); box-shadow: none; }
+.questions .biz h3 { margin: 0; font-size: 22px; line-height: 28px; letter-spacing: -.03em !important; color: #181818; }
+.questions .biz .lede { margin: 0; font-size: 15px; line-height: 22px; }
+.questions .biz .btn { max-width: 100%; margin-top: 6px; }
+
+/* desktop: 65/35, card top-aligned with the heading block, spanning the heading + FAQ rows */
+@media (min-width: 1024px) {
+  .questions { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); grid-template-rows: auto 1fr; row-gap: 32px; }
+  .questions .q-left { grid-column: 1; grid-row: 1; }
+  .questions .faq { grid-column: 1; grid-row: 2; }
+  .questions .biz { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+}
+@media (max-width: 1023px) { .questions .biz { max-width: none; } }
+@media (max-width: 639px) { .questions .biz { padding: 22px; } .questions .faq summary { padding: 18px 0; } }
