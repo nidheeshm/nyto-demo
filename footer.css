@@ -1,0 +1,3 @@
+/* Footer container alignment — scoped to the page footer. Same hero-matched rule as every content section (>=1201px);
+   below that the existing 48px / 16px gutters already apply. Background and border stay full-bleed. */
+@media (min-width: 1201px) { body > footer { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); } }
