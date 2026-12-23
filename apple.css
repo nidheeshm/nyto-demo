@@ -1,0 +1,267 @@
+/* NYTO — Apple-inspired visual redesign v2 (presentation layer only)
+   Loaded LAST on every page. No markup, copy, route, form or script is changed.
+
+   Skills applied: apple-brand-guidelines (neutral surfaces, one action blue, SF Pro stack,
+   flat cards, pill buttons) + frontend-design (one memorable thing, restraint, real focus states).
+
+   Colour budget
+     surfaces  #ffffff · #f5f5f7 · #000000 (announcement bar)
+     text      #1d1d1f · #6e6e73 · #86868b
+     action    #0071e3 (primary fill, focus ring) · #0066cc (text links)
+     NYTO accent PANTONE 7406 C ≈ #F2C75C: 1–1.5px outlines, selected/active borders,
+                 and small square markers ONLY. Never a fill, text, gradient, glow or shadow tint. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --subtle: #f5f5f7;
+  --ivory: #f5f5f7;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --stone: #e8e8ed;
+  --border: #e8e8ed;
+  --glass-border: #e8e8ed;
+  --forest: #1d1d1f;
+  --accent: #1d1d1f;
+
+  --clay: #F2C75C;            /* accent: borders + markers only */
+  --accent-press: #F2C75C;
+  --sage-tint: #f5f5f7;       /* old yellow selected tint → neutral */
+  --feat-accent: #F2C75C;
+  --route-accent: #F2C75C;
+
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-press: #006edb;
+  --link: #0066cc;
+
+  --sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: var(--sans);
+
+  --r-control: 10px;
+  --r-card: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  --shadow-card: none;
+  --shadow-lift: none;
+  --glass-bg: #f5f5f7;
+  --glass-blur: none;
+  --glass-shadow: none;
+  --gloss-yellow: none;
+  --gloss-yellow-shadow: none;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sans); color: var(--ink); background: #fff; letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(0,113,227,.22); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--blue) !important; outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- 2. Typography: semibold display, tight tracking, quiet labels ---------- */
+h1, h2, h2.display, .hero-title, .question h1, .results-head h1, .kits-head h2, .shop-head h2, .board-head h2,
+.questions h2, .joint h2, .grow-copy h2, .foot-brand h2, .moving-copy .big, .section-title {
+  font-family: var(--sans);
+  font-weight: 600 !important;
+  letter-spacing: -.03em !important;
+  color: var(--ink);
+}
+.hero-title, .question h1, .results-head h1 { letter-spacing: -.04em !important; }
+.hero-title em, .results-head h1 em, .foot-brand h2 em { color: #86868b !important; font-weight: 600 !important; font-style: normal !important; }
+h3, .kit h3, .kit .name, .route h3, .room h3, .feat-card h3 { font-weight: 600 !important; letter-spacing: -.02em !important; }
+.fact-value, .stat .big, .gc-num, .price, .kit .price, .kits .kit .price, .big { font-weight: 600 !important; letter-spacing: -.02em !important; }
+.brand { font-weight: 600 !important; }
+
+/* labels: sentence-case, secondary grey, square marker in the accent */
+.eyebrow, .feat-eyebrow, .grow-badge, .foot-col h4 {
+  text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--muted) !important;
+}
+.eyebrow::before, .feat-eyebrow::before, .grow-badge::before,
+.hero .eyebrow::before, .why .eyebrow::before, .routes-sec .eyebrow::before, .kits .eyebrow::before,
+.shop .eyebrow::before, .moving .eyebrow::before, .board .eyebrow::before, .questions .eyebrow::before {
+  width: 6px !important; height: 6px !important; border-radius: 1px !important; background: var(--clay) !important; flex: none;
+}
+p, .sub, .lead { color: var(--muted); }
+
+/* ---------- 3. Buttons ---------- */
+.btn { border-radius: var(--r-pill) !important; font-weight: 500 !important; letter-spacing: -.01em; box-shadow: none !important; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.btn:hover { transform: none !important; }
+.btn:active { transform: scale(.98) !important; }
+
+/* primary = action blue */
+.btn-clay, .hero .btn-clay, .btn:not(.btn-outline):not(.btn-ink):not(.kit-add):not(.kit-view) {
+  background: var(--blue) !important; color: #fff !important; border: 1px solid var(--blue) !important;
+}
+.btn-clay:hover, .hero .btn-clay:hover, .btn:not(.btn-outline):not(.btn-ink):not(.kit-add):not(.kit-view):hover {
+  background: var(--blue-hover) !important; border-color: var(--blue-hover) !important; color: #fff !important; box-shadow: none !important;
+}
+.btn-clay:active, .hero .btn-clay:active { background: var(--blue-press) !important; }
+
+/* secondary = white pill with a 1.5px accent outline */
+.btn-outline, .kit-add {
+  background: #fff !important; color: var(--ink) !important; border: 1.5px solid var(--clay) !important;
+}
+.btn-outline:hover, .kit-add:hover, .kits .kit-add:hover {
+  background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important;
+}
+/* tertiary = hairline */
+.kit-view, .kits .kit-view { background: #fff !important; color: var(--ink) !important; border: 1px solid #d2d2d7 !important; }
+.kit-view:hover, .kits .kit-view:hover { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+/* dark pill */
+.btn-ink, .moving .btn-ink { background: var(--ink) !important; color: #fff !important; border: 1px solid var(--ink) !important; }
+.btn-ink:hover, .moving .btn-ink:hover { background: #000 !important; border-color: #000 !important; color: #fff !important; transform: none !important; }
+
+.btn .arrow, .link .arrow { transition: transform .25s ease; }
+.btn:hover .arrow, .link:hover .arrow { transform: translate(2px, -2px); }
+
+/* text links = link blue */
+.link, .hero .link, .shop-head .link, .kits-head .link, .grow-how a.link { color: var(--link) !important; font-weight: 500; }
+.link::after { background: currentColor; }
+
+/* round icon controls */
+.icon-btn, .carousel-btn, .round-arrow, .tile-arrow, .room-arrow { background: #fff; border: 1px solid #d2d2d7; box-shadow: none !important; }
+.icon-btn:hover, .header .icon-btn:hover { background: var(--subtle) !important; border-color: #d2d2d7 !important; transform: none !important; }
+.carousel-btn:hover, .shop .carousel-btn:hover, .kits .carousel-btn:hover { background: var(--subtle) !important; border-color: var(--clay) !important; transform: none !important; }
+.badge, .header .badge { background: var(--blue) !important; color: #fff !important; border-color: #fff !important; font-weight: 600; }
+.progress-bar { background: var(--blue); }
+.tabbar a:active { background: var(--subtle); transform: none; }
+
+/* ---------- 4. Header, announcement bar, chat ---------- */
+.header { background: rgba(255,255,255,.8) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.08); }
+.header.scrolled { box-shadow: none; }
+.nav-left a { font-weight: 500; }
+.nav-left a::after { height: 1.5px; background: var(--clay); }
+.announce, .announce[data-i="0"], .announce[data-i="1"], .announce[data-i="2"], .announce[data-i="3"] { background-color: #000 !important; color: #fff; }
+.announce:focus-visible { outline: 2px solid #fff !important; }
+.announce .star { color: var(--clay); }              /* small decorative marker on black */
+.announce-close:focus-visible { outline: 2px solid #fff !important; }
+.chat-fab { background: var(--ink) !important; color: #fff; box-shadow: none !important; font-weight: 500; }
+.chat-fab:hover { transform: none; background: #000 !important; }
+.chat-ico { color: #fff; }
+
+/* ---------- 5. Page bands: white ↔ #f5f5f7, flat, no hairline dividers ---------- */
+.hero, .feat-sec, .why, .kits, .moving, .questions, main { background: #fff !important; }
+.routes-sec, .grow, .shop, .board, footer { background: var(--subtle) !important; }
+.feat-sec, .routes-sec, .why, .grow, .kits, .shop, .moving, .board, .questions, .hero, footer {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; border-top: 0 !important; border-bottom: 0 !important;
+}
+footer { border-top: 1px solid #d2d2d7 !important; }
+.foot-divider { background: #d2d2d7; }
+.foot-brand h2, .foot-brand h2 em { font-weight: 600 !important; }
+.foot-col a, .foot-bottom { color: var(--muted); font-weight: 400; }
+.foot-col a:hover { color: var(--ink); text-decoration: underline; }
+
+/* uniform vertical rhythm so every band has air above and below its content */
+:root { --band-y: clamp(56px, 7vw, 96px); }
+.routes-sec, .why, .grow, .kits, .shop, .moving, .board, .questions {
+  padding-top: var(--band-y) !important; padding-bottom: var(--band-y) !important; margin-top: 0 !important; margin-bottom: 0 !important;
+}
+.feat-sec { padding-top: 24px !important; padding-bottom: var(--band-y) !important; margin: 0 !important; border-top: 0 !important; }
+
+/* ---------- 6. Cards ---------- */
+/* on white bands → flat #f5f5f7 */
+.feat-card, .joint, .stat, .kits .kit, .moving .moving-card, .questions .biz {
+  background: var(--subtle) !important; border: 1px solid transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border-radius: var(--r-card) !important;
+}
+/* on grey bands → flat white */
+.routes-sec .route, .gc, .shop .room, .board .post, .grow-how {
+  background: #fff !important; border: 1px solid transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border-radius: var(--r-card) !important;
+}
+.stat:hover, .feat-card:hover, .route:hover, .kit:hover, .post:hover, .room:hover, .gc:hover { transform: none !important; box-shadow: none !important; }
+.stat:hover { background: var(--subtle) !important; }
+.js .reveal.in.route:hover, .js .reveal.in.kit:hover, .js .reveal.in.post:hover { transform: none; }
+.route::after, .hero-photo::after, .mosaic .tile-wrap::after { background: none !important; box-shadow: none !important; }
+.route:hover img, .tile-wrap:hover img, .kit:hover .ph img, .post:hover .ph img { transform: scale(1.02); }
+
+/* selected / active = 1.5px accent border */
+.routes-sec .route.is-active, .gc.is-selected, .kits .kit.featured, .kits .kit.is-recommended, .shop .room:first-child,
+.routes-sec .route:hover, .feat-card:hover, .gc:hover, .shop .room:hover {
+  border: 1.5px solid var(--clay) !important;
+}
+.gc.is-selected, .gc.is-selected:hover { background: #fff !important; }
+.routes-sec .route:focus-visible { outline: 2px solid var(--blue) !important; }
+
+/* media radii stay inside the card radius */
+.ph, .grow-visual, .hero-photo, .gallery figure, .hero-img, .detail img { border-radius: var(--r-lg) !important; }
+.kit-art, .kit.featured .ph, .kit.compact .ph { border-radius: 0 !important; background: transparent !important; }
+.board .post .ph, .gc-img, .step img { border-radius: 8px !important; }
+.feat-ico { border-radius: 8px; background: #fff; border-color: transparent; }
+.feat-card:hover .feat-ico { background: #fff; border-color: transparent; }
+.feat-num, .route .num, .gc-num { background: #fff !important; border: 1px solid #d2d2d7 !important; color: var(--muted); box-shadow: none !important; }
+.feat-num { background: #fff; }
+.grow-tag { border-radius: 8px; box-shadow: none; border: 1px solid rgba(0,0,0,.08); }
+.moving .moving-copy { background: transparent !important; }
+.moving .moving-process { background: #fff !important; border-left: 1px solid var(--border) !important; }
+.questions .biz .icon { background: #fff; border-color: transparent; }
+
+/* chips, tags, pills = quiet neutral */
+.tag, .kits .kit .tag, .post-type, .board .post-type, .routes-sec .route .tag, .gc-pill, .gc-pill.today, .pill, .chip-float {
+  background: #fff !important; color: var(--ink) !important; border: 1px solid #d2d2d7 !important; box-shadow: none; font-weight: 500;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.chip-float { background: rgba(255,255,255,.8) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: transparent !important; }
+.gc-pill.today { border-color: var(--clay) !important; }            /* "today" = active marker */
+.chip.active { background: #fff !important; border: 1.5px solid var(--clay) !important; color: var(--ink) !important; }
+.gb-plus { background: #fff !important; border: 1.5px solid var(--clay) !important; color: var(--ink) !important; font-weight: 600; }
+.gc-pill, .gc-strip { text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; }
+.gc-pill { font-size: 12px !important; }
+.gc-strip { font-size: 12px !important; }
+.gb-line { background: var(--clay) !important; }
+.gc-strip { background: #f5f5f7 !important; }
+.gc.is-selected .gc-cta { background: #fff !important; border: 1.5px solid var(--clay) !important; }
+.grow-how a:hover { background: var(--subtle) !important; border-color: var(--clay) !important; }
+.board .activity, .board .avatar { background: #fff !important; border: 1px solid #d2d2d7; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.board .avatar { font-weight: 600; }
+
+/* hero film card + play button */
+.film-card, .hero-photo .film-card { background: rgba(255,255,255,.82) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: none !important; }
+.play, .hero-photo .play { background: var(--ink) !important; color: #fff !important; border: 1.5px solid var(--clay) !important; box-shadow: none !important; }
+.hero-photo { box-shadow: none; }
+
+/* routes arrows (previously glossy mustard / glass) */
+.route .round-arrow, .routes-sec .route .round-arrow, .mosaic .tile-arrow, .route:nth-child(1) .round-arrow {
+  background: #fff !important; border: 1px solid #d2d2d7 !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink);
+}
+.route:hover .round-arrow, .route:focus-visible .round-arrow, .routes-sec .route:hover .round-arrow, .routes-sec .route:focus-visible .round-arrow,
+.tile-wrap:hover .tile-arrow, .route:active .round-arrow, .routes-sec .route:active .round-arrow {
+  background: #fff !important; border-color: var(--clay) !important; transform: none !important;
+}
+.mosaic .tile-label { background: rgba(255,255,255,.82) !important; box-shadow: none !important; border: 0; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+
+/* FAQ */
+.faq details[open] .toggle, .toggle { background: #fff !important; border: 1.5px solid var(--clay) !important; color: var(--ink); }
+.faq details:not([open]) .toggle { border-color: #d2d2d7 !important; }
+.faq details, .faq summary { border-color: #d2d2d7; }
+
+/* ---------- 7. Kit finder + single cot ---------- */
+.seg.on { background: var(--ink) !important; }
+.seg { background: #d2d2d7; }
+.choice { background: #fff; border: 1px solid #d2d2d7; border-radius: var(--r-lg) !important; box-shadow: none !important; }
+.choice:hover { transform: none !important; border-color: #86868b; box-shadow: none !important; }
+.choice.selected { background: #fff !important; border: 1.5px solid var(--clay) !important; }
+.choice.selected .indicator { background: var(--blue) !important; border-color: var(--blue) !important; color: #fff; }
+.indicator { border-color: #d2d2d7; }
+.kit { border-radius: var(--r-lg) !important; background: #fff; }
+.pills .pill { background: var(--subtle) !important; border-color: transparent !important; }
+.footer { background: rgba(255,255,255,.8); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid #d2d2d7; }
+.sec.alt { background: var(--subtle) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.fact { background: var(--subtle) !important; border: 1px solid transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: var(--r-card) !important; }
+.fact strong { font-weight: 600; }
+
+/* ---------- 8. Responsive polish ---------- */
+@media (max-width: 600px) {
+  :root { --r-card: 12px; --r-lg: 14px; }
+  .hero-title, .question h1, .results-head h1 { letter-spacing: -.035em !important; }
+  .btn, .btn-sm { min-height: 44px; }
+}
+@media (min-width: 2200px) {
+  body { font-size: 18px; }
+}
+
+/* ---------- 9. Motion: keep what exists, drop the springy extras, respect reduced motion ---------- */
+.stat, .route, .kit, .post, .tile-wrap, .icon-btn, .round-arrow, .carousel-btn, .tile-arrow, .chat-fab { transition-timing-function: cubic-bezier(.25, .1, .25, 1); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
