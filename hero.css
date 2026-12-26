@@ -93,9 +93,9 @@
   .nh .nh-stage { position: relative; display: block; container-type: size; height: clamp(680px, 48vw, 900px); max-width: 1920px; margin-inline: auto;
     padding: 0; overflow: hidden; border-radius: 0; background: var(--nh-wall); isolation: isolate;
     --nh-inset: 48px; --nh-cw: clamp(320px, 27vw, 390px); }
-  /* the photo box: "cover" done by hand (>= stage width, >= stage height), anchored right and 3% below the bottom edge */
-  .nh .nh-scene { --h: max(65.8cqw, 100cqh); position: absolute; right: 0; bottom: calc(min(var(--h) * .03, var(--h) - 100cqh) * -1); z-index: 0;
-    width: max(100cqw, 151.98cqh); height: var(--h); aspect-ratio: auto; border-radius: 0; overflow: visible; background: none; }
+  /* the photo box: "cover" done by hand (>= stage width, >= stage height) for the 1493x640 desktop photo (aspect 2.3328), anchored right and bottom */
+  .nh .nh-scene { --h: max(42.87cqw, 100cqh); position: absolute; right: 0; bottom: 0; z-index: 0;
+    width: max(100cqw, 233.28cqh); height: var(--h); aspect-ratio: auto; border-radius: 0; overflow: visible; background: none; }
   .nh .nh-card { position: absolute; left: var(--nh-inset); top: 50%; translate: 0 -50%; z-index: 2; width: var(--nh-cw); box-sizing: border-box; }
   /* bottom-right corner, over the quiet floor area; a soft scrim keeps the plain caption legible */
   .nh .nh-film { position: absolute; right: var(--nh-inset); bottom: 32px; z-index: 2; align-items: flex-end; }
