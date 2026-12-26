@@ -7,8 +7,8 @@
 .header {
   --nav-tint: color-mix(in srgb, var(--accent-7406) 26%, transparent);
   display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; column-gap: 24px;
-  border-bottom: 0;
-  background: rgba(250, 248, 244, .94) !important;       /* beats the !important white in theme.css / apple.css */
+  border-bottom: 1px solid var(--accent-7406);           /* thin yellow bottom border; the progress track sits on it */
+  background: #fff !important;       /* same as the page background (body #fff); beats the !important in theme.css / apple.css */
 }
 .header .header-left { display: contents; }
 .header .brand { grid-column: 1; justify-self: start; }
@@ -29,7 +29,7 @@
 .header .badge { background: var(--accent-7406) !important; color: #181818 !important; }
 
 /* scroll progress: full-width track + yellow fill, both inside the header's bottom edge (no layout shift) */
-.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(24, 24, 24, .08); z-index: 1; pointer-events: none; }
+.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--accent-7406) 28%, transparent); z-index: 1; pointer-events: none; }
 .header .progress-bar { position: absolute; left: 0; top: auto; bottom: 0; width: 100%; height: 3px; z-index: 2; transform-origin: left center; background: var(--accent-7406); will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) { .header .icon-btn { transition: none; } }
