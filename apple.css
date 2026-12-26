@@ -280,3 +280,41 @@ html { scroll-behavior: smooth; }
 #for-business { scroll-margin-top: 128px; }
 @media (max-width: 900px) { #for-business { scroll-margin-top: 128px; } }
 @media (max-width: 600px) { #for-business { scroll-margin-top: 108px; } }
+
+/* ==========================================================================
+   Scoped colour + hover update
+   - hover border on interactive cards = #F1C400 (selected / active cards keep their existing border)
+   - rounded arrow buttons get a light #F1C400 tint on hover (shape, size and icon unchanged)
+   - six section headings use Forest Teal (--link-teal)
+   ========================================================================== */
+.routes-sec .route:not(.is-active):hover,
+.gc:not(.is-selected):hover,
+.feat-card:hover { border-color: var(--accent-7406) !important; }
+.choice:not(.selected):hover { border-color: var(--accent-7406); }
+
+/* shop-by-room cards had no hover state: same 1px border (already reserved, so nothing shifts), transition kept off the reveal delay */
+.room, .js .room.reveal {
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), border-color .2s ease;
+  transition-delay: var(--d, 0s), var(--d, 0s), 0s;
+}
+@media (hover: hover) { .shop .room:not(.is-active):hover { border-color: var(--accent-7406) !important; } }
+
+/* rounded arrow buttons: light tint of #F1C400 on hover, #181818 icon (about 16:1 contrast) */
+.room .room-arrow { transition: background-color .2s ease, border-color .2s ease; }
+@media (hover: hover) {
+  .routes-sec .route:hover .round-arrow:hover {
+    background: #FCF2C7 !important;
+    background: color-mix(in srgb, var(--accent-7406) 22%, #fff) !important;
+    color: #181818;
+  }
+  .room .room-arrow:hover {
+    background: #FCF2C7;
+    background: color-mix(in srgb, var(--accent-7406) 22%, #fff);
+  }
+}
+
+/* section headings: colour only */
+.routes-sec .sec-head h2.display,
+.why .joint h2,
+.grow .grow-head h2.display,
+#kits-title, #shop-title, #moving-title { color: var(--link-teal) !important; }
