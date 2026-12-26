@@ -78,7 +78,7 @@ h3, .kit h3, .kit .name, .route h3, .room h3, .feat-card h3 { font-weight: 600 !
   text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--muted) !important;
 }
 .eyebrow::before, .feat-eyebrow::before, .grow-badge::before,
-.why .eyebrow::before, .routes-sec .eyebrow::before, .kits .eyebrow::before,
+.hero .eyebrow::before, .why .eyebrow::before, .routes-sec .eyebrow::before, .kits .eyebrow::before,
 .shop .eyebrow::before, .moving .eyebrow::before, .board .eyebrow::before, .questions .eyebrow::before {
   width: 6px !important; height: 6px !important; border-radius: 1px !important; background: var(--clay) !important; flex: none;
 }
@@ -117,9 +117,9 @@ p, .sub, .lead { color: var(--muted); }
 .btn:hover .arrow, .link:hover .arrow { transform: translate(2px, -2px); }
 
 /* text links = link blue */
-.link, .shop-head .link, .kits-head .link, .grow-how a.link { color: var(--link) !important; font-weight: 500; }
+.link, .hero .link, .shop-head .link, .kits-head .link, .grow-how a.link { color: var(--link) !important; font-weight: 500; }
 .link::after { background: currentColor; }
-.why .joint .link::after { background: var(--accent-7406) !important; }
+.hero .link::after, .why .joint .link::after { background: var(--accent-7406) !important; }
 
 /* round icon controls */
 .icon-btn, .carousel-btn, .round-arrow, .tile-arrow, .room-arrow { background: #fff; border: 1px solid #d2d2d7; box-shadow: none !important; }
@@ -145,9 +145,9 @@ p, .sub, .lead { color: var(--muted); }
 .chat-ico { color: #fff; }
 
 /* ---------- 5. Page bands: white ↔ #f5f5f7, flat, no hairline dividers ---------- */
-.feat-sec, .why, .kits, .moving, .questions, main { background: #fff !important; }
+.hero, .feat-sec, .why, .kits, .moving, .questions, main { background: #fff !important; }
 .routes-sec, .grow, .shop, .board, footer { background: var(--subtle) !important; }
-.feat-sec, .routes-sec, .why, .grow, .kits, .shop, .moving, .board, .questions, footer {
+.feat-sec, .routes-sec, .why, .grow, .kits, .shop, .moving, .board, .questions, .hero, footer {
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; border-top: 0 !important; border-bottom: 0 !important;
 }
 footer { border-top: 1px solid #d2d2d7 !important; }

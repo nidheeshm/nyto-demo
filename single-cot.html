@@ -27,12 +27,15 @@
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; height: auto; }
 
-  .announce { background: var(--forest); color: var(--inverse); text-align: center; font-size: 13px; padding: 10px 16px; }
-  .header { display: flex; align-items: center; justify-content: space-between; padding: 20px 120px; border-bottom: 1px solid var(--border); }
-  .nav-left { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 24px; letter-spacing: 1px; }
-  .brand-mark { width: 28px; height: 28px; }
-  .header-actions { font-size: 14px; color: var(--muted); }
+  .announce { background: var(--subtle); text-align: center; font-size: 12px; font-weight: 500; height: 40px; line-height: 40px; }
+  .header { height: 80px; display: flex; align-items: center; justify-content: space-between; padding: 0 120px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .nav-left { display: flex; gap: 32px; font-size: 14px; font-weight: 600; width: 480px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: 4.4px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 6px; object-fit: contain; }
+  .header-actions { display: flex; gap: 8px; align-items: center; justify-content: flex-end; width: 480px; }
+  .pin { font-size: 14px; font-weight: 600; margin-right: 12px; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: #fff; box-shadow: 0 1px 4px rgba(15,31,26,.05); display: flex; align-items: center; justify-content: center; font-size: 14px; position: relative; }
+  .badge { position: absolute; top: -2px; right: -4px; width: 18px; height: 18px; border-radius: 999px; background: #fff; border: 2px solid var(--ivory); font-size: 10px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
 
   .wrap { padding: 0 120px; }
   .crumbs { padding-top: 28px; font-size: 13px; color: var(--muted); }
@@ -93,8 +96,9 @@
   footer { background: var(--subtle); border-top: 1px solid var(--border); padding: 48px 120px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
 
   @media (max-width: 900px) {
-    .header { padding: 16px 20px; }
-    .nav-left { display: none; }
+    .header { padding-left: 48px; padding-right: 48px; }
+    .header .nav-left, .header-actions { width: auto; }
+    .header .nav-left { display: none; }
     .wrap, .hero, .sec, footer { padding-left: 20px; padding-right: 20px; }
     .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; padding-bottom: 48px; }
     h1 { font-size: 40px; line-height: 46px; }
@@ -108,10 +112,20 @@
     .sec { padding: 56px 20px; }
     footer { flex-direction: column; gap: 12px; }
   }
+  @media (max-width: 600px) {
+    .header { height: 60px; padding: 0 16px; }
+    .header .nav-left, .header .pin { display: none; }
+    .header-actions { width: auto; gap: 8px; }
+    .header .icon-btn { width: 36px; height: 36px; font-size: 13px; }
+    .header .badge { top: -3px; right: -3px; }
+    .brand { font-size: 17px; letter-spacing: 3.4px; }
+    .brand-mark { width: 26px; height: 26px; }
+  }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="apple.css">
+<link rel="stylesheet" href="nav.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -136,7 +150,7 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </svg>
-<header class="header">
+<header class="header" data-progress="bottom">
   <div class="header-left">
     <a href="index.html" class="brand"><img class="brand-mark" src="images/logo-mark.png" alt="">NYTO</a>
     <nav class="nav-left" id="primaryNav" aria-label="Primary">
@@ -144,6 +158,7 @@
       <a href="#">Kits</a>
       <a href="index.html#board">Free Board</a>
       <a href="index.html#how">How it works</a>
+      <a href="index.html#for-business">For business</a>
     </nav>
   </div>
   <div class="header-actions">
@@ -155,7 +170,7 @@
   </div>
 </header>
 <div class="nav-drawer" id="navDrawer" hidden>
-  <a href="#">Shop</a><a href="#">Kits</a><a href="index.html#board">Free Board</a><a href="index.html#how">How it works</a>
+  <a href="#">Shop</a><a href="#">Kits</a><a href="index.html#board">Free Board</a><a href="index.html#how">How it works</a><a href="index.html#for-business">For business</a>
 </div>
 
 <main>
@@ -173,7 +188,7 @@
     </div>
     <p class="price">Price to be confirmed</p>
     <div class="actions">
-      <a href="#" class="btn btn-clay">Add to cart</a>
+      <a href="#" class="cta-outline">Add to cart</a>
     </div>
   </div>
   <div class="hero-img">
