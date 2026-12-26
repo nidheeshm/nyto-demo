@@ -76,23 +76,6 @@
   .icon-btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: #fff; box-shadow: 0 1px 4px rgba(15,31,26,.05); display: flex; align-items: center; justify-content: center; font-size: 14px; position: relative; }
   .badge { position: absolute; top: -2px; right: -4px; width: 18px; height: 18px; border-radius: 999px; background: #fff; border: 2px solid var(--ivory); font-size: 10px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
 
-  /* Hero */
-  .hero { display: flex; align-items: center; gap: 64px; padding: 40px 120px 96px; }
-  .hero-copy { flex: 1; display: flex; flex-direction: column; gap: 30px; min-width: 0; }
-  .hero-title { font-family: var(--serif); font-weight: 300; font-size: 80px; line-height: 86px; letter-spacing: -2px; }
-  .hero-title em { font-style: italic; color: var(--clay); font-weight: 300; }
-  .hero-copy p.sub { font-size: 18px; line-height: 28px; color: var(--muted); max-width: 520px; }
-  .hero-copy p.sub strong { color: var(--ink); font-weight: 600; }
-  .hero-actions { display: flex; align-items: center; gap: 28px; padding-top: 4px; }
-  .facts { display: flex; gap: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .fact-value { font-family: var(--serif); font-size: 24px; line-height: 28px; letter-spacing: -0.12px; }
-  .fact-label { font-size: 12px; font-weight: 500; color: var(--muted); }
-  .hero-photo { width: 560px; height: 640px; flex-shrink: 0; border-radius: 12px; align-items: stretch; justify-content: flex-start; }
-  .chip-float { position: absolute; left: 20px; top: 20px; z-index: 2; background: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,.64); border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 600; box-shadow: 0 3px 10px rgba(15,31,26,.07); }
-  .film-card { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,.64); border-radius: 8px; padding: 12px 20px 12px 12px; box-shadow: 0 3px 10px rgba(15,31,26,.07); }
-  .play { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--clay); display: flex; align-items: center; justify-content: center; color: var(--clay); flex-shrink: 0; background: #fff; }
-  .film-card strong { display: block; font-size: 16px; font-weight: 600; }
-  .film-card span { font-size: 12px; color: var(--muted); }
 
   /* Trust band */
 
@@ -253,10 +236,7 @@
   .chat-fab { position: fixed; right: 32px; bottom: 32px; background: var(--forest); color: var(--inverse); border-radius: 999px; padding: 14px 20px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(31,36,38,.2); z-index: 10; }
 
   @media (max-width: 1200px) {
-    .wrap, .hero, .routes-sec, .why, .kits, .shop, .moving, .board, .questions, .grow, .header, footer { padding-left: 48px; padding-right: 48px; }
-    .hero { flex-direction: column; }
-    .hero-photo { width: 100%; height: 480px; }
-    .hero-title { font-size: 56px; line-height: 62px; }
+    .wrap, .routes-sec, .why, .kits, .shop, .moving, .board, .questions, .grow, .header, footer { padding-left: 48px; padding-right: 48px; }
     .bento, .posts, .routes, .kit-row, .mosaic, .grow, .questions { flex-direction: column; }
     .joint, .grow .ph, .moving-card .ph { width: 100%; }
     .header .nav-left, .header-actions { width: auto; }
@@ -280,19 +260,6 @@
     .deliver { height: 36px; padding: 0 16px; align-items: center; gap: 8px; font-size: 13px; border-bottom: 1px solid var(--border); background: var(--surface); }
     .deliver a { margin-left: auto; font-weight: 600; color: var(--accent); }
 
-    .hero { flex-direction: column; padding: 24px 16px 40px; gap: 24px; align-items: stretch; }
-    .hero-copy { gap: 20px; }
-    .hero-title { font-size: 40px; line-height: 46px; letter-spacing: -1px; }
-    .hero-copy p.sub { font-size: 15px; line-height: 22px; }
-    .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
-    .hero-actions .btn { justify-content: center; }
-    .hero-actions .link { align-self: center; }
-    .facts { gap: 20px; flex-wrap: wrap; }
-    .hero-photo { width: 100% !important; height: 300px; }
-    .chip-float { top: 12px; left: 12px; font-size: 12px; padding: 6px 10px; }
-    .film-card { left: 12px; right: 12px; bottom: 12px; padding: 8px 12px 8px 8px; gap: 10px; }
-    .film-card strong { font-size: 14px; }
-    .play { width: 36px; height: 36px; }
 
 
     .routes-sec, .why, .kits, .shop, .moving, .board, .questions { padding-left: 16px; padding-right: 16px; padding-top: 48px; }
@@ -394,6 +361,7 @@
 <link rel="stylesheet" href="questions.css">
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="apple.css">
+<link rel="stylesheet" href="nav.css">
 <script>try{if(sessionStorage.getItem("nytoAnnClosed")==="1")document.documentElement.className+=" ann-closed"}catch(e){}</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.className+=" js"</script>
 </head>
@@ -420,7 +388,7 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </svg>
-<header class="header">
+<header class="header" data-progress="bottom">
   <div class="header-left">
     <a href="#" class="brand"><img class="brand-mark" src="images/logo-mark.png" alt="">NYTO</a>
     <nav class="nav-left" id="primaryNav" aria-label="Primary">
@@ -448,31 +416,54 @@
 
 <main>
 
-<!-- Hero (node 18:1916) -->
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow">Modular steel furniture · Coimbatore</div>
-    <h1 class="hero-title">Furniture that <em>grows with you.</em></h1>
-    <p class="sub">A full bedroom from <strong>₹21,240</strong>, or about <strong>₹1,770</strong> a month on EMI. No tools, no screws. It moves with you, and grows when you need it to.</p>
-    <div class="hero-actions">
-      <a href="kit-finder.html" class="btn btn-clay">Find my home kit <span class="arrow">↗</span></a>
-      <a href="single-cot.html" class="link">Shop single pieces <span class="arrow">↗</span></a>
+<!-- Hero: floating card over a room photo, three product badges, film modal trigger -->
+<section class="nh" id="hero" aria-labelledby="nh-title">
+  <div class="nh-stage">
+    <div class="nh-scene">
+      <picture>
+        <source type="image/webp" srcset="images/hero-room.webp">
+        <img class="nh-img" src="images/hero-room.jpg" width="1614" height="1062" fetchpriority="high" decoding="async"
+             alt="Bedroom with a NYTO modular steel bed, a bookshelf and a woven rug">
+      </picture>
+      <span class="nh-badge nh-b1"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Single cot from ₹11,800</span>
+      <span class="nh-badge nh-b2"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>Tool-free modular joint</span>
+      <span class="nh-badge nh-b3"><svg class="nh-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>10-min modular expansion (3ft → 5ft)</span>
     </div>
-    <div class="facts">
-      <div><div class="fact-value">₹21,240</div><div class="fact-label">Full bedroom</div></div>
-      <div><div class="fact-value">₹1,770/mo</div><div class="fact-label">On EMI</div></div>
-      <div><div class="fact-value">0 tools</div><div class="fact-label">No screws</div></div>
+    <div class="nh-card">
+      <p class="nh-eyebrow">Modular steel furniture · Coimbatore</p>
+      <h1 class="nh-title" id="nh-title"><span class="nh-l1">Furniture that</span> <span class="nh-l2">grows with you.</span></h1>
+      <p class="nh-sub">A full bedroom from <strong>₹21,240</strong>, or about <strong>₹1,770</strong> a month on EMI. No tools, no screws. It moves with you, and grows when you need it to.</p>
+      <div class="nh-actions">
+        <a href="kit-finder.html" class="nh-cta">Find my home kit <span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="single-cot.html" class="link nh-link">Shop single pieces <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nh-facts">
+        <div><div class="nh-fv">₹21,240</div><div class="nh-fl">Full bedroom</div></div>
+        <div><div class="nh-fv">₹1,770/mo</div><div class="nh-fl">On EMI</div></div>
+        <div><div class="nh-fv">0 tools</div><div class="nh-fl">No screws</div></div>
+      </div>
     </div>
-  </div>
-  <div class="ph hero-photo" role="img" aria-label="Bedroom with a NYTO steel bed">
-    <span class="chip-float">Single cot from ₹11,800</span>
-    <img src="images/hero-bed.jpg" alt="Bedroom with a NYTO steel bed">
-    <div class="film-card">
-      <div class="play">▶</div>
-      <div><strong>Watch the film</strong><span>4 min · see how a NYTO bed goes together</span></div>
+    <div class="nh-film">
+      <button type="button" class="nh-film-btn" id="filmOpen" aria-haspopup="dialog" aria-controls="filmModal">
+        <span class="nh-play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>
+        Watch the film · 4 min
+      </button>
+      <p class="nh-film-cap">See how a NYTO bed goes together</p>
     </div>
   </div>
 </section>
+
+<dialog class="film-modal" id="filmModal" aria-labelledby="filmTitle">
+  <div class="film-modal__bar">
+    <h2 id="filmTitle">See how a NYTO bed goes together</h2>
+    <button type="button" class="film-modal__close" id="filmClose" aria-label="Close video"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <video class="film-modal__video" id="filmVideo" controls playsinline preload="none" poster="images/film-poster.jpg">
+    <source src="videos/nyto-film.mp4" type="video/mp4">
+    Your browser can't play this video.
+  </video>
+  <p class="film-modal__error" id="filmError" role="alert" hidden>This video could not be loaded. Check your connection and try again.</p>
+</dialog>
 
 <!-- Built to last. Easy to trust. (static grid: features.css) -->
 <section class="feat-sec" id="features" aria-labelledby="feat-title">
@@ -871,6 +862,7 @@
 <script src="shop.js" defer></script>
 <script src="select.js" defer></script>
 <script src="motion.js" defer></script>
+<script src="film.js" defer></script>
 <script src="grow.js" defer></script>
 </body>
 </html>

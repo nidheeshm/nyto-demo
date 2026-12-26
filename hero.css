@@ -1,65 +1,149 @@
 /* =====================================================================
-   Hero, matched to the reference design. Everything is scoped to .hero and loads after theme.css,
-   so no global rule or token changes. Reuses: --ink, --muted, --surface, --border, the glass card from
-   theme.css, and PANTONE 7406 C (#F1C400) for the outlines.
-   Breakpoints follow the site's: <=1200 stacked, <=700 phone card ratio, <=600 phone layout.
+   Hero: a floating copy card over a room photo, three product badges and a film button.
+   Everything is scoped to .nh (new hero) so no global rule is touched. The accent is the shared token
+   --accent-7406 (theme.css :root), used for the CTA outline, markers, badge icons and hover/focus states.
+
+   Composition  >= 1024px : card (left) + film button float over the photo; the photo is anchored right and
+                            sized by the stage height, so its left edge always sits behind the card.
+                < 1024px  : card first, photo second (badges over the photo), film button below. Nothing overlaps the card.
+                <= 600px  : badges leave the photo and wrap underneath it, so nothing covers the picture.
+   Container: same width/gutter rule as every other section (>= 1201px), 48px gutters to 601px, 16px below.
    ===================================================================== */
 
-/* ---------- layout: copy left, media right, centred group on very wide screens ---------- */
-.hero { gap: clamp(40px, 6vw, 96px); justify-content: center; }
-.hero-copy { flex: 1 1 0; max-width: 720px; gap: clamp(16px, 1.8vw, 22px); }
-
-/* ---------- copy ---------- */
-.hero .eyebrow { gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .14em; color: #3a3a38; }
-.hero .eyebrow::before { width: 7px; height: 7px; border-radius: 0; background: var(--clay) !important; }   /* square marker, primary yellow */
-
-.hero .hero-title { font-size: clamp(2.25rem, 1.2rem + 4vw, 3.5rem) !important; line-height: 1.04; }
-.hero .hero-title em { color: #4A4844 !important; }
-.hero .hero-copy p.sub { font-size: 15px; line-height: 23px; max-width: 400px; }
-
-/* CTA row: outlined primary + text link, both with the diagonal arrow, 44px+ targets */
-.hero-actions { gap: 22px; padding-top: 6px; flex-wrap: wrap; }
-.hero .btn-clay { height: 48px; padding: 0 22px; font-size: 15px; border: 1.5px solid #F1C400; border-radius: 999px;
-  background: var(--surface, #fff) !important; color: #181818 !important; }
-.hero .btn-clay:hover { background: rgba(241,196,0,.14) !important; box-shadow: 0 8px 20px rgba(241,196,0,.28); }
-.hero .btn-clay:focus-visible, .hero .link:focus-visible { outline: 2px solid #181818; outline-offset: 3px; border-radius: 999px; }
-.hero .link { font-size: 14px; min-height: 44px; padding: 0; }
-.hero .link::after { bottom: 10px; }
-.hero .arrow { font-size: .85em; }
-
-/* KPI strip: compact, three across at every width */
-.hero .facts { gap: clamp(18px, 3vw, 40px); flex-wrap: nowrap; }
-.hero .fact-value { font-family: inherit; font-size: clamp(15px, 1.4vw + .4rem, 20px); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
-.hero .fact-label { font-size: 11px; line-height: 1.3; }
-
-/* ---------- media card ---------- */
-.hero-photo::after { background: none; box-shadow: inset 0 0 0 1px rgba(24,24,24,.06); }   /* plain photo, hairline edge (no sheen over the picture) */
-.hero-photo img { object-fit: cover; }
-.hero-photo .chip-float { left: 14px; top: 14px; padding: 7px 14px; font-size: 12px; font-weight: 500; background: rgba(255,255,255,.72) !important; }
-.hero-photo .film-card { left: 14px; right: 14px; bottom: 14px; padding: 10px 16px 10px 10px; gap: 12px; border-radius: 14px !important;
-  background: rgba(255,255,255,.8) !important; }
-.hero-photo .film-card strong { font-size: 13px; }
-.hero-photo .film-card span { font-size: 11px; line-height: 1.3; }
-.hero-photo .play { width: 36px; height: 36px; font-size: 11px; padding-left: 2px; background: #fff !important;
-  border: 1.5px solid #F1C400 !important; box-shadow: none !important; }
-
-/* desktop: portrait card, ~28vw wide (reference proportions) */
+.nh {
+  --nh-ink: #252525;
+  --nh-teal: #0F4C5C;
+  --nh-text: #55534d;
+  --nh-card: rgba(250, 248, 244, .94);
+  --nh-pill: rgba(252, 250, 246, .96);
+  --nh-line: rgba(24, 24, 24, .1);
+  --nh-wall: #E6DFD4;                        /* tone of the photo's wall, shows where the photo fades out on the left */
+  --nh-tint: color-mix(in srgb, var(--accent-7406) 16%, transparent);
+  background: #fff;
+  padding: 20px 48px 40px;
+}
 @media (min-width: 1201px) {
-  .hero .hero-title { font-size: clamp(2.75rem, 4.1vw, 3.75rem) !important; }   /* keeps "Furniture that grows with" on one line in the ~600px column */
-  .hero-photo { width: clamp(300px, 28vw, 440px); height: auto; aspect-ratio: 387 / 438; }
-  .hero-photo img { object-position: 55% 50%; }
+  .nh { --hero-w: calc(720px + clamp(40px, 6vw, 96px) + clamp(300px, 28vw, 440px)); padding-inline: max(120px, calc((100% - var(--hero-w)) / 2)); }
 }
-/* stacked layouts: the photo is landscape, so a 4:3 / 1:1 frame keeps the whole bed in view */
-@media (max-width: 1200px) { .hero-photo img { object-position: 50% 50%; } }
+@media (max-width: 600px) { .nh { padding: 12px 16px 32px; } }
 
-/* ---------- phones ---------- */
-@media (max-width: 600px) {
-  .hero-actions { flex-direction: column; align-items: stretch; gap: 8px; }
-  .hero .btn-clay { justify-content: center; }
-  .hero .link { align-self: center; justify-content: center; }
-  .hero .facts { gap: 14px; }
-  .hero .fact-label { font-size: 10px; }
-  .hero-photo .film-card { left: 10px; right: 10px; bottom: 10px; padding: 8px 12px 8px 8px; }
-  .hero-photo .chip-float { left: 10px; top: 10px; font-size: 11px; padding: 6px 12px; }
+/* ---------- stage ---------- */
+.nh .nh-stage { display: flex; flex-direction: column; gap: 16px; }
+.nh .nh-scene { position: relative; order: 2; aspect-ratio: 1614 / 1062; border-radius: 22px; overflow: hidden; background: var(--nh-wall); }
+.nh .nh-scene picture { display: block; position: absolute; inset: 0; }
+.nh .nh-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nh .nh-card { order: 1; }
+.nh .nh-film { order: 3; }
+
+/* ---------- card ---------- */
+.nh .nh-card { display: flex; flex-direction: column; gap: 16px; padding: 28px 28px 24px; border-radius: 22px;
+  background: var(--nh-card); border: 1px solid rgba(24, 24, 24, .08);
+  box-shadow: 0 20px 44px -22px rgba(37, 37, 37, .32), 0 2px 8px rgba(37, 37, 37, .05); }
+.nh .nh-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--nh-text); }
+.nh .nh-eyebrow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--accent-7406); }
+.nh .nh-card { container-type: inline-size; }
+/* sized from the card's own width: "grows with you." is ~7.4em wide, so 13cqw always fits on one line */
+.nh .nh-title { margin: 0; font-size: clamp(2rem, 13cqw, 2.9rem); line-height: 1.06; }
+.nh .nh-title span { display: block; }
+.nh .nh-l1 { color: var(--nh-ink); }
+.nh .nh-l2 { color: var(--nh-teal); }
+.nh .nh-sub { margin: 0; max-width: 40ch; font-size: 15px; line-height: 1.55; color: var(--nh-text); }
+.nh .nh-sub strong { color: var(--nh-ink); font-weight: 600; }
+
+.nh .nh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; padding-top: 4px; }
+.nh .nh-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 48px; padding: 0 22px;
+  border: 2px solid var(--accent-7406); border-radius: 999px; background: transparent; color: var(--nh-ink);
+  font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; transition: background-color .2s ease; }
+.nh .nh-cta:hover, .nh .nh-cta:focus-visible { background: var(--nh-tint); }
+.nh .nh-cta:active { background: color-mix(in srgb, var(--accent-7406) 28%, transparent); }
+.nh .nh-link { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* theme.css forces the underline colour with !important, so the accent needs the same weight here */
+.nh .nh-link::after { background: var(--accent-7406) !important; bottom: 10px; }
+
+.nh .nh-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--nh-line); }
+.nh .nh-facts > div { padding-inline: 16px; }
+.nh .nh-facts > div:first-child { padding-left: 0; }
+.nh .nh-facts > div:last-child { padding-right: 0; }
+.nh .nh-facts > div + div { border-left: 1px solid var(--nh-line); }
+.nh .nh-fv { font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: var(--nh-ink); white-space: nowrap; }
+.nh .nh-fl { white-space: nowrap; margin-top: 2px; font-size: 12px; line-height: 1.3; color: var(--nh-text); }
+
+/* ---------- badges ---------- */
+.nh .nh-badge { position: absolute; z-index: 1; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 7px 16px 7px 8px; border-radius: 999px; background: var(--nh-pill); border: 1px solid rgba(24, 24, 24, .07);
+  box-shadow: 0 8px 20px -10px rgba(37, 37, 37, .4); font-size: clamp(11.5px, 1.6vw, 14px); font-weight: 500; line-height: 1.2; color: var(--nh-ink); }
+.nh .nh-ic { box-sizing: content-box; flex: none; width: 16px; height: 16px; padding: 4px; border-radius: 50%; background: color-mix(in srgb, var(--accent-7406) 30%, #fff);
+  fill: none; stroke: var(--nh-ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nh .nh-b1 { left: 76%; top: 21%; }
+.nh .nh-b2 { left: 58%; top: 55%; }
+.nh .nh-b3 { left: 58%; top: 91%; }
+
+/* ---------- film button ---------- */
+.nh .nh-film { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.nh .nh-film-btn { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px 0 8px; border-radius: 999px; cursor: pointer;
+  background: var(--nh-pill); border: 1.5px solid rgba(24, 24, 24, .1); box-shadow: 0 8px 22px -12px rgba(37, 37, 37, .45);
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--nh-ink); white-space: nowrap;
+  transition: border-color .2s ease, background-color .2s ease; }
+.nh .nh-play { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--nh-ink); transition: background-color .2s ease, transform .25s ease; }
+.nh .nh-play svg { fill: #fff; transform: translateX(1px); transition: fill .2s ease; }
+.nh .nh-film-btn:hover, .nh .nh-film-btn:focus-visible { border-color: var(--accent-7406); background: color-mix(in srgb, var(--accent-7406) 12%, var(--nh-pill)); }
+.nh .nh-film-btn:hover .nh-play, .nh .nh-film-btn:focus-visible .nh-play { background: var(--accent-7406); transform: translateX(2px) scale(1.06); }
+.nh .nh-film-btn:hover .nh-play svg, .nh .nh-film-btn:focus-visible .nh-play svg { fill: var(--nh-ink); }
+.nh .nh-film-cap { margin: 0 0 0 4px; padding: 3px 10px; border-radius: 999px; font-size: 13px; line-height: 1.4; color: var(--nh-text); }
+
+/* ---------- desktop composition ---------- */
+@media (min-width: 1024px) {
+  .nh .nh-stage { position: relative; display: grid; grid-template-columns: clamp(340px, 36%, 460px) auto 1fr; align-items: center; column-gap: 28px;
+    padding: 32px; min-height: clamp(540px, 47vw, 640px); border-radius: 28px; overflow: hidden; background: var(--nh-wall); isolation: isolate; }
+  .nh .nh-scene { position: absolute; inset: 0 0 0 auto; z-index: 0; height: 100%; width: auto; max-width: none; aspect-ratio: 1614 / 1062; border-radius: 0; overflow: visible; background: none; }
+  .nh .nh-scene picture { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+  .nh .nh-card { grid-column: 1; position: relative; z-index: 2; }
+  .nh .nh-film { grid-column: 2; position: relative; z-index: 2; align-self: center; margin-top: 4%; }
+  .nh .nh-film-cap { color: #2f2d29; background: rgba(252, 250, 246, .82); }
 }
-@media (prefers-reduced-motion: reduce) { .hero .btn-clay { transition: none; } .hero .btn-clay:hover { transform: none; } }
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .nh .nh-card { padding: 24px 24px 22px; }
+  .nh .nh-facts > div { padding-inline: 12px; }
+  .nh .nh-film { align-self: start; margin-top: 0; }     /* film button sits above the bed so it never meets badge 2 */
+  .nh .nh-b1 { left: 82%; top: 24%; }
+  .nh .nh-b2 { left: 64%; top: 52%; }
+  .nh .nh-b3 { left: 62%; }
+}
+@media (min-width: 1440px) { .nh .nh-b2 { left: 66%; } }
+
+/* ---------- phones: badges drop below the photo so nothing covers it ---------- */
+@media (max-width: 600px) {
+  .nh .nh-card { padding: 22px 20px 20px; }
+  .nh .nh-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .nh .nh-cta { width: 100%; }
+  .nh .nh-link { justify-content: center; }
+  .nh .nh-facts > div { padding-inline: 10px; }
+  .nh .nh-fv { font-size: 15px; }
+  .nh .nh-fl { font-size: 11px; }
+  .nh .nh-scene { display: flex; flex-wrap: wrap; gap: 8px; aspect-ratio: auto; overflow: visible; border-radius: 0; background: none; }
+  .nh .nh-scene picture { position: static; flex: 0 0 100%; aspect-ratio: 1614 / 1062; border-radius: 18px; overflow: hidden; background: var(--nh-wall); }
+  .nh .nh-badge { position: static; transform: none; font-size: 12.5px; padding: 6px 14px 6px 6px; }
+  .nh .nh-film-btn { width: 100%; justify-content: center; padding-left: 14px; }
+  .nh .nh-film { align-items: stretch; }
+  .nh .nh-film-cap { margin-left: 0; padding-inline: 0; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nh .nh-cta, .nh .nh-film-btn, .nh .nh-play, .nh .nh-play svg { transition: none; }
+  .nh .nh-film-btn:hover .nh-play, .nh .nh-film-btn:focus-visible .nh-play { transform: none; }
+}
+
+/* =====================================================================
+   Film modal (native <dialog>, opened by "Watch the film · 4 min", logic in film.js)
+   ===================================================================== */
+html.film-open { overflow: hidden; }
+.film-modal { width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; margin: auto; border: 0; border-radius: 20px; overflow: hidden;
+  background: #181818; color: #fff; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6); }
+.film-modal::backdrop { background: rgba(20, 18, 15, .72); }
+.film-modal__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px; }
+.film-modal__bar h2 { margin: 0; font-size: 15px; font-weight: 500; color: #fff; letter-spacing: 0; }
+.film-modal__close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; transition: background-color .18s ease; }
+.film-modal__close .ico { stroke: #fff; }
+.film-modal__close:hover, .film-modal__close:focus-visible { background: color-mix(in srgb, var(--accent-7406) 30%, transparent); }
+.film-modal__video { display: block; width: 100%; max-height: calc(100dvh - 96px); background: #000; aspect-ratio: 848 / 480; }
+.film-modal__error { margin: 0; padding: 14px 20px; font-size: 14px; color: #fff; background: #3a2a14; }
+@media (max-width: 600px) { .film-modal { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; } .film-modal__bar { padding-left: 14px; } .film-modal__bar h2 { font-size: 14px; } }

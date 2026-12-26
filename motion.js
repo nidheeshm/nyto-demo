@@ -45,8 +45,10 @@
   }
 
   // scroll progress bar
-  var bar = document.createElement('div'); bar.className = 'progress-bar'; document.body.appendChild(bar);
   var header = document.querySelector('.header');
+  // pages that opt in with data-progress on the header get the bar attached to its bottom edge (nav.css); others keep the fixed top bar
+  var bar = document.createElement('div'); bar.className = 'progress-bar';
+  (header && header.hasAttribute('data-progress') ? header : document.body).appendChild(bar);
   var heroImg = document.querySelector('.hero-photo img, .hero-img img');
   var parallax = $('.grow .ph img, .moving-card .ph img, .maker .band img');
   var ticking = false;
@@ -79,7 +81,7 @@
   $(singles).forEach(function (el) { if (targets.indexOf(el) < 0) targets.push(el); });
   var imgs = $('.grow .ph, .maker .band, .moving-card .ph');
   // skip anything inside the hero (it has its own entrance) or already above the fold at load
-  targets = targets.filter(function (el) { return !el.closest('.hero') && !el.closest('.question,.screen-top'); });
+  targets = targets.filter(function (el) { return !el.closest('.hero, .nh') && !el.closest('.question,.screen-top'); });
 
   if (reduce || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (entries) {

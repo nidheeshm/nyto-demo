@@ -59,15 +59,15 @@ body { font-family: var(--sans); color: var(--ink); background: #fff; letter-spa
 :focus-visible { outline: 2px solid var(--blue) !important; outline-offset: 3px; border-radius: 8px; }
 
 /* ---------- 2. Typography: semibold display, tight tracking, quiet labels ---------- */
-h1, h2, h2.display, .hero-title, .question h1, .results-head h1, .kits-head h2, .shop-head h2, .board-head h2,
+h1, h2, h2.display, .question h1, .results-head h1, .kits-head h2, .shop-head h2, .board-head h2,
 .questions h2, .joint h2, .grow-copy h2, .foot-brand h2, .moving-copy .big, .section-title {
   font-family: var(--sans);
   font-weight: 600 !important;
   letter-spacing: -.03em !important;
   color: var(--ink);
 }
-.hero-title, .question h1, .results-head h1 { letter-spacing: -.04em !important; }
-.hero-title em, .results-head h1 em, .foot-brand h2 em { color: #86868b !important; font-weight: 600 !important; font-style: normal !important; }
+.question h1, .results-head h1 { letter-spacing: -.04em !important; }
+.results-head h1 em, .foot-brand h2 em { color: #86868b !important; font-weight: 600 !important; font-style: normal !important; }
 h3, .kit h3, .kit .name, .route h3, .room h3, .feat-card h3 { font-weight: 600 !important; letter-spacing: -.02em !important; }
 .fact-value, .stat .big, .gc-num, .price, .kit .price, .kits .kit .price, .big { font-weight: 600 !important; letter-spacing: -.02em !important; }
 .brand { font-weight: 600 !important; }
@@ -77,7 +77,7 @@ h3, .kit h3, .kit .name, .route h3, .room h3, .feat-card h3 { font-weight: 600 !
   text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--muted) !important;
 }
 .eyebrow::before, .feat-eyebrow::before, .grow-badge::before,
-.hero .eyebrow::before, .why .eyebrow::before, .routes-sec .eyebrow::before, .kits .eyebrow::before,
+.why .eyebrow::before, .routes-sec .eyebrow::before, .kits .eyebrow::before,
 .shop .eyebrow::before, .moving .eyebrow::before, .board .eyebrow::before, .questions .eyebrow::before {
   width: 6px !important; height: 6px !important; border-radius: 1px !important; background: var(--clay) !important; flex: none;
 }
@@ -88,7 +88,7 @@ p, .sub, .lead { color: var(--muted); }
 .btn:hover { transform: none !important; }
 .btn:active { transform: scale(.98) !important; }
 
-/* primary = action blue (the hero button is the one exception: outlined, below) */
+/* primary = action blue */
 .btn-clay, .btn:not(.btn-outline):not(.btn-ink):not(.kit-add):not(.kit-view) {
   background: var(--blue) !important; color: #fff !important; border: 1px solid var(--blue) !important;
 }
@@ -97,16 +97,6 @@ p, .sub, .lead { color: var(--muted); }
 }
 .btn-clay:active { background: var(--blue-press) !important; }
 
-/* hero "Find my home kit": 7px PANTONE 7406 C outline. Border-box + 48px height keep the old height;
-   horizontal padding is reduced by the extra border so the outer width matches a 1.5px border + 22px padding.
-   (The repeated .btn-clay raises specificity above the generic blue-button rule's :not() chain.) */
-.hero .hero-actions a.btn.btn-clay.btn-clay {
-  box-sizing: border-box; height: 48px; padding: 0 16.5px; border: 7px solid var(--accent-7406) !important;
-  background: transparent !important; color: var(--ink) !important; line-height: 1;
-}
-.hero .hero-actions a.btn.btn-clay.btn-clay:hover { background: rgba(0,0,0,.04) !important; border-color: var(--accent-7406) !important; color: var(--ink) !important; box-shadow: none !important; }
-.hero .hero-actions a.btn.btn-clay.btn-clay:active { background: rgba(0,0,0,.08) !important; }
-.hero .hero-actions a.btn.btn-clay.btn-clay:focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 3px; }
 
 /* secondary = white pill with a 1.5px accent outline */
 .btn-outline, .kit-add {
@@ -126,9 +116,9 @@ p, .sub, .lead { color: var(--muted); }
 .btn:hover .arrow, .link:hover .arrow { transform: translate(2px, -2px); }
 
 /* text links = link blue */
-.link, .hero .link, .shop-head .link, .kits-head .link, .grow-how a.link { color: var(--link) !important; font-weight: 500; }
+.link, .shop-head .link, .kits-head .link, .grow-how a.link { color: var(--link) !important; font-weight: 500; }
 .link::after { background: currentColor; }
-.hero .link::after, .why .joint .link::after { background: var(--accent-7406) !important; }
+.why .joint .link::after { background: var(--accent-7406) !important; }
 
 /* round icon controls */
 .icon-btn, .carousel-btn, .round-arrow, .tile-arrow, .room-arrow { background: #fff; border: 1px solid #d2d2d7; box-shadow: none !important; }
@@ -154,9 +144,9 @@ p, .sub, .lead { color: var(--muted); }
 .chat-ico { color: #fff; }
 
 /* ---------- 5. Page bands: white ↔ #f5f5f7, flat, no hairline dividers ---------- */
-.hero, .feat-sec, .why, .kits, .moving, .questions, main { background: #fff !important; }
+.feat-sec, .why, .kits, .moving, .questions, main { background: #fff !important; }
 .routes-sec, .grow, .shop, .board, footer { background: var(--subtle) !important; }
-.feat-sec, .routes-sec, .why, .grow, .kits, .shop, .moving, .board, .questions, .hero, footer {
+.feat-sec, .routes-sec, .why, .grow, .kits, .shop, .moving, .board, .questions, footer {
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; border-top: 0 !important; border-bottom: 0 !important;
 }
 footer { border-top: 1px solid #d2d2d7 !important; }
@@ -187,7 +177,7 @@ footer { border-top: 1px solid #d2d2d7 !important; }
 .stat:hover, .feat-card:hover, .route:hover, .kit:hover, .post:hover, .room:hover, .gc:hover { transform: none !important; box-shadow: none !important; }
 .stat:hover { background: var(--subtle) !important; }
 .js .reveal.in.route:hover, .js .reveal.in.kit:hover, .js .reveal.in.post:hover { transform: none; }
-.route::after, .hero-photo::after, .mosaic .tile-wrap::after { background: none !important; box-shadow: none !important; }
+.route::after, .mosaic .tile-wrap::after { background: none !important; box-shadow: none !important; }
 .route:hover img, .tile-wrap:hover img, .kit:hover .ph img, .post:hover .ph img { transform: scale(1.02); }
 
 /* selected / active = 1.5px accent border */
@@ -205,7 +195,7 @@ footer { border-top: 1px solid #d2d2d7 !important; }
 .kits .kit:focus-visible { outline: 2px solid var(--blue) !important; outline-offset: 3px; }
 
 /* media radii stay inside the card radius */
-.ph, .grow-visual, .hero-photo, .gallery figure, .hero-img, .detail img { border-radius: var(--r-lg) !important; }
+.ph, .grow-visual, .gallery figure, .hero-img, .detail img { border-radius: var(--r-lg) !important; }
 .kit-art, .kit.featured .ph, .kit.compact .ph { border-radius: 0 !important; background: transparent !important; }
 .board .post .ph, .gc-img, .step img { border-radius: 8px !important; }
 .feat-ico { border-radius: 8px; background: #fff; border-color: transparent; }
@@ -236,10 +226,6 @@ footer { border-top: 1px solid #d2d2d7 !important; }
 .board .activity, .board .avatar { background: #fff !important; border: 1px solid #d2d2d7; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .board .avatar { font-weight: 600; }
 
-/* hero film card + play button */
-.film-card, .hero-photo .film-card { background: rgba(255,255,255,.82) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: none !important; }
-.play, .hero-photo .play { background: var(--ink) !important; color: #fff !important; border: 1.5px solid var(--clay) !important; box-shadow: none !important; }
-.hero-photo { box-shadow: none; }
 
 /* routes arrows (previously glossy mustard / glass) */
 .route .round-arrow, .routes-sec .route .round-arrow, .mosaic .tile-arrow, .route:nth-child(1) .round-arrow {
@@ -274,7 +260,7 @@ footer { border-top: 1px solid #d2d2d7 !important; }
 /* ---------- 8. Responsive polish ---------- */
 @media (max-width: 600px) {
   :root { --r-card: 12px; --r-lg: 14px; }
-  .hero-title, .question h1, .results-head h1 { letter-spacing: -.035em !important; }
+  .question h1, .results-head h1 { letter-spacing: -.035em !important; }
   .btn, .btn-sm { min-height: 44px; }
 }
 @media (min-width: 2200px) {
