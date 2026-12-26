@@ -4,6 +4,7 @@
    Loaded AFTER each page's inline styles, so it overrides tokens and components. */
 
 :root {
+  --accent-7406: #F1C400;   /* PANTONE 7406 C — single source for requested yellow accents */
   /* colour tokens */
   --clay: #F4C300;          /* brand yellow: action + selection only */
   --accent: #171717;        /* eyebrow / link text */
