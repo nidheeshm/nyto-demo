@@ -297,24 +297,14 @@ html { scroll-behavior: smooth; }
   transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), border-color .2s ease;
   transition-delay: var(--d, 0s), var(--d, 0s), 0s;
 }
-@media (hover: hover) { .shop .room:not(.is-active):hover { border-color: var(--accent-7406) !important; } }
+/* plain :hover on purpose (like the route / grow card hovers above): a (hover: hover) guard hides it in responsive/touch emulation */
+.shop .room:not(.is-active):hover { border-color: var(--accent-7406) !important; }
 
-/* rounded arrow buttons: light tint of #F1C400 on hover, #181818 icon (about 16:1 contrast) */
-.room .room-arrow { transition: background-color .2s ease, border-color .2s ease; }
-@media (hover: hover) {
-  .routes-sec .route:hover .round-arrow:hover {
-    background: #FCF2C7 !important;
-    background: color-mix(in srgb, var(--accent-7406) 22%, #fff) !important;
-    color: #181818;
-  }
-  .room .room-arrow:hover {
-    background: #FCF2C7;
-    background: color-mix(in srgb, var(--accent-7406) 22%, #fff);
-  }
-}
+/* rounded arrow buttons: #FCF2C7 on hover, #181818 icon (about 16:1 contrast). Shape, size and position untouched. */
+.room .room-arrow, .shop .carousel-btn { transition: background-color .2s ease, border-color .2s ease; }
+.routes-sec .route:hover .round-arrow:hover { background: #FCF2C7 !important; color: #181818; }
+.room .room-arrow:hover { background: #FCF2C7; color: #181818; }
+.shop .carousel-btn:hover:not(:disabled) { background: #FCF2C7 !important; color: #181818; }
 
-/* section headings: colour only */
-.routes-sec .sec-head h2.display,
-.why .joint h2,
-.grow .grow-head h2.display,
-#kits-title, #shop-title, #moving-title { color: var(--link-teal) !important; }
+/* section headings: only the lead phrase is teal (span.h-teal), the rest keeps the heading colour */
+.h-teal { color: var(--link-teal); }
