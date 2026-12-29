@@ -7,7 +7,7 @@
 .header {
   --nav-tint: color-mix(in srgb, var(--accent-7406) 26%, transparent);
   display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; column-gap: 24px;
-  border-bottom: 1px solid var(--accent-7406);           /* thin yellow bottom border; the progress track sits on it */
+  border-bottom: 1px solid transparent;                  /* keeps the 1px box (no layout shift) but no static yellow line under the progress bar */
   background: #fff !important;       /* same as the page background (body #fff); beats the !important in theme.css / apple.css */
 }
 .header .header-left { display: contents; }
