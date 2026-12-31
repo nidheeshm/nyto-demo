@@ -59,31 +59,43 @@
   /* Kits, cheapest first. Studio Basic comes from the homepage kit list; the other three carry the prices given for the Kit Finder.
      A field that is not known for a kit is left out and not shown. */
   var KITS = [
-    { id: 'studio', name: 'Studio Basic', desc: 'Single cot, work table and a utility rack.', meta: '5 pieces', price: 24640, img: 'images/nyto-kit-studio.svg' },
-    { id: 'couple', name: 'Couple Starter', desc: 'Double cot, tea table and a 3-tier shelf.', meta: '6 pieces \u00b7 6 boxes \u00b7 Delivered in 6\u20138 days', was: 43500, price: 38960, save: 4540, emi: 3250, img: 'images/nyto-kit-couple.svg' },
-    { id: '1bhk', name: '1BHK Complete', desc: 'Double bed, dining set for 4, a 4-tier shelf and a work desk. Add, remove or change any piece.', meta: '9 pieces \u00b7 9 boxes \u00b7 Delivered in 6\u20138 days', was: 60800, price: 54280, save: 6520, pct: 11, emi: 4520, img: 'images/nyto-kit-1bhk.svg' ,
-      headline: 'Solo Starter', hero: 'images/nyto-kit-solo.svg', cap: 60000, boxes: 9,
-      items: ['cot', 'table', 'chairs', 'shelf'], recs: ['bedside', 'shoe', 'underbed'], ups: ['wardrobe', 'dining6'] },
-    { id: '1bhk-storage', name: '1BHK Complete + Storage', desc: 'Everything in 1BHK Complete plus a utility rack and wardrobe rail.', meta: '11 pieces \u00b7 11 boxes \u00b7 Delivered in 6\u20138 days', was: 68200, price: 61450, save: 6750, emi: 5120, img: 'images/nyto-kit-1bhk-storage.svg' }
+    { id: 'studio', name: 'Studio Basic', desc: 'Single cot, work table and a utility rack.', meta: '5 pieces', price: 24640, img: 'images/nyto-kit-studio.svg',
+      lines: [['scot', 1], ['wtable', 1], ['rack', 1]] },
+    { id: 'couple', name: 'Couple Starter', desc: 'Double cot, tea table and a 3-tier shelf.', meta: '6 pieces \u00b7 6 boxes \u00b7 Delivered in 6\u20138 days', was: 43500, price: 38960, save: 4540, emi: 3250, img: 'images/nyto-kit-couple.svg',
+      boxes: 6, eta: 'Delivered in 6\u20138 days', lines: [['dcot', 1], ['tea', 1], ['shelf3', 1]] },
+    { id: '1bhk', name: '1BHK Complete', headline: 'Solo Starter', desc: 'Double bed, dining set for 4, a 4-tier shelf and a work desk. Add, remove or change any piece.', meta: '9 pieces \u00b7 9 boxes \u00b7 Delivered in 6\u20138 days', was: 60800, price: 54280, save: 6520, pct: 11, emi: 4520, img: 'images/nyto-kit-1bhk.svg',
+      hero: 'images/nyto-kit-solo.svg', boxes: 9, eta: 'Delivered by Jan 7 to 641001', lines: [['cot', 1], ['table', 1], ['chairs', 2], ['shelf', 1]] },
+    { id: '1bhk-storage', name: '1BHK Complete + Storage', desc: 'Everything in 1BHK Complete plus a utility rack and wardrobe rail.', meta: '11 pieces \u00b7 11 boxes \u00b7 Delivered in 6\u20138 days', was: 68200, price: 61450, save: 6750, emi: 5120, img: 'images/nyto-kit-1bhk-storage.svg',
+      boxes: 11, eta: 'Delivered in 6\u20138 days', lines: [['cot', 1], ['table', 1], ['chairs', 2], ['shelf', 1], ['rackrail', 1]] }
   ];
   var BUDGET_TO_KIT = { u25: 0, m40: 1, m60: 2, o60: 3 };   // each budget band holds exactly one kit price
 
-  /* Pieces shown on the result page. Prices are the ones given for the Solo Starter kit; the four kit pieces add up to its price.
-     `emi` is the extra monthly EMI shown for an upgrade. */
+  /* Pieces shown on the result page. `unit` is a price given for that piece (the four Solo Starter pieces sum to its price; chairs are
+     ₹6,800 for two, so ₹3,400 each). A piece without `unit` is included in its kit's price and has no price of its own, so it
+     gets no quantity or remove control. `emi` is the extra monthly EMI shown for an upgrade. */
   var CAT = {
-    cot: { name: 'Cot', sub: 'Double', price: 22400, img: 'images/nyto-item-cot.svg', size: true },
-    table: { name: 'Dining table', price: 14200, img: 'images/nyto-item-table.svg' },
-    chairs: { name: '2 chairs', price: 6800, img: 'images/nyto-item-chairs.svg' },
-    shelf: { name: '5-tier shelf', price: 10880, img: 'images/nyto-item-shelf.svg' },
+    cot: { name: 'Cot', sub: 'Double', unit: 22400, img: 'images/nyto-item-cot.svg', size: true },
+    table: { name: 'Dining table', unit: 14200, img: 'images/nyto-item-table.svg' },
+    chairs: { name: 'chair', plural: 'chairs', unit: 3400, qty: true, min: 1, max: 8, img: 'images/nyto-item-chairs.svg' },
+    shelf: { name: '5-tier shelf', unit: 10880, img: 'images/nyto-item-shelf.svg' },
+    rackrail: { name: 'Utility rack and wardrobe rail', img: 'images/nyto-item-rack.svg' },
+    dcot: { name: 'Double cot', img: 'images/nyto-item-cot.svg', size: true },
+    tea: { name: 'Tea table', img: 'images/nyto-item-tea.svg' },
+    shelf3: { name: '3-tier shelf', img: 'images/nyto-item-shelf3.svg' },
+    scot: { name: 'Single cot', img: 'images/nyto-item-scot.svg', size: true },
+    wtable: { name: 'Work table', img: 'images/nyto-item-wtable.svg' },
+    rack: { name: 'Utility rack', img: 'images/nyto-item-rack.svg' },
     bedside: { name: 'Bedside Table', price: 2490, img: 'images/nyto-item-bedside.svg' },
     shoe: { name: '2-Tier Shoe Rack', price: 1890, img: 'images/nyto-item-shoerack.svg' },
     underbed: { name: 'Under-Bed Box', price: 1290, img: 'images/nyto-item-underbed.svg' },
     wardrobe: { name: 'Modular 2-Door Wardrobe', price: 12500, emi: 420, img: 'images/nyto-item-wardrobe.svg' },
-    dining6: { name: '6-Seater Dining Set Upgrade', price: 8200, emi: 280, img: 'images/nyto-item-dining6.svg' }
+    dining6: { name: '6-Seater Dining Set Upgrade', price: 8200, emi: 280, needs: 'table', img: 'images/nyto-item-dining6.svg' }
   };
+  var RECS = ['bedside', 'shoe', 'underbed'], UPS = ['wardrobe', 'dining6'];
+  var CAP = { u25: 25000, m40: 40000, m60: 60000, o60: null };   // the selected budget band's ceiling; "above ₹60,000" has none
   var HOUSE = { me: 'me', couple: 'two of us', kids: 'the whole family', flat: 'us flatmates' };   // wording for the headline, by "who lives there"
 
-  var state = { step: 0, picks: STEPS.map(function (s) { return new Set(s.defaults); }), res: null };
+  var state = { step: 0, picks: STEPS.map(function (s) { return new Set(s.defaults); }), res: null, sel: null };
   var $ = function (id) { return document.getElementById(id); };
   var app = $('app'), view = $('view'), footer = $('footer'), label = $('stepLabel'), segs = app.querySelectorAll('.kf-segs i'), toast = $('toast');
   var money = function (n) { return '\u20b9' + n.toLocaleString('en-IN'); };
@@ -91,13 +103,20 @@
 
   function pickedOptions(i) { return STEPS[i].options.filter(function (o) { return state.picks[i].has(o.key); }); }
 
-  /* ---- recommendation ---- */
-  function recommend() {
-    var budget = Array.from(state.picks[3])[0] || 'm60';
-    var i = BUDGET_TO_KIT[budget];
-    var alts = (i === 0 ? [1, 2] : i === KITS.length - 1 ? [KITS.length - 2, KITS.length - 3] : [i - 1, i + 1]).sort(function (a, b) { return a - b; });
-    return { main: KITS[i], alts: alts.map(function (k) { return { kit: KITS[k], tag: k < i ? 'Lower budget' : (KITS[k].id === '1bhk-storage' ? 'More storage' : 'More pieces') }; }) };
+  /* ---- recommendation + selection ----
+     The answers pick the recommended kit (budget only). The kit on screen is `state.sel`, which starts as the recommended kit and changes
+     when an alternative is chosen. Everything on the result page is derived from `state.sel` and `state.res`. */
+  function recIndex() { return BUDGET_TO_KIT[Array.from(state.picks[3])[0] || 'm60']; }
+  function kitById(id) { for (var n = 0; n < KITS.length; n++) if (KITS[n].id === id) return KITS[n]; }
+  function labelOf(k) {   // labels stay with the kit, wherever it is shown
+    var i = recIndex(), n = KITS.indexOf(k);
+    return n === i ? 'Best match' : n < i ? 'Lower budget' : (k.id === '1bhk-storage' ? 'More storage' : 'More pieces');
   }
+  function recommend() {
+    var i = recIndex(), group = (i === 0 ? [0, 1, 2] : i === KITS.length - 1 ? [i - 2, i - 1, i] : [i - 1, i, i + 1]), sel = kitById(state.sel) || KITS[i];
+    return { main: sel, alts: group.map(function (n) { return KITS[n]; }).filter(function (k) { return k !== sel; }) };
+  }
+  function newRes(k) { var q = {}; k.lines.forEach(function (l) { q[l[0]] = l[1]; }); return { qty: q, extra: [], details: false, bump: false }; }
   function answerPills() {
     var needs = pickedOptions(2).map(function (o, n) { return n ? o.t.toLowerCase() : o.t; }).join(', ');
     return [pickedOptions(0)[0].t, pickedOptions(1)[0].t, needs, pickedOptions(3)[0].t.replace(/\s\u2013\s/, '\u2013')];
@@ -126,23 +145,44 @@
       (k.emi ? '<p class="kf-emi">or about ' + money(k.emi) + '/month on EMI</p>' : '');
   }
   function actionsHTML(k) {
-    return '<div class="kf-actions"><button class="kf-btn sm" type="button" data-add="' + k.id + '">Add kit</button><a class="kf-textlink" href="' + KITS_URL + '">View kit ' + I.ur + '</a></div>';
+    return '<div class="kf-actions"><button class="kf-btn sm" type="button" data-add="' + k.id + '" aria-label="Add kit, ' + esc(k.name) + '">Add kit</button><a class="kf-textlink" href="' + KITS_URL + '">View kit ' + I.ur + '</a></div>';
   }
-  /* ---- result page ---- */
-  function lineTotal(k) { return k.items ? state.res.lines.reduce(function (t, id) { return t + CAT[id].price; }, 0) : k.price; }
-  function intact(k) { var l = state.res.lines; return !k.items || (l.length === k.items.length && k.items.every(function (id) { return l.indexOf(id) > -1; })); }
-  function emiOf(k) {   // kit pieces and add-ons share the kit's monthly rate; upgrades carry their own stated EMI
-    if (!k.items) return k.emi;
-    var rate = k.emi / k.price, base = 0, up = 0;
-    state.res.lines.forEach(function (id) { if (CAT[id].emi) up += CAT[id].emi; else base += CAT[id].price; });
-    return Math.round((base * rate + up) / 10) * 10;
+  /* ---- result page ----
+     Price = the kit's listed price + the change from edited quantities of priced pieces + add-ons. Nothing is stored as a total. */
+  function qtyOf(id) { return state.res.qty[id] || 0; }
+  function inKit(k, id) { return k.lines.some(function (l) { return l[0] === id; }); }
+  function addOns() { return state.res.extra.reduce(function (t, id) { return t + CAT[id].price; }, 0); }
+  function pieceDelta(k) { return k.lines.reduce(function (t, l) { var u = CAT[l[0]].unit; return t + (u ? (qtyOf(l[0]) - l[1]) * u : 0); }, 0); }
+  function lineTotal(k) { return k.price + pieceDelta(k) + addOns(); }
+  function intact(k) { return !state.res.extra.length && k.lines.every(function (l) { return qtyOf(l[0]) === l[1]; }); }
+  function emiOf(k) {   // pieces and add-ons share the kit's monthly rate; upgrades carry their own stated EMI
+    if (!k.emi) return 0;
+    var rate = k.emi / k.price, d = pieceDelta(k) * rate;
+    state.res.extra.forEach(function (id) { d += CAT[id].emi || CAT[id].price * rate; });
+    return Math.max(0, Math.round((k.emi + d) / 10) * 10);
   }
+  function metaOf(k, ok) { return k.eta ? (ok && k.boxes ? k.boxes + ' boxes \u00b7 ' : '') + k.eta : k.meta; }
+  function pieceName(id) { var c = CAT[id], q = qtyOf(id); return c.qty ? q + ' ' + (q === 1 ? c.name : c.plural) : c.name; }
+  function piecesText(k) { return k.lines.filter(function (l) { return qtyOf(l[0]) > 0; }).map(function (l) { return pieceName(l[0]); }).concat(state.res.extra.map(function (id) { return CAT[id].name; })).join(', '); }
+
   function thumbHTML(c, cls) { return '<span class="kfr-th' + (cls || '') + '"><img src="' + c.img + '" alt="" width="96" height="96" loading="lazy" decoding="async"></span>'; }
-  function lineHTML(id) {
-    var c = CAT[id], sub = (c.sub ? c.sub + ' \u00b7 ' : '') + money(c.price);
-    return '<li class="kfr-line" data-line="' + id + '">' + thumbHTML(c) + '<span class="kfr-lt"><span class="kfr-ln">' + esc(c.name) + '</span><span class="kfr-ls">' + sub + '</span></span>' +
-      (c.size ? '<button class="kfr-btn" type="button" data-act="size">Change size</button>'
-              : '<button class="kfr-btn icon" type="button" data-remove="' + id + '" aria-label="Remove ' + esc(c.name) + '">' + I.x + '</button>') + '</li>';
+  function stepper(id, c, q) {
+    var one = q === 1 ? c.name : c.plural;
+    return '<span class="kfr-qty" role="group" aria-label="Number of ' + c.plural + '"><button class="kfr-qb" type="button" data-qty="' + id + '" data-d="-1" aria-label="One fewer ' + c.name + '"' + (q <= c.min ? ' disabled' : '') + '>\u2212</button>' +
+      '<output class="kfr-qn" aria-label="' + q + ' ' + one + '">' + q + '</output><button class="kfr-qb" type="button" data-qty="' + id + '" data-d="1" aria-label="One more ' + c.name + '"' + (q >= c.max ? ' disabled' : '') + '>+</button></span>';
+  }
+  function lineHTML(id, extra) {
+    var c = CAT[id], q = extra ? 1 : qtyOf(id), name = extra ? c.name : pieceName(id), sub;
+    if (extra) sub = money(c.price);
+    else if (c.unit) sub = (c.sub ? c.sub + ' \u00b7 ' : '') + money(c.unit * q) + (c.qty && q > 1 ? ' \u00b7 ' + money(c.unit) + ' each' : '');
+    else sub = 'Included in the kit price';
+    var act = '';
+    if (!extra && c.size) act = '<button class="kfr-btn" type="button" data-act="size">Change size</button>';
+    else {
+      if (!extra && c.qty) act += stepper(id, c, q);
+      if (extra || c.unit) act += '<button class="kfr-btn icon" type="button" data-remove="' + id + '" aria-label="Remove ' + esc(name) + '">' + I.x + '</button>';
+    }
+    return '<li class="kfr-line" data-line="' + id + '">' + thumbHTML(c) + '<span class="kfr-lt"><span class="kfr-ln">' + esc(name) + '</span><span class="kfr-ls">' + sub + '</span></span>' + act + '</li>';
   }
   function toggleHTML(id, on, add, done) {
     return '<button class="kfr-btn' + (on ? ' on' : '') + '" type="button" data-toggle="' + id + '" aria-pressed="' + on + '">' + (on ? I.check + done : I.plus + add) + '</button>';
@@ -155,11 +195,11 @@
     var c = CAT[id];
     return '<li class="kfr-up">' + thumbHTML(c, ' xl') + '<div class="kfr-ut"><span class="kfr-ln">' + esc(c.name) + '</span><p class="kfr-up-p"><strong>' + money(c.price) + '</strong><span class="kfr-chip">+' + money(c.emi) + '/mo on EMI</span></p></div>' + toggleHTML(id, on, 'Upgrade', 'Added') + '</li>';
   }
-  function resultsHTML(enter) {
-    var r = recommend(), k = r.main, res = state.res, rich = !!k.items, n = 0;
-    var total = lineTotal(k), ok = intact(k), emi = emiOf(k), has = function (id) { return res.lines.indexOf(id) > -1; };
+  function resultsHTML(mode) {
+    var r = recommend(), k = r.main, res = state.res, n = 0;
+    var total = lineTotal(k), ok = intact(k), emi = emiOf(k), has = function (id) { return res.extra.indexOf(id) > -1; };
     var bump = res.bump ? ' kfr-bump' : '', st = function () { return ' style="--i:' + (n++) + '"'; };
-    var left = rich ? k.cap - total : 0;
+    var cap = CAP[Array.from(state.picks[3])[0] || 'm60'], left = cap == null ? null : cap - total;
 
     var top = '<header class="kfr-top"' + st() + '><p class="kf-eyebrow">Your kit</p><h1 class="kfr-h1" id="qTitle" tabindex="-1">' + esc((k.headline || k.name) + ', for ' + (HOUSE[pickedOptions(1)[0].key] || 'you')) + '</h1>' +
       '<ul class="kf-pills" aria-label="Your answers">' + answerPills().map(function (p) { return '<li class="kf-pill">' + esc(p) + '</li>'; }).join('') + '</ul></header>';
@@ -167,40 +207,52 @@
     var price = '<div class="kfr-pricing"><div class="kfr-prow"><p class="kfr-pl">' + (ok && k.was ? '<s class="kfr-was"><span class="sr">Was </span>' + money(k.was) + '</s>' : '') +
       '<strong class="kfr-now' + bump + '">' + money(total) + '</strong>' + (ok && k.save ? '<span class="kf-save">Save ' + money(k.save) + (k.pct ? ' (' + k.pct + '% off)' : '') + '</span>' : '') + '</p>' +
       (emi ? '<p class="kfr-emi' + bump + '">or about ' + money(emi) + '/mo on EMI</p>' : '') + '</div>' +
-      '<p class="kfr-meta">' + I.box + '<span>' + (rich ? (ok ? k.boxes + ' boxes \u00b7 ' : '') + 'Delivered by Jan 7 to 641001' : k.meta) + '</span></p></div>';
+      '<p class="kfr-meta">' + I.box + '<span>' + metaOf(k, ok) + '</span></p></div>';
 
-    var list = rich ? '<ul class="kfr-lines" id="kfrLines" tabindex="-1" aria-label="Pieces in your kit">' + res.lines.map(lineHTML).join('') + '</ul>' : '';
-    var details = '<div class="kfr-details" id="kfrDetails"' + (res.details ? '' : ' hidden') + '><p><strong>Includes</strong> ' + (rich ? res.lines.map(function (id) { return esc(CAT[id].name); }).join(', ') : esc(k.desc)) + '</p>' +
-      '<p><strong>Delivery</strong> ' + (rich ? 'Delivered by Jan 7 to 641001' : k.meta) + '</p><p><strong>Included</strong> Free delivery &amp; home assembly \u00b7 10-year steel frame warranty</p></div>';
-    var hero = '<div class="kfr-hero"' + st() + '><div class="kfr-pic"><img src="' + (k.hero || k.img) + '" alt="' + esc(k.name) + ' room illustration" decoding="async"></div>' +
+    var rows = k.lines.filter(function (l) { return qtyOf(l[0]) > 0; }).map(function (l) { return lineHTML(l[0], false); }).concat(res.extra.map(function (id) { return lineHTML(id, true); }));
+    var list = '<ul class="kfr-lines" id="kfrLines" tabindex="-1" aria-label="Pieces in your kit">' + rows.join('') + '</ul>';
+    var details = '<div class="kfr-details" id="kfrDetails"' + (res.details ? '' : ' hidden') + '><p><strong>Includes</strong> ' + esc(piecesText(k)) + '</p>' +
+      '<p><strong>Delivery</strong> ' + metaOf(k, ok) + '</p><p><strong>Included</strong> Free delivery &amp; home assembly \u00b7 10-year steel frame warranty</p></div>';
+    var hero = '<div class="kfr-hero"' + st() + '><div class="kfr-pic"><span class="kf-badge">' + labelOf(k) + '</span><img src="' + (k.hero || k.img) + '" alt="' + esc(k.name) + ' room illustration" decoding="async"></div>' +
       '<div class="kfr-kit">' + price + list + '<div class="kfr-acts"><button class="kfr-btn lg" type="button" data-act="share">' + I.share + 'Send to partner</button>' +
       '<button class="kfr-btn lg" type="button" data-act="details" aria-expanded="' + !!res.details + '" aria-controls="kfrDetails">Kit details</button></div>' + details +
       '<div class="kfr-again"><button class="kfr-ulink" type="button" data-act="again">Start again</button></div></div></div>';
 
-    var recs = rich ? '<section class="kfr-sec"' + st() + ' aria-labelledby="recT"><h2 id="recT">Complete the room &amp; stay under ' + money(k.cap) + '</h2><p class="kfr-sub' + bump + '">' +
-      (left >= 0 ? 'You have ' + money(left) + ' left in your selected budget.' : 'You\u2019re ' + money(-left) + ' over your selected budget.') + '</p><ul class="kfr-recs">' + k.recs.map(function (id) { return recHTML(id, has(id)); }).join('') + '</ul></section>' : '';
-    var ups = rich ? '<section class="kfr-sec"' + st() + ' aria-labelledby="upT"><h2 id="upT">Most-loved upgrades worth stretching for</h2><p class="kfr-sub">Upgrade specific pieces or add premium storage.</p><ul class="kfr-ups">' + k.ups.map(function (id) { return upHTML(id, has(id)); }).join('') + '</ul></section>' : '';
+    // recommendations: pieces not already in the kit, that fit what is left once quantities (not add-ons) are counted
+    var room = cap == null ? null : cap - (total - addOns());
+    var recIds = RECS.filter(function (id) { return !inKit(k, id) && (has(id) || room == null || CAT[id].price <= room); });
+    var recs = (recIds.length || cap != null) ? '<section class="kfr-sec"' + st() + ' aria-labelledby="recT"><h2 id="recT">' + (cap == null ? 'Complete the room' : 'Complete the room &amp; stay under ' + money(cap)) + '</h2>' +
+      (cap == null ? '' : '<p class="kfr-sub' + bump + '">' + (left >= 0 ? 'You have ' + money(left) + ' left in your selected budget.' : 'You\u2019re ' + money(-left) + ' over your selected budget.') + '</p>') +
+      (recIds.length ? '<ul class="kfr-recs">' + recIds.map(function (id) { return recHTML(id, has(id)); }).join('') + '</ul>' : '') + '</section>' : '';
+    var upIds = UPS.filter(function (id) { return !inKit(k, id) && (has(id) || !CAT[id].needs || qtyOf(CAT[id].needs) > 0); });
+    var ups = upIds.length ? '<section class="kfr-sec"' + st() + ' aria-labelledby="upT"><h2 id="upT">Most-loved upgrades worth stretching for</h2><p class="kfr-sub">Upgrade specific pieces or add premium storage.</p><ul class="kfr-ups">' + upIds.map(function (id) { return upHTML(id, has(id)); }).join('') + '</ul></section>' : '';
 
-    var alts = r.alts.map(function (a) {
-      var x = a.kit;
-      return '<article class="kf-alt"><div class="kf-pic"><span class="kf-badge">' + a.tag + '</span><img src="' + x.img + '" alt="' + esc(x.name) + ' room illustration" loading="lazy" decoding="async"></div>' +
+    var alts = r.alts.map(function (x) {
+      return '<article class="kf-alt" data-kit="' + x.id + '"><div class="kf-pic"><span class="kf-badge">' + labelOf(x) + '</span><img src="' + x.img + '" alt="' + esc(x.name) + ' room illustration" loading="lazy" decoding="async"></div>' +
         '<div class="kf-info"><h3 class="kf-name">' + esc(x.name) + '</h3><p class="kf-desc">' + esc(x.desc) + '</p><p class="kf-meta">' + I.box + '<span>' + x.meta + '</span></p>' + priceHTML(x) + actionsHTML(x) + '</div></article>';
     }).join('');
     var also = '<section class="kfr-sec"' + st() + ' aria-labelledby="altT"><h2 id="altT">Also fits your answers</h2><div class="kf-alts">' + alts + '</div></section>';
 
-    return '<div class="kfr' + (enter ? ' enter' : '') + '">' + top + hero + recs + ups + also + '</div>';
+    return '<div class="kfr' + (mode === 'enter' ? ' enter' : mode === 'swap' ? ' swap' : '') + '">' + top + hero + recs + ups + also + '</div>';
   }
   function barHTML() {
-    var k = recommend().main, total = lineTotal(k);
+    var total = lineTotal(recommend().main);
     return '<div class="kfr-bar-in"><p class="kfr-total"><span class="l">Total incl. GST</span><strong class="' + (state.res.bump ? 'kfr-bump' : '') + '">' + money(total) + '</strong></p>' +
       '<button class="kf-btn kfr-cta" type="button" data-act="addkit">Add this kit</button></div>';
   }
-  /* redraw the result page in place after a change, keeping scroll position and focus */
-  function refresh(focus, bump) {
+  /* redraw the result page in place after a change, keeping scroll position and focus (`focus` may list fallbacks) */
+  function refresh(focus, bump, mode) {
     var sc = $('main').scrollTop; state.res.bump = !!bump;
-    view.innerHTML = resultsHTML(false); footer.innerHTML = barHTML();
+    view.innerHTML = resultsHTML(mode || ''); footer.innerHTML = barHTML();
     state.res.bump = false; $('main').scrollTop = sc;
-    var el = focus && view.querySelector(focus); if (el) el.focus({ preventScroll: true });
+    [].concat(focus || []).some(function (q) { var el = view.querySelector(q); if (el && !el.disabled) { el.focus({ preventScroll: true }); return true; } });
+  }
+  function choose(id) {   // an alternative becomes the kit on screen; the kit it replaces drops into the alternatives
+    var k = kitById(id); if (!k) return;
+    state.sel = id; state.res = newRes(k);
+    refresh('#qTitle', true, 'swap');
+    $('main').scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    say(k.name + ' is now your kit.');
   }
   function footerHTML() {
     var first = state.step === 0, last = state.step === STEPS.length - 1;
@@ -213,15 +265,15 @@
     app.classList.toggle('is-results', res);
     label.innerHTML = res ? I.done + 'Your kit' : 'Step ' + (state.step + 1) + ' of 4';
     segs.forEach(function (s, i) { s.classList.toggle('on', res || i <= state.step); });
-    if (res && !state.res) state.res = { lines: (recommend().main.items || []).slice(), details: false, bump: false };
-    view.innerHTML = res ? resultsHTML(true) : questionHTML();
+    if (res && !state.res) { state.sel = KITS[recIndex()].id; state.res = newRes(KITS[recIndex()]); }
+    view.innerHTML = res ? resultsHTML('enter') : questionHTML();
     footer.innerHTML = res ? barHTML() : footerHTML();
     if (moved) { $('main').scrollTop = 0; var h = $('qTitle'); if (h) h.focus({ preventScroll: true }); }
   }
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   function share() {   // native share sheet where there is one, otherwise copy a plain-text summary
-    var k = recommend().main, text = 'NYTO ' + (k.headline || k.name) + ': ' + (k.items ? state.res.lines.map(function (id) { return CAT[id].name; }).join(', ') + '. ' : '') + money(lineTotal(k)) + ' incl. GST.';
+    var k = recommend().main, text = 'NYTO ' + (k.headline || k.name) + ': ' + piecesText(k) + '. ' + money(lineTotal(k)) + ' incl. GST.';
     if (navigator.share) { navigator.share({ title: 'My NYTO kit', text: text, url: location.href }).catch(function () {}); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + ' ' + location.href).then(function () { say('Kit summary copied.'); }, function () { say('Couldn\u2019t copy the summary.'); });
     else say('Sharing isn\u2019t available in this browser.');
@@ -229,7 +281,7 @@
 
   /* ---- events ---- */
   function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove('on'); }, 3200); }
-  function go(n) { state.step = Math.max(0, Math.min(STEPS.length, n)); if (state.step < STEPS.length) state.res = null; render(true); }
+  function go(n) { state.step = Math.max(0, Math.min(STEPS.length, n)); if (state.step < STEPS.length) { state.res = null; state.sel = null; } render(true); }
 
   app.addEventListener('click', function (e) {
     var card = e.target.closest('.kf-card');
@@ -241,19 +293,25 @@
       var again = view.querySelector('[data-key="' + key + '"]'); if (again) again.focus({ preventScroll: true });
       return;
     }
-    var add = e.target.closest('[data-add]');
-    if (add) {   // the site has no cart yet: fire a hook for a future integration and say so honestly
-      document.dispatchEvent(new CustomEvent('nyto:add-kit', { detail: { kit: add.getAttribute('data-add') } }));
-      say('Cart isn\u2019t connected in this demo yet.'); return;
-    }
+    var alt = e.target.closest('.kf-alt');
+    if (alt && !e.target.closest('a')) { choose(alt.getAttribute('data-kit')); return; }   // the card or its Add kit button (View kit is a link and keeps navigating)
     var rm = e.target.closest('[data-remove]');
     if (rm) {   // collapse the row, then drop the piece and redraw with the new total
-      var id = rm.getAttribute('data-remove'), row = rm.closest('.kfr-line'), still = function () { state.res.lines.splice(state.res.lines.indexOf(id), 1); refresh('#kfrLines', true); };
-      if (reduced.matches) { still(); return; }
-      row.style.height = row.offsetHeight + 'px'; row.getBoundingClientRect(); row.classList.add('is-leaving'); setTimeout(still, 240); return;
+      var id = rm.getAttribute('data-remove'), row = rm.closest('.kfr-line'), drop = function () {
+        if (id in state.res.qty) state.res.qty[id] = 0; else state.res.extra.splice(state.res.extra.indexOf(id), 1);
+        refresh('#kfrLines', true);
+      };
+      if (reduced.matches) { drop(); return; }
+      row.style.height = row.offsetHeight + 'px'; row.getBoundingClientRect(); row.classList.add('is-leaving'); setTimeout(drop, 240); return;
+    }
+    var qb = e.target.closest('[data-qty]');
+    if (qb) {   // quantity stays between the piece's min and max, so a price can't go negative
+      var qid = qb.getAttribute('data-qty'), c = CAT[qid], nq = Math.max(c.min, Math.min(c.max, qtyOf(qid) + Number(qb.getAttribute('data-d'))));
+      if (nq !== qtyOf(qid)) { state.res.qty[qid] = nq; refresh(['[data-qty="' + qid + '"][data-d="' + qb.getAttribute('data-d') + '"]', '[data-qty="' + qid + '"]'], true); }
+      return;
     }
     var tg = e.target.closest('[data-toggle]');
-    if (tg) { var tid = tg.getAttribute('data-toggle'), at = state.res.lines.indexOf(tid); if (at > -1) state.res.lines.splice(at, 1); else state.res.lines.push(tid); refresh('[data-toggle="' + tid + '"]', true); return; }
+    if (tg) { var tid = tg.getAttribute('data-toggle'), at = state.res.extra.indexOf(tid); if (at > -1) state.res.extra.splice(at, 1); else state.res.extra.push(tid); refresh('[data-toggle="' + tid + '"]', true); return; }
     var act = e.target.closest('[data-act]'); if (!act) return;
     var a = act.getAttribute('data-act');
     if (a === 'next' && state.picks[state.step].size) go(state.step + 1);
@@ -264,7 +322,7 @@
     else if (a === 'share') share();
     else if (a === 'addkit') {   // no cart yet: fire a hook for a future integration and say so
       var kk = recommend().main;
-      document.dispatchEvent(new CustomEvent('nyto:add-kit', { detail: { kit: kk.id, pieces: state.res.lines.slice(), total: lineTotal(kk) } }));
+      document.dispatchEvent(new CustomEvent('nyto:add-kit', { detail: { kit: kk.id, pieces: kk.lines.map(function (l) { return { id: l[0], qty: qtyOf(l[0]) }; }), addOns: state.res.extra.slice(), total: lineTotal(kk) } }));
       say('Cart isn\u2019t connected in this demo yet.');
     }
   });

@@ -6,6 +6,7 @@
    ========================================================================== */
 :root {
   --kf-yellow: #F1C400;
+  --kf-forest: #0F4C5C;   /* NYTO Forest Teal: identical to --link-teal in apple.css; used only for the View kit link */
   --kf-ink: #111827;
   --kf-ink-2: #374151;
   --kf-muted: #6B7280;
@@ -172,6 +173,8 @@ body.kf { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif
 .kfr { display: grid; gap: clamp(36px, 4.5vw, 64px); min-width: 0; }
 .kfr > * { min-width: 0; }
 .kfr.enter > * { animation: kfr-in .42s var(--kf-ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes kfr-swap { from { opacity: .35; } to { opacity: 1; } }
+.kfr.swap > * { animation: kfr-swap .32s ease both; }
 @keyframes kfr-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes kfr-bump { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .kfr-bump { animation: kfr-bump .36s var(--kf-ease); }
@@ -224,6 +227,15 @@ body.kf { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif
 .kfr-ulink { min-height: 44px; padding: 0 8px; font-size: 15px; color: var(--kf-muted); text-decoration: underline; text-underline-offset: 3px; transition: color .15s ease; }
 .kfr-ulink:hover { color: var(--kf-ink); }
 
+/* quantity stepper */
+.kfr-qty { display: inline-flex; align-items: center; flex: none; border: 1px solid var(--kf-line-2); border-radius: 10px; background: #fff; }
+.kfr-qb { position: relative; width: 36px; height: 38px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; color: var(--kf-ink); border-radius: 10px; transition: background-color .15s ease, transform .12s ease; }
+.kfr-qb::after { content: ""; position: absolute; inset: -3px -1px; }
+.kfr-qb:hover:not(:disabled) { background: #F3F4F6; }
+.kfr-qb:active:not(:disabled) { transform: scale(.92); }
+.kfr-qb:disabled { color: #D1D5DB; cursor: not-allowed; }
+.kfr-qn { min-width: 22px; text-align: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
 /* sections */
 .kfr-sec h2 { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
 .kfr-sub { margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: var(--kf-muted); }
@@ -240,7 +252,9 @@ body.kf { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif
 
 /* also fits: two columns down to 400px */
 .kf-alts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 28px); margin-top: 20px; }
-.kf-alt { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--kf-line); border-radius: clamp(14px, 2vw, 20px); background: #fff; }
+.kf-alt { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1.5px solid var(--kf-line); border-radius: clamp(14px, 2vw, 20px); background: #fff; cursor: pointer; transition: border-color .2s ease; }
+.kf-alt:active { border-color: var(--kf-yellow); }
+@media (hover: hover) { .kf-alt:hover { border-color: var(--kf-yellow); } }
 .kf-pic { position: relative; aspect-ratio: 560 / 380; overflow: hidden; background: var(--kf-tile); }
 .kf-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .kf-badge { position: absolute; z-index: 1; top: clamp(8px, 1.4vw, 14px); left: clamp(8px, 1.4vw, 14px); padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--kf-line); font-size: clamp(11px, 1.2vw, 13px); font-weight: 500; line-height: 1.2; color: var(--kf-ink); }
@@ -256,7 +270,8 @@ body.kf { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif
 .kf-emi { margin: 6px 0 0; font-size: clamp(13px, 1.2vw, 15px); color: var(--kf-muted); }
 .kf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: auto; padding-top: 16px; }
 .kf-actions .kf-btn.sm { min-height: 40px; padding: 0 18px; border-radius: 10px; font-size: 14px; }
-.kf-actions .kf-textlink { min-height: 44px; font-size: 15px; }
+.kf-actions .kf-textlink { min-height: 44px; font-size: 15px; color: var(--kf-forest); }
+.kf .kf-actions .kf-textlink:focus-visible { outline-color: var(--kf-forest); }
 
 /* sticky conversion bar (the footer row of the app grid, so it never covers content) */
 .kf-app.is-results .kf-footer { display: block; }
